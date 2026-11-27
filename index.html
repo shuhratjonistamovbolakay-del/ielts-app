@@ -110,14 +110,30 @@ async function submit(){
  b.textContent='Done';tab('q');scrollTo(0,0);
 }
 
+async function lookup(w){
+ try{const r=await fetch('https://api.dictionaryapi.dev/v2/entries/en/'+encodeURIComponent(w));
+  if(r.ok){const m=(await r.json())[0].meanings[0],x=m.definitions[0];
+   return '<i>'+m.partOfSpeech+'</i> — '+x.definition+(x.example?'<br><small>“'+x.example+'”</small>':'');}}catch(_){}
+ try{const r=await fetch('https://api.datamuse.com/words?sp='+encodeURIComponent(w)+'&md=d&max=1');
+  const d=(await r.json())[0],f=d&&d.defs&&d.defs[0];
+  if(f){const [p,...t]=f.split('\t');return '<i>'+({n:'noun',v:'verb',adj:'adjective',adv:'adverb'}[p]||p)+'</i> — '+t.join(' ');}}catch(_){}
+ return 'No definition found for this word.';
+}
+
+if(tg){
+ const pad=()=>{const s=tg.isFullscreen?((tg.safeAreaInset&&tg.safeAreaInset.top)||0)+((tg.contentSafeAreaInset&&tg.contentSafeAreaInset.top)||0):0;
+  document.querySelector('header').style.paddingTop=(s+10)+'px';};
+ ['fullscreenChanged','safeAreaChanged','contentSafeAreaChanged'].forEach(ev=>tg.onEvent&&tg.onEvent(ev,pad));
+ try{if(tg.requestFullscreen&&tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0')&&!tg.isFullscreen)tg.requestFullscreen();}catch(_){}
+ pad();
+}
+
 $('#p').addEventListener('click',async e=>{
  const w=e.target.closest('.w');if(!w)return;
  document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'));w.classList.add('sel');
  word=w.textContent.toLowerCase().replace(/^[-’']+|[-’']+$/g,'');
  const d=$('#dict');d.hidden=false;d.innerHTML='<b>'+word+'</b> …';
- let def='No definition found.';
- try{const r=await fetch('https://api.dictionaryapi.dev/v2/entries/en/'+encodeURIComponent(word));
-  if(r.ok){const m=(await r.json())[0].meanings[0],x=m.definitions[0];def='<i>'+m.partOfSpeech+'</i> — '+x.definition+(x.example?'<br><small>“'+x.example+'”</small>':'');}}catch(_){}
+ const def=await lookup(word);
  d.innerHTML='<b>'+word+'</b> '+def+'<br><button id="add">Add to notes</button><button id="cls">Close</button>';
  $('#cls').onclick=()=>{d.hidden=true;w.classList.remove('sel');};
  $('#add').onclick=()=>{const t=$('#note'),line=word+' — '+d.textContent.replace(word,'').replace(/Add to notesClose$/,'').trim().slice(0,160);
