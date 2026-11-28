@@ -45,6 +45,9 @@ h2{font:700 19px "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transfo
 .tile .i{width:30px;height:30px;color:var(--acc)}
 .tile span,.tag{font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:0 8px}
 .soon{opacity:.6}
+button.card{width:100%;text-align:left;font:inherit;color:var(--ink)}.btn:disabled{opacity:.5}
+.mode{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font:inherit;color:var(--ink)}.mode small{display:block;color:var(--mut)}.mode.sel{border-color:var(--acc)}
+.pp{display:flex;gap:8px}.pp button{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;background:none;font:inherit;color:var(--ink);font-weight:700}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pc{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:158px;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:6px}
 .pc .ic{width:46px;height:46px;border-radius:14px;background:var(--bg);display:grid;place-items:center;color:var(--acc);margin-bottom:6px}.pc .ic .i{width:26px;height:26px}
@@ -62,8 +65,8 @@ h2{font:700 19px "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transfo
 nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-width:536px;margin:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 8px 30px #0004}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mut);font:600 11px "Public Sans",sans-serif;padding:8px 2px;border-radius:16px}
 nav button.on{color:var(--acc);background:var(--bg)}
-#sheet{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:flex-end}#sheet[hidden]{display:none}
-#sheet>div{background:var(--card);width:100%;max-width:560px;margin:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px)}
+#sheet,#ms{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:flex-end}#sheet[hidden],#ms[hidden]{display:none}
+#sheet>div,#ms>div{background:var(--card);width:100%;max-width:560px;margin:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px)}
 #sheet label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
 #sheet select,#sheet input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
 #err{color:#d33;font-size:13px;min-height:18px;margin:8px 0 0}
@@ -143,6 +146,7 @@ nav button.on{color:var(--acc);background:var(--bg)}
  <button data-v="prog"><svg class="i"><use href="#ch"/></svg>Progress</button>
 </nav>
 
+<div id="ms" hidden><div></div></div>
 <div id="sheet" hidden><div>
  <h2 style="margin-top:0">Your goals</h2>
  <label for="tbs">Target band</label>
@@ -200,12 +204,12 @@ function render(){
  $('#ms').textContent=claimed?'Mission complete. +3 coins earned!':today?'Test done! Claim your coins':'Finish 1 test today';
  $('#mb').textContent=claimed?'DONE':today?'CLAIM +3':'GO';$('#mb').classList.toggle('ok',claimed);
  $('#rcount').textContent=S.tests.length+(S.tests.length===1?' test':' tests');
- const tests=[...S.tests].sort((x,y)=>x.id.localeCompare(y.id,undefined,{numeric:true}));
+ const tests=[...S.tests].sort((x,y)=>(x.sort-y.sort)||x.id.localeCompare(y.id,undefined,{numeric:true}));
  $('#list').innerHTML=tests.length?tests.map(x=>{
-  const q=x.questions.reduce((c,g)=>c+g.items.length,0), b=S.best[x.id];
-  return '<a class="card" href="reading.html?test='+encodeURIComponent(x.id)+'"><span class="tag'+(b?' done':'')+'">'+(b?'Best '+b.score+'/'+b.total:'New')+'</span>'
-   +'<div class="t">'+x.title+'</div><div class="s">'+x.passage_title+' · '+q+' questions</div>'
-   +(b?'<div class="bar"><i style="width:'+Math.round(b.score/b.total*100)+'%"></i></div>':'')+'</a>';}).join(''):'<p class="empty">No tests yet.</p>';
+  const b=S.best[x.id];
+  return '<button class="card" data-t="'+x.id+'"><span class="tag'+(b?' done':'')+'">'+(b?'Best '+b.score+'/'+b.total:'New')+'</span>'
+   +'<div class="t">'+x.title+'</div><div class="s">'+(x.blurb||'')+'<br>'+x.nq+' questions · '+x.minutes+' min</div>'
+   +(b?'<div class="bar"><i style="width:'+Math.round(b.score/b.total*100)+'%"></i></div>':'')+'</button>';}).join(''):'<p class="empty">No tests yet.</p>';
 }
 
 async function init(){
@@ -219,17 +223,37 @@ async function init(){
 }
 async function load(){
  const [t,a,p,c]=await Promise.all([
-  SB.from('tests').select('id,title,passage_title,questions'),
-  SB.from('attempts').select('test_id,score,total,created_at'),
+  SB.from('tests').select('id,title,minutes,nq,np,blurb,premium,sort').order('sort'),
+  SB.from('attempts').select('test_id,score,total,created_at,part'),
   SB.from('profiles').select('target_band,exam_date').eq('id',S.uid).maybeSingle(),
   SB.from('coin_ledger').select('amount,reason,ref')]);
  if(t.error){$('#list').innerHTML='<p class="empty">Could not load tests: '+t.error.message+'</p>';return;}
  S.tests=t.data;S.rows=a.data||[];S.best={};
- S.rows.forEach(r=>{const b=S.best[r.test_id];if(!b||r.score>b.score)S.best[r.test_id]=r;});
+ S.rows.forEach(r=>{if(r.part)return;const b=S.best[r.test_id];if(!b||r.score>b.score)S.best[r.test_id]=r;});
  if(p.data){S.target=p.data.target_band;S.exam=p.data.exam_date;}
  S.ledger=c.data||[];S.coins=S.ledger.reduce((n,l)=>n+l.amount,0);
  render();
 }
+
+// Mode chooser
+let CUR=null,MD=null;
+$('#list').onclick=e=>{const c=e.target.closest('[data-t]');if(c){CUR=S.tests.find(t=>t.id===c.dataset.t);MD=null;drawMs();$('#ms').hidden=false;}};
+function drawMs(){
+ const t=CUR,b=S.best[t.id],mo=[['study','Study mode','Your own pace. Answers and explanations while you work.'],['exam','Exam mode','Strict timer. Result and coins at the end.']];
+ if(b)mo.push(['analysis','Analysis mode','Find each answer in the text, fix your mistakes, learn why.']);
+ $('#ms>div').innerHTML='<h2 style="margin-top:0">'+t.title+'</h2><p style="color:var(--mut);margin:0 0 8px">Choose a mode</p>'
+  +mo.map(m=>'<button class="mode'+(MD===m[0]?' sel':'')+'" data-m="'+m[0]+'"><b>'+m[1]+'</b><small>'+m[2]+'</small></button>').join('')
+  +'<button class="btn" id="go1"'+(MD?'':' disabled')+'>'+(MD==='analysis'?'Open analysis':'Start full test · '+t.minutes+' min · '+t.nq+' questions')+'</button>'
+  +(MD&&MD!=='analysis'?'<p style="color:var(--mut);margin:12px 0 6px">Or practise one part</p><div class="pp">'+Array.from({length:t.np},(_,i)=>'<button data-p="'+(i+1)+'">Part '+(i+1)+'</button>').join('')+'</div>':'')
+  +'<button class="btn ok" id="x1" style="margin-top:10px">CLOSE</button>';
+}
+$('#ms').onclick=e=>{
+ if(e.target.id==='ms'||e.target.id==='x1'){$('#ms').hidden=true;return;}
+ const m=e.target.closest('[data-m]');if(m){MD=m.dataset.m;drawMs();return;}
+ const go=p=>{location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p;};
+ if(e.target.id==='go1'&&MD)go(0);
+ const p=e.target.closest('[data-p]');if(p&&MD)go(p.dataset.p);
+};
 
 // Goals sheet
 for(let b=5;b<=9;b+=.5)$('#tbs').insertAdjacentHTML('beforeend','<option value="'+b+'">'+b.toFixed(1)+'</option>');
