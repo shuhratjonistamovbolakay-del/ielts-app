@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS Reading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#eef2f5;--card:#fff;--ink:#16222c;--mut:#5b6b78;--line:#d5dde3;--acc:#0e7c6b;--onacc:#fff;--bad:#b3261e;--hl:#ffe08a}
+@media(prefers-color-scheme:dark){:root{--bg:#10181e;--card:#18232b;--ink:#e7eef3;--mut:#93a4b1;--line:#2a3944;--acc:#3cc2a8;--onacc:#06251f;--bad:#ff8a80;--hl:#6b5a14}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px}
+h1{font-size:17px;margin:0 0 8px}
+nav{display:flex;gap:6px}
+nav button{flex:1;padding:8px;border:1px solid var(--line);background:none;color:var(--mut);border-radius:8px;font:inherit;font-weight:600}
+nav button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+main{padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 90px);max-width:1200px;margin:auto}
+section{display:none}section.on{display:block}
+#p h2{font:600 22px/1.25 Literata,Georgia,serif;margin:0 0 12px}
+#p p{font:400 17px/1.7 Literata,Georgia,serif;margin:0 0 14px;max-width:68ch}
+.w{cursor:pointer;border-radius:3px}.w:hover,.w.sel{background:var(--hl)}
+.grp{margin-bottom:22px}.grp h3{margin:0 0 4px;font-size:16px}.grp .ins{color:var(--mut);font-size:14px;margin:0 0 10px}
+.it{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.it>b{min-width:24px;color:var(--acc)}
+.it.ok{border-color:var(--acc)}.it.bad{border-color:var(--bad)}
+.it input,.it select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px;width:9.5em}
+.it select{width:auto;display:block;margin-top:6px}
+.fix{display:block;font-size:13px;margin-top:4px;color:var(--bad)}.it.ok .fix{color:var(--acc)}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 10px);background:var(--card);border-top:1px solid var(--line)}
+#go{width:100%;max-width:1172px;display:block;margin:auto;padding:13px;border:0;border-radius:10px;background:var(--acc);color:var(--onacc);font:700 16px "Public Sans",sans-serif}
+#go:disabled{opacity:.5}
+#score{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px;font-size:15px}
+#score b{font-size:30px;color:var(--acc)}
+#note{width:100%;min-height:55vh;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+#ns{color:var(--mut);font-size:13px}
+#dict{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);z-index:9;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 6px 24px #0003;max-width:520px;margin:auto}
+#dict[hidden]{display:none}#dict button{font:inherit;margin:8px 8px 0 0;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink)}
+@media(min-width:900px){
+ main{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+ #p{display:block;grid-row:1/span 2;position:sticky;top:110px;max-height:calc(100vh - 210px);overflow:auto;padding-right:8px}
+ #q.on,#n.on{grid-column:2}nav button[data-t=p]{display:none}
+}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">IELTS Reading</h1>
+<nav><button data-t="p">Passage</button><button data-t="q">Questions</button><button data-t="n">Notes</button></nav></header>
+<main>
+ <section id="p"></section>
+ <section id="q"></section>
+ <section id="n"><textarea id="note" placeholder="Write down new words, ideas and evidence here. Notes save automatically."></textarea><div id="ns"></div></section>
+</main>
+<div id="dict" hidden></div>
+<div id="bar"><button id="go" disabled>Loading…</button></div>
+<script>
+const URL_='https://bxmqcuhbvqnxhbflhtln.supabase.co', KEY='sb_publishable_IsS96wJTQ4XgeQC2CuRZXQ_7SlvITjA';
+const SB=supabase.createClient(URL_,KEY), tg=window.Telegram&&Telegram.WebApp;
+if(tg){tg.ready();tg.expand();}
+const $=s=>document.querySelector(s), wide=()=>matchMedia('(min-width:900px)').matches;
+let test,uid,submitted=false,timer,word='';
+
+function tab(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const fail=m=>{$('#go').textContent='Could not load';$('#q').innerHTML='<p>'+m+'</p>';tab('q');};
+
+async function init(){
+ let {data:{session}}=await SB.auth.getSession();
+ if(!session){const r=await SB.auth.signInAnonymously();if(r.error)return fail('Sign-in failed: '+r.error.message+'. Check that anonymous sign-ins are enabled in Supabase.');session=r.data.session;}
+ uid=session.user.id;
+ const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+ if(u)SB.from('profiles').upsert({id:uid,telegram_id:u.id,name:[u.first_name,u.last_name].filter(Boolean).join(' ')});
+ const id=new URLSearchParams(location.search).get('test')||'reading-1';
+ const {data,error}=await SB.from('tests').select('*').eq('id',id).single();
+ if(error)return fail('Test not found: '+error.message);
+ test=data;render();
+ const n=await SB.from('notes').select('body').eq('user_id',uid).eq('test_id',test.id).maybeSingle();
+ if(n.data)$('#note').value=n.data.body;
+ tab(wide()?'q':'p');
+}
+
+function render(){
+ $('#ttl').textContent=test.title;
+ $('#p').innerHTML='<h2>'+test.passage_title+'</h2>'+test.passage.split(/\n\n+/).map(t=>'<p>'+t.replace(/[A-Za-z][A-Za-z’'-]*/g,w=>'<span class="w">'+w+'</span>')+'</p>').join('');
+ $('#q').innerHTML='<div id="score" hidden></div>'+test.questions.map(g=>'<div class="grp"><h3>'+g.title+'</h3><p class="ins">'+g.instruction+'</p>'+g.items.map(i=>
+  '<div class="it" id="i'+i.n+'"><b>'+i.n+'</b><div>'+(g.type==='fill'
+   ?i.text.replace('___','<input data-n="'+i.n+'" autocomplete="off" autocapitalize="off">')
+   :i.text+'<select data-n="'+i.n+'"><option value="">Choose…</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select>')
+  +'<span class="fix" hidden></span></div></div>').join('')+'</div>').join('');
+ const b=$('#go');b.disabled=false;b.textContent='Check my answers';b.onclick=submit;
+}
+
+async function submit(){
+ if(submitted)return;
+ const a={};document.querySelectorAll('[data-n]').forEach(e=>a[e.dataset.n]=e.value.trim());
+ const b=$('#go');b.disabled=true;b.textContent='Checking…';
+ const {data,error}=await SB.rpc('submit_attempt',{p_test:test.id,p_answers:a});
+ if(error){const s=$('#score');s.hidden=false;s.textContent='Could not check your answers: '+error.message;b.disabled=false;b.textContent='Try again';tab('q');return;}
+ submitted=true;
+ document.querySelectorAll('[data-n]').forEach(e=>e.disabled=true);
+ for(const [n,r] of Object.entries(data.results)){
+  const it=$('#i'+n);it.classList.add(r.ok?'ok':'bad');
+  const f=it.querySelector('.fix');f.hidden=false;f.textContent=r.ok?'Correct':'Correct answer: '+r.correct;}
+ const s=$('#score');s.hidden=false;s.innerHTML='<b>'+data.score+'</b> / '+data.total+' correct';
+ b.textContent='Done';tab('q');scrollTo(0,0);
+}
+
+async function lookup(w){
+ try{const r=await fetch('https://api.dictionaryapi.dev/v2/entries/en/'+encodeURIComponent(w));
+  if(r.ok){const m=(await r.json())[0].meanings[0],x=m.definitions[0];
+   return '<i>'+m.partOfSpeech+'</i> — '+x.definition+(x.example?'<br><small>“'+x.example+'”</small>':'');}}catch(_){}
+ try{const r=await fetch('https://api.datamuse.com/words?sp='+encodeURIComponent(w)+'&md=d&max=1');
+  const d=(await r.json())[0],f=d&&d.defs&&d.defs[0];
+  if(f){const [p,...t]=f.split('\t');return '<i>'+({n:'noun',v:'verb',adj:'adjective',adv:'adverb'}[p]||p)+'</i> — '+t.join(' ');}}catch(_){}
+ return 'No definition found for this word.';
+}
+
+if(tg){
+ const pad=()=>{const s=tg.isFullscreen?((tg.safeAreaInset&&tg.safeAreaInset.top)||0)+((tg.contentSafeAreaInset&&tg.contentSafeAreaInset.top)||0):0;
+  document.querySelector('header').style.paddingTop=(s+10)+'px';};
+ ['fullscreenChanged','safeAreaChanged','contentSafeAreaChanged'].forEach(ev=>tg.onEvent&&tg.onEvent(ev,pad));
+ try{if(tg.requestFullscreen&&tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0')&&!tg.isFullscreen)tg.requestFullscreen();}catch(_){}
+ pad();
+}
+
+$('#p').addEventListener('click',async e=>{
+ const w=e.target.closest('.w');if(!w)return;
+ document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'));w.classList.add('sel');
+ word=w.textContent.toLowerCase().replace(/^[-’']+|[-’']+$/g,'');
+ const d=$('#dict');d.hidden=false;d.innerHTML='<b>'+word+'</b> …';
+ const def=await lookup(word);
+ d.innerHTML='<b>'+word+'</b> '+def+'<br><button id="add">Add to notes</button><button id="cls">Close</button>';
+ $('#cls').onclick=()=>{d.hidden=true;w.classList.remove('sel');};
+ $('#add').onclick=()=>{const t=$('#note'),line=word+' — '+d.textContent.replace(word,'').replace(/Add to notesClose$/,'').trim().slice(0,160);
+  t.value+=(t.value&&!t.value.endsWith('\n')?'\n':'')+line+'\n';t.dispatchEvent(new Event('input'));d.hidden=true;w.classList.remove('sel');};
+});
+
+$('#note').addEventListener('input',()=>{
+ $('#ns').textContent='Saving…';clearTimeout(timer);
+ timer=setTimeout(async()=>{const {error}=await SB.from('notes').upsert({user_id:uid,test_id:test.id,body:$('#note').value,updated_at:new Date().toISOString()});
+  $('#ns').textContent=error?'Could not save notes':'Saved';},800);
+});
+init();
+</script>
+</body>
+</html>
