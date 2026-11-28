@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
 <style>
 :root{--bg:#ece8e1;--card:#fff;--ink:#1d2228;--mut:#6a727b;--line:#ddd7cd;--acc:#c2410c;--onacc:#fff;--gold:#b7791f;--h1:#fff;--h2:#ffe3d2}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1318;--card:#1a2027;--ink:#eceff2;--mut:#8f9aa5;--line:#2a323b;--acc:#f2682a;--onacc:#1a0c04;--gold:#e8b64a;--h1:#222b34;--h2:#3a2418}}
@@ -154,9 +155,7 @@ nav button.on{color:var(--acc);background:var(--bg)}
 </div></div>
 
 <script>
-const URL_='https://bxmqcuhbvqnxhbflhtln.supabase.co', KEY='sb_publishable_IsS96wJTQ4XgeQC2CuRZXQ_7SlvITjA';
-const SB=supabase.createClient(URL_,KEY), tg=window.Telegram&&Telegram.WebApp, $=s=>document.querySelector(s);
-const S={name:'',target:null,exam:null,rows:[],best:{},tests:[],uid:null};
+const S={name:'',target:null,exam:null,rows:[],best:{},tests:[],uid:null,ledger:[],coins:0,today:false,claimed:false};
 const RANKS=[[0,'Recruit'],[1,'Private'],[3,'Corporal'],[6,'Sergeant'],[10,'Captain'],[15,'Major'],[25,'General']];
 const BANDS=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
 const band=p=>{const n=Math.round(p*40);for(const [a,b] of BANDS)if(n>=a)return b;return 2;};
@@ -174,7 +173,10 @@ function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle(
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='reading'?'practice':v)));scrollTo(0,0);}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-$('#mb').onclick=()=>go('reading');
+$('#mb').onclick=async()=>{
+ if(S.today&&!S.claimed){const {error}=await SB.rpc('claim_mission');if(!error)await load();}
+ else if(!S.claimed)go('reading');
+};
 
 function render(){
  const bests=Object.values(S.best), n=S.rows.length;
@@ -182,7 +184,7 @@ function render(){
  $('#nm').textContent=S.name||'soldier';
  $('#av').textContent=(S.name||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
  $('#rk').textContent=[...RANKS].reverse().find(r=>n>=r[0])[1];
- $('#medals').textContent=bests.filter(r=>r.score/r.total>=.7).length;
+ $('#medals').textContent=S.coins;
  $('#tb').textContent=S.target?Number(S.target).toFixed(1):'–';
  $('#pill').textContent='TARGET '+(S.target?Number(S.target).toFixed(1):'–');
  let d='Set your exam date';
@@ -192,9 +194,11 @@ function render(){
  $('#cap').textContent=bd==null?'Finish a test to see your band':'Estimated band: '+bd.toFixed(1);
  $('#pips').innerHTML=pips(bd);$('#pr').innerHTML=pips(bd);$('#pl').innerHTML=pips(null);
  $('#rb').textContent=bd==null?'–':bd.toFixed(1);
- const today=S.rows.some(r=>new Date(r.created_at).toDateString()===new Date().toDateString());
- $('#ms').textContent=today?'Mission complete. Well fought!':'Finish 1 test today';
- $('#mb').textContent=today?'DONE':'GO';$('#mb').classList.toggle('ok',today);
+ const tk=d=>new Date(new Date(d).getTime()+5*36e5).toISOString().slice(0,10), day=tk(Date.now());
+ const today=S.rows.some(r=>tk(r.created_at)===day), claimed=S.ledger.some(l=>l.reason==='mission'&&l.ref===day);
+ S.today=today;S.claimed=claimed;
+ $('#ms').textContent=claimed?'Mission complete. +3 coins earned!':today?'Test done! Claim your coins':'Finish 1 test today';
+ $('#mb').textContent=claimed?'DONE':today?'CLAIM +3':'GO';$('#mb').classList.toggle('ok',claimed);
  $('#rcount').textContent=S.tests.length+(S.tests.length===1?' test':' tests');
  const tests=[...S.tests].sort((x,y)=>x.id.localeCompare(y.id,undefined,{numeric:true}));
  $('#list').innerHTML=tests.length?tests.map(x=>{
@@ -206,20 +210,24 @@ function render(){
 
 async function init(){
  render();
- let {data:{session}}=await SB.auth.getSession();
- if(!session){const r=await SB.auth.signInAnonymously();if(r.error){$('#list').innerHTML='<p class="empty">Sign-in failed: '+r.error.message+'</p>';return;}session=r.data.session;}
+ let session;
+ try{session=await getSession();}catch(e){$('#list').innerHTML='<p class="empty">Sign-in failed: '+e.message+'</p>';return;}
  S.uid=session.user.id;
  const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
- if(u){S.name=u.first_name;render();
-  await SB.from('profiles').upsert({id:S.uid,telegram_id:u.id,name:[u.first_name,u.last_name].filter(Boolean).join(' ')});}
- const [t,a,p]=await Promise.all([
+ if(u){S.name=u.first_name;render();}
+ await load();
+}
+async function load(){
+ const [t,a,p,c]=await Promise.all([
   SB.from('tests').select('id,title,passage_title,questions'),
   SB.from('attempts').select('test_id,score,total,created_at'),
-  SB.from('profiles').select('target_band,exam_date').eq('id',S.uid).maybeSingle()]);
+  SB.from('profiles').select('target_band,exam_date').eq('id',S.uid).maybeSingle(),
+  SB.from('coin_ledger').select('amount,reason,ref')]);
  if(t.error){$('#list').innerHTML='<p class="empty">Could not load tests: '+t.error.message+'</p>';return;}
  S.tests=t.data;S.rows=a.data||[];S.best={};
  S.rows.forEach(r=>{const b=S.best[r.test_id];if(!b||r.score>b.score)S.best[r.test_id]=r;});
  if(p.data){S.target=p.data.target_band;S.exam=p.data.exam_date;}
+ S.ledger=c.data||[];S.coins=S.ledger.reduce((n,l)=>n+l.amount,0);
  render();
 }
 
