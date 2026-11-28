@@ -25,3 +25,8 @@ async function getSession(){
  }
  return session;
 }
+
+// Shows any unexpected error on screen, so problems can be reported with the exact message.
+function showErr(m){const d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#b3261e;color:#fff;padding:8px 12px;border-radius:8px;font:13px sans-serif';d.textContent='Error: '+m;d.onclick=()=>d.remove();document.body.appendChild(d);}
+addEventListener('error',e=>showErr(e.message));
+addEventListener('unhandledrejection',e=>showErr(e.reason&&e.reason.message||e.reason));
