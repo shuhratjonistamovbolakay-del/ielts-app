@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
 <style>
 :root{--bg:#eef2f5;--card:#fff;--ink:#16222c;--mut:#5b6b78;--line:#d5dde3;--acc:#0e7c6b;--onacc:#fff;--bad:#b3261e;--hl:#ffe08a}
 @media(prefers-color-scheme:dark){:root{--bg:#10181e;--card:#18232b;--ink:#e7eef3;--mut:#93a4b1;--line:#2a3944;--acc:#3cc2a8;--onacc:#06251f;--bad:#ff8a80;--hl:#6b5a14}}
@@ -47,7 +48,7 @@ section{display:none}section.on{display:block}
 </style>
 </head>
 <body>
-<header><h1 id="ttl">IELTS Reading</h1>
+<header><h1><a href="./" style="color:var(--acc);text-decoration:none">← Home</a> <span id="ttl" style="margin-left:8px">IELTS Reading</span></h1>
 <nav><button data-t="p">Passage</button><button data-t="q">Questions</button><button data-t="n">Notes</button></nav></header>
 <main>
  <section id="p"></section>
@@ -57,10 +58,8 @@ section{display:none}section.on{display:block}
 <div id="dict" hidden></div>
 <div id="bar"><button id="go" disabled>Loading…</button></div>
 <script>
-const URL_='https://bxmqcuhbvqnxhbflhtln.supabase.co', KEY='sb_publishable_IsS96wJTQ4XgeQC2CuRZXQ_7SlvITjA';
-const SB=supabase.createClient(URL_,KEY), tg=window.Telegram&&Telegram.WebApp;
-if(tg){tg.ready();tg.expand();}
-const $=s=>document.querySelector(s), wide=()=>matchMedia('(min-width:900px)').matches;
+if(tg){tg.ready();tg.expand();if(tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(()=>{location.href='./';});}}
+const wide=()=>matchMedia('(min-width:900px)').matches;
 let test,uid,submitted=false,timer,word='';
 
 function tab(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
@@ -69,11 +68,9 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t
 const fail=m=>{$('#go').textContent='Could not load';$('#q').innerHTML='<p>'+m+'</p>';tab('q');};
 
 async function init(){
- let {data:{session}}=await SB.auth.getSession();
- if(!session){const r=await SB.auth.signInAnonymously();if(r.error)return fail('Sign-in failed: '+r.error.message+'. Check that anonymous sign-ins are enabled in Supabase.');session=r.data.session;}
+ let session;
+ try{session=await getSession();}catch(e){return fail('Sign-in failed: '+e.message);}
  uid=session.user.id;
- const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
- if(u)SB.from('profiles').upsert({id:uid,telegram_id:u.id,name:[u.first_name,u.last_name].filter(Boolean).join(' ')});
  const id=new URLSearchParams(location.search).get('test')||'reading-1';
  const {data,error}=await SB.from('tests').select('*').eq('id',id).single();
  if(error)return fail('Test not found: '+error.message);
@@ -105,7 +102,7 @@ async function submit(){
  for(const [n,r] of Object.entries(data.results)){
   const it=$('#i'+n);it.classList.add(r.ok?'ok':'bad');
   const f=it.querySelector('.fix');f.hidden=false;f.textContent=r.ok?'Correct':'Correct answer: '+r.correct;}
- const s=$('#score');s.hidden=false;s.innerHTML='<b>'+data.score+'</b> / '+data.total+' correct';
+ const s=$('#score');s.hidden=false;s.innerHTML='<b>'+data.score+'</b> / '+data.total+' correct'+(data.coins?'<br><span style="color:var(--gold,#b7791f)">+'+data.coins+' coins earned</span>':'');
  b.textContent='Done';tab('q');scrollTo(0,0);
 }
 
