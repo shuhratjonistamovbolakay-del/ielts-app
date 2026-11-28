@@ -45,6 +45,7 @@ h2{font:700 19px "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transfo
 .tile .i{width:30px;height:30px;color:var(--acc)}
 .tile span,.tag{font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:0 8px}
 .soon{opacity:.6}
+.lab{display:inline-block;font-size:11px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:middle}
 button.card{width:100%;text-align:left;font:inherit;color:var(--ink)}.btn:disabled{opacity:.5}
 .mode{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font:inherit;color:var(--ink)}.mode small{display:block;color:var(--mut)}.mode.sel{border-color:var(--acc)}
 .pp{display:flex;gap:8px}.pp button{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;background:none;font:inherit;color:var(--ink);font-weight:700}
@@ -207,8 +208,8 @@ function render(){
  const tests=[...S.tests].sort((x,y)=>(x.sort-y.sort)||x.id.localeCompare(y.id,undefined,{numeric:true}));
  $('#list').innerHTML=tests.length?tests.map(x=>{
   const b=S.best[x.id];
-  return '<button class="card" data-t="'+x.id+'"><span class="tag'+(b?' done':'')+'">'+(b?'Best '+b.score+'/'+b.total:'New')+'</span>'
-   +'<div class="t">'+x.title+'</div><div class="s">'+(x.blurb||'')+'<br>'+x.nq+' questions · '+x.minutes+' min</div>'
+  return '<button class="card" onclick="openMs(\''+x.id+'\')"><span class="tag'+(b?' done':'')+'">'+(b?'Best '+b.score+'/'+b.total:'New')+'</span>'
+   +'<div class="t">'+x.title+(x.tag?'<span class="lab">'+x.tag+'</span>':'')+'</div><div class="s">'+(x.blurb||'')+'<br>'+x.nq+' questions · '+x.minutes+' min</div>'
    +(b?'<div class="bar"><i style="width:'+Math.round(b.score/b.total*100)+'%"></i></div>':'')+'</button>';}).join(''):'<p class="empty">No tests yet.</p>';
 }
 
@@ -223,7 +224,7 @@ async function init(){
 }
 async function load(){
  const [t,a,p,c]=await Promise.all([
-  SB.from('tests').select('id,title,minutes,nq,np,blurb,premium,sort').order('sort'),
+  SB.from('tests').select('id,title,tag,minutes,nq,np,blurb,premium,sort').order('sort'),
   SB.from('attempts').select('test_id,score,total,created_at,part'),
   SB.from('profiles').select('target_band,exam_date').eq('id',S.uid).maybeSingle(),
   SB.from('coin_ledger').select('amount,reason,ref')]);
@@ -237,23 +238,20 @@ async function load(){
 
 // Mode chooser
 let CUR=null,MD=null;
-$('#list').onclick=e=>{const c=e.target.closest('[data-t]');if(c){CUR=S.tests.find(t=>t.id===c.dataset.t);MD=null;drawMs();$('#ms').hidden=false;}};
+function openMs(id){CUR=S.tests.find(t=>t.id===id);if(!CUR)return;MD=null;drawMs();$('#ms').hidden=false;}
+function closeMs(){$('#ms').hidden=true;}
+function pickMode(m){MD=m;drawMs();}
+function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p;}
 function drawMs(){
  const t=CUR,b=S.best[t.id],mo=[['study','Study mode','Your own pace. Answers and explanations while you work.'],['exam','Exam mode','Strict timer. Result and coins at the end.']];
  if(b)mo.push(['analysis','Analysis mode','Find each answer in the text, fix your mistakes, learn why.']);
- $('#ms>div').innerHTML='<h2 style="margin-top:0">'+t.title+'</h2><p style="color:var(--mut);margin:0 0 8px">Choose a mode</p>'
-  +mo.map(m=>'<button class="mode'+(MD===m[0]?' sel':'')+'" data-m="'+m[0]+'"><b>'+m[1]+'</b><small>'+m[2]+'</small></button>').join('')
-  +'<button class="btn" id="go1"'+(MD?'':' disabled')+'>'+(MD==='analysis'?'Open analysis':'Start full test · '+t.minutes+' min · '+t.nq+' questions')+'</button>'
-  +(MD&&MD!=='analysis'?'<p style="color:var(--mut);margin:12px 0 6px">Or practise one part</p><div class="pp">'+Array.from({length:t.np},(_,i)=>'<button data-p="'+(i+1)+'">Part '+(i+1)+'</button>').join('')+'</div>':'')
-  +'<button class="btn ok" id="x1" style="margin-top:10px">CLOSE</button>';
+ $('#ms>div').innerHTML='<h2 style="margin-top:0">'+t.title+(t.tag?'<span class="lab">'+t.tag+'</span>':'')+'</h2><p style="color:var(--mut);margin:0 0 8px">Choose a mode</p>'
+  +mo.map(m=>'<button class="mode'+(MD===m[0]?' sel':'')+'" onclick="pickMode(\''+m[0]+'\')"><b>'+m[1]+'</b><small>'+m[2]+'</small></button>').join('')
+  +'<button class="btn" onclick="startTest(0)"'+(MD?'':' disabled')+'>'+(MD==='analysis'?'Open analysis':'Start full test · '+t.minutes+' min · '+t.nq+' questions')+'</button>'
+  +(MD&&MD!=='analysis'?'<p style="color:var(--mut);margin:12px 0 6px">Or practise one part</p><div class="pp">'+Array.from({length:t.np},(_,i)=>'<button onclick="startTest('+(i+1)+')">Part '+(i+1)+'</button>').join('')+'</div>':'')
+  +'<button class="btn ok" onclick="closeMs()" style="margin-top:10px">CLOSE</button>';
 }
-$('#ms').onclick=e=>{
- if(e.target.id==='ms'||e.target.id==='x1'){$('#ms').hidden=true;return;}
- const m=e.target.closest('[data-m]');if(m){MD=m.dataset.m;drawMs();return;}
- const go=p=>{location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p;};
- if(e.target.id==='go1'&&MD)go(0);
- const p=e.target.closest('[data-p]');if(p&&MD)go(p.dataset.p);
-};
+$('#ms').onclick=e=>{if(e.target.id==='ms')closeMs();};
 
 // Goals sheet
 for(let b=5;b<=9;b+=.5)$('#tbs').insertAdjacentHTML('beforeend','<option value="'+b+'">'+b.toFixed(1)+'</option>');
