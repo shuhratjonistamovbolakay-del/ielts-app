@@ -39,11 +39,17 @@ main{max-width:560px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 14p
 .btn{border:0;border-radius:10px;background:var(--acc);color:var(--onacc);font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:9px 16px;width:100%}
 .btn.ok{background:var(--bg);color:var(--acc);border:1px solid var(--acc)}
 h2{font:700 19px "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;margin:22px 0 10px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;font:inherit;color:var(--ink);font-weight:700;position:relative}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;font:inherit;font-size:13px;color:var(--ink);font-weight:700;position:relative}
 .tile .i{width:30px;height:30px;color:var(--acc)}
 .tile span,.tag{font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:0 8px}
 .soon{opacity:.6}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:158px;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:6px}
+.pc .ic{width:46px;height:46px;border-radius:14px;background:var(--bg);display:grid;place-items:center;color:var(--acc);margin-bottom:6px}.pc .ic .i{width:26px;height:26px}
+.pc b{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.03em}.pc small{color:var(--mut);font-size:13px;line-height:1.35}
+.pc .tag{position:absolute;top:12px;right:12px}.pc.soon{opacity:.62}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--acc);font:700 14px "Public Sans",sans-serif;padding:0;margin-bottom:8px}
 .skills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .skill{padding:14px}.skill b{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.03em;display:flex;justify-content:space-between}
 .skill b em{font-style:normal;color:var(--acc)}.skill .pips{margin-top:12px}
@@ -53,7 +59,7 @@ h2{font:700 19px "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transfo
 .bar{height:6px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}.empty .i{width:44px;height:44px;color:var(--acc);margin-bottom:8px}
 nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-width:536px;margin:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 8px 30px #0004}
-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mut);font:600 12px "Public Sans",sans-serif;padding:8px 2px;border-radius:16px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mut);font:600 11px "Public Sans",sans-serif;padding:8px 2px;border-radius:16px}
 nav button.on{color:var(--acc);background:var(--bg)}
 #sheet{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:flex-end}#sheet[hidden]{display:none}
 #sheet>div{background:var(--card);width:100%;max-width:560px;margin:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px)}
@@ -73,6 +79,9 @@ nav button.on{color:var(--acc);background:var(--bg)}
 <symbol id="hs" viewBox="0 0 24 24"><path d="M5 14v-2a7 7 0 0114 0v2M5 14h3v5H6a1 1 0 01-1-1zM19 14h-3v5h2a1 1 0 001-1z"/></symbol>
 <symbol id="md" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M8.5 3L12 10l3.5-7M12 13v4"/></symbol>
 <symbol id="ch" viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
+<symbol id="ar" viewBox="0 0 24 24"><path d="M5 4h11v16H7a2 2 0 01-2-2zM16 8h3v10a2 2 0 01-2 2M8 8h5M8 12h5M8 16h3"/></symbol>
+<symbol id="pd" viewBox="0 0 24 24"><circle cx="12" cy="11" r="2"/><path d="M8 7a6 6 0 000 8M16 7a6 6 0 010 8M5 4.5a10 10 0 000 13M19 4.5a10 10 0 010 13M12 13v7"/></symbol>
+<symbol id="bm" viewBox="0 0 24 24"><path d="M7 4h10v17l-5-4-5 4z"/></symbol>
 <symbol id="pn" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
 </defs></svg>
 <main>
@@ -99,8 +108,10 @@ nav button.on{color:var(--acc);background:var(--bg)}
   </div>
   <h2>Choose your battle</h2>
   <div class="tiles">
-   <button class="tile" data-go="practice"><svg class="i"><use href="#bk"/></svg>Reading</button>
-   <div class="tile soon"><svg class="i"><use href="#hs"/></svg>Listening<span>Soon</span></div>
+   <div class="tile soon"><svg class="i"><use href="#hs"/></svg>Listening</div>
+   <button class="tile" data-go="reading"><svg class="i"><use href="#bk"/></svg>Reading</button>
+   <div class="tile soon"><svg class="i"><use href="#ar"/></svg>Articles</div>
+   <div class="tile soon"><svg class="i"><use href="#pd"/></svg>Podcast</div>
   </div>
   <h2>Bands by skill</h2>
   <div class="skills">
@@ -109,7 +120,16 @@ nav button.on{color:var(--acc);background:var(--bg)}
   </div>
  </section>
 
- <section class="view" id="v-practice"><h2 style="margin-top:6px">Reading</h2><div id="list"><p class="empty">Loading…</p></div></section>
+ <section class="view" id="v-practice"><h2 style="margin-top:6px">Practice</h2>
+  <div class="pgrid">
+   <div class="pc soon"><span class="tag">Soon</span><div class="ic"><svg class="i"><use href="#hs"/></svg></div><b>Listening</b><small>Audio tests, scored instantly</small></div>
+   <button class="pc" data-go="reading"><span class="tag" id="rcount">–</span><div class="ic"><svg class="i"><use href="#bk"/></svg></div><b>Reading</b><small>Exam-style passages and questions</small></button>
+   <div class="pc soon"><span class="tag">Soon</span><div class="ic"><svg class="i"><use href="#ar"/></svg></div><b>Articles</b><small>Read, learn new words, summarize</small></div>
+   <div class="pc soon"><span class="tag">Soon</span><div class="ic"><svg class="i"><use href="#pd"/></svg></div><b>Podcast</b><small>Real talks with questions as you listen</small></div>
+  </div>
+ </section>
+ <section class="view" id="v-reading"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Reading</h2><div id="list"><p class="empty">Loading…</p></div></section>
+ <section class="view" id="v-vocab"><div class="empty"><svg class="i"><use href="#bm"/></svg><h2 style="margin-top:0">Vocab</h2>Words you save from articles will be kept here, with flashcards and quizzes to practice them. Coming soon.</div></section>
  <section class="view" id="v-rank"><div class="empty"><svg class="i"><use href="#tr"/></svg><h2 style="margin-top:0">Ranking</h2>The leaderboard is being built. Soon you will see how you stand against the other soldiers.</div></section>
  <section class="view" id="v-prog"><div class="empty"><svg class="i"><use href="#ch"/></svg><h2 style="margin-top:0">Progress</h2>Weekly and monthly progress charts are coming soon.</div></section>
 </main>
@@ -118,6 +138,7 @@ nav button.on{color:var(--acc);background:var(--bg)}
  <button data-v="home" class="on"><svg class="i"><use href="#sh"/></svg>Home</button>
  <button data-v="practice"><svg class="i"><use href="#sw"/></svg>Practice</button>
  <button data-v="rank"><svg class="i"><use href="#tr"/></svg>Ranking</button>
+ <button data-v="vocab"><svg class="i"><use href="#bm"/></svg>Vocab</button>
  <button data-v="prog"><svg class="i"><use href="#ch"/></svg>Progress</button>
 </nav>
 
@@ -150,10 +171,10 @@ if(tg){
  pad();
 }
 function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0);}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='reading'?'practice':v)));scrollTo(0,0);}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-$('#mb').onclick=()=>go('practice');
+$('#mb').onclick=()=>go('reading');
 
 function render(){
  const bests=Object.values(S.best), n=S.rows.length;
@@ -174,6 +195,7 @@ function render(){
  const today=S.rows.some(r=>new Date(r.created_at).toDateString()===new Date().toDateString());
  $('#ms').textContent=today?'Mission complete. Well fought!':'Finish 1 test today';
  $('#mb').textContent=today?'DONE':'GO';$('#mb').classList.toggle('ok',today);
+ $('#rcount').textContent=S.tests.length+(S.tests.length===1?' test':' tests');
  const tests=[...S.tests].sort((x,y)=>x.id.localeCompare(y.id,undefined,{numeric:true}));
  $('#list').innerHTML=tests.length?tests.map(x=>{
   const q=x.questions.reduce((c,g)=>c+g.items.length,0), b=S.best[x.id];
