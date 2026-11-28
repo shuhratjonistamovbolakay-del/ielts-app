@@ -59,7 +59,7 @@ input[type=text],select{font:inherit;color:var(--ink);background:var(--card);bor
 </head>
 <body class="sl">
 <header>
- <span class="logo">BATTLEGROUND</span><span id="tm">00:00</span><span class="pill" id="pl">REAL EXAM</span>
+ <span class="logo" id="lg">TEST</span><span id="tm">00:00</span><span class="pill" id="pl"></span>
  <button class="ib" id="fs" title="Full screen">⤢</button><button class="ib" id="nb" title="Notes">✎</button>
 </header>
 <div id="ban"></div>
@@ -91,7 +91,7 @@ async function init(){
  const r=await SB.from('tests').select('*').eq('id',TID).maybeSingle();
  if(r.error||!r.data)return fail('Test not found.');
  T=r.data;P=(PART?[{p:T.parts[PART-1]}]:T.parts.map(p=>({p}))).filter(x=>x.p);
- $('#pl').textContent=MODE==='exam'?'EXAM MODE':MODE==='study'?'STUDY MODE':'ANALYSIS';
+ $('#lg').textContent=T.title;$('#pl').textContent=T.tag||'';
  const n=await SB.from('notes').select('body').eq('user_id',uid).eq('test_id',TID).maybeSingle();
  if(n.data)$('#note').value=n.data.body;
  if(MODE==='analysis')return analysisMode();
@@ -119,7 +119,7 @@ function qhtml(g){
 
 function showPart(i,keep){
  cur=i;const p=P[i].p;
- $('#ban').innerHTML='<b>'+p.title+'</b>'+p.ban;
+ $('#ban').innerHTML='<b>'+p.title+' · '+({exam:'Exam mode',study:'Study mode',analysis:'Analysis'}[MODE]||'')+'</b>'+p.ban;
  $('#L').innerHTML='<h2>'+p.heading+'</h2><p class="sub">'+p.sub+'</p>'+p.paras.map(t=>'<p>'+t.replace(/^([A-H])\.\s/,'<b>$1</b>&nbsp; ')+'</p>').join('')+p.notes.map(t=>'<p class="fn">'+t+'</p>').join('');
  $('#R').innerHTML=p.groups.map(qhtml).join('');
  document.querySelectorAll('#R [data-n]').forEach(e=>{const v=A[e.dataset.n];if(v==null)return;if(e.type==='radio')e.checked=e.value===v;else e.value=v;});
