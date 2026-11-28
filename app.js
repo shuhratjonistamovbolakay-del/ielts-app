@@ -1,0 +1,27 @@
+// Shared by every page: Supabase client, Telegram object and sign-in.
+const URL_='https://bxmqcuhbvqnxhbflhtln.supabase.co', KEY='sb_publishable_IsS96wJTQ4XgeQC2CuRZXQ_7SlvITjA';
+const SB=supabase.createClient(URL_,KEY), tg=window.Telegram&&Telegram.WebApp, $=s=>document.querySelector(s);
+
+// Inside Telegram: the server checks Telegram's signed data and returns a real session.
+// In a normal browser (testing only): anonymous session, which cannot earn coins.
+async function getSession(){
+ let {data:{session}}=await SB.auth.getSession();
+ const init=tg&&tg.initData;
+ if(init){
+  const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
+  const same=session&&session.user.user_metadata&&u&&session.user.user_metadata.telegram_id===u.id;
+  if(!same){
+   const r=await fetch(URL_+'/functions/v1/telegram-auth',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({initData:init})});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok||!j.access_token)throw new Error(j.error||'Telegram sign-in failed ('+r.status+')');
+   const s=await SB.auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token});
+   if(s.error)throw s.error;
+   session=s.data.session;
+  }
+ }else if(!session){
+  const r=await SB.auth.signInAnonymously();
+  if(r.error)throw r.error;
+  session=r.data.session;
+ }
+ return session;
+}
