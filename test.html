@@ -57,20 +57,45 @@ input[type=text],select{font:inherit;color:var(--ink);background:var(--card);bor
 .row button{margin-top:6px;border:1px solid var(--line);background:none;border-radius:8px;padding:3px 10px;font-size:13px}
 .btn{border:0;background:var(--acc);color:var(--onacc);font-weight:700;border-radius:10px;padding:10px 18px;margin:12px 8px 12px 0}
 #back{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:9;border:0;background:var(--acc);color:var(--onacc);font-weight:700;border-radius:99px;padding:9px 18px;box-shadow:0 4px 16px #0006}#back[hidden]{display:none}
+
+:root[data-th=light]{--bg:#ece8e1;--card:#fff;--ink:#1d2228;--mut:#6a727b;--line:#ddd7cd;--acc:#c2410c;--onacc:#fff;--ok:#0e7c4a;--bad:#b3261e;--hl:#ffe08a;--ban:#efece6}
+:root[data-th=dark]{--bg:#0f1318;--card:#1a2027;--ink:#eceff2;--mut:#8f9aa5;--line:#2a323b;--acc:#f2682a;--onacc:#1a0c04;--ok:#4ad08a;--bad:#ff8a80;--hl:#6b5a14;--ban:#222a32}
+#L p,#R{font-size:var(--fz,16.5px)}
+#tm,#tm.low{display:flex;gap:3px;background:none;padding:0;border-radius:0}
+#tm i{font:700 22px "Barlow Condensed",sans-serif;font-style:normal;background:var(--ink);color:var(--bg);border-radius:6px;width:24px;height:34px;display:grid;place-items:center}
+#tm b{font-size:20px;align-self:center}#tm.low i{background:var(--bad);color:#fff}
+.pill{margin:0 auto}
+@media(max-width:560px){.pill{display:none}header{gap:6px}}
+#ban{margin:10px 12px 0;border:1px solid var(--line);border-radius:6px}
+#dv{position:relative}#dv::after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:26px;height:30px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;font-size:14px}
+input[type=text]{text-align:center;font-weight:700;width:11em}
+table.mg{width:100%;border-collapse:collapse;margin-top:6px}table.mg th{border-bottom:2px solid var(--ink);padding:4px 2px;text-align:center}
+table.mg td{border-bottom:1px solid var(--line);padding:8px 2px;text-align:center}table.mg td:first-child{text-align:left;padding-right:8px;width:100%}table.mg input{width:20px;height:20px;margin:0}
+.tf{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}.tf label{display:flex;gap:6px;align-items:center}
+.pt.on{border:0;border-bottom:3px solid var(--acc);border-radius:0;padding:5px 8px 2px;color:var(--ink)}
+.nb.cur{outline:2px solid var(--ink)}
+#fa{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);display:flex;gap:8px;z-index:7}
+#fa button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;box-shadow:0 2px 10px #0003}
+#bk{flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;font-weight:700}
+mark.hl{background:var(--hl);color:inherit}mark#ev{outline:2px solid var(--acc)}
+#tb{position:fixed;z-index:12;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px;display:flex;gap:4px;box-shadow:0 4px 16px #0006;user-select:none;-webkit-user-select:none}#tb[hidden]{display:none}
+#tb button{border:0;background:none;color:inherit;font-weight:700;padding:7px 12px;border-radius:8px}
 </style>
 </head>
 <body class="sl">
 <header>
  <span class="logo" id="lg">TEST</span><span id="tm">00:00</span><span class="pill" id="pl"></span>
- <button class="ib" id="fs" title="Full screen">⤢</button><button class="ib" id="nb" title="Notes">✎</button>
+ <button class="ib" id="th" title="Night mode">☾</button><button class="ib" id="fs" title="Full screen">⤢</button><button class="ib" id="nb" title="Notes">✎</button><button class="ib" id="fz" title="Text size">Aa</button>
 </header>
 <div id="ban"></div>
 <div id="tabs"><button data-s="L" class="on">Passage</button><button data-s="R">Questions</button></div>
 <div id="wrap"><section id="L"></section><div id="dv"></div><section id="R"></section></div>
 <div id="msg"></div>
-<footer id="ft"><div id="nav"></div><button id="sub">Submit</button></footer>
+<footer id="ft"><div id="nav"></div><button id="bk">‹ Back</button><button id="sub">✓ Submit</button></footer>
 <aside id="nt" hidden><div class="nh"><b>Notes</b><button id="nx">Close</button></div><textarea id="note" placeholder="Write down new words and ideas. Saved automatically."></textarea><small id="ns"></small></aside>
 <button id="back" hidden>← Back to results</button>
+<div id="fa"><button id="pv" title="Previous question">‹</button><button id="nx2" title="Next question">›</button></div>
+<div id="tb" hidden><button id="hb">Highlight</button><button id="cb">Clear</button></div>
 <div id="res" hidden></div>
 <script>
 const Qs=new URLSearchParams(location.search),TID=Qs.get('test'),MODE=Qs.get('mode')||'exam',PART=+Qs.get('part')||0;
@@ -78,7 +103,7 @@ const BT=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5]
 const band=s=>{for(const [a,b] of BT)if(s>=a)return b;return 2;};
 const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const wide=()=>matchMedia('(min-width:900px)').matches;
-let T,P=[],A={},cur=0,uid,done=false,secs=0,tick,ask=false,key,ana,nTimer;
+let HL={},curQ=0,T,P=[],A={},cur=0,uid,done=false,secs=0,tick,ask=false,key,ana,nTimer;
 
 function fail(m){$('#R').innerHTML='<p>'+m+'</p>';}
 async function init(){
@@ -101,28 +126,31 @@ async function init(){
  tick=setInterval(()=>{secs+=MODE==='exam'?-1:1;clock();if(MODE==='exam'&&secs<=0){clearInterval(tick);submit(true);}},1000);
  clock();showPart(0);
 }
-function clock(){const m=Math.floor(Math.max(secs,0)/60),s=Math.max(secs,0)%60;$('#tm').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('#tm').classList.toggle('low',MODE==='exam'&&secs<300);}
+function clock(){const v=Math.max(secs,0),x=String(Math.floor(v/60)).padStart(2,'0')+String(v%60).padStart(2,'0');
+ $('#tm').innerHTML='<i>'+x[0]+'</i><i>'+x[1]+'</i><b>:</b><i>'+x[2]+'</i><i>'+x[3]+'</i>';$('#tm').classList.toggle('low',MODE==='exam'&&secs<300);}
 
 function sel(n,o){return '<select data-n="'+n+'"><option value="">–</option>'+o.map(x=>'<option>'+x+'</option>').join('')+'</select>';}
 const chk=n=>MODE==='study'?'<button class="ck" data-c="'+n+'">Check</button><div class="why" id="w'+n+'"></div>':'';
 function body(g,x){
- if(g.type==='fill')return x.text.replace('___','<input type="text" data-n="'+x.n+'" autocomplete="off" autocapitalize="off">');
- if(g.type==='select')return x.text+'<br>'+sel(x.n,g.opts);
+ if(g.type==='fill')return x.text.replace('___','<input type="text" data-n="'+x.n+'" placeholder="'+x.n+'" autocomplete="off" autocapitalize="off">');
+ if(g.type==='select')return x.text+'<div class="tf">'+g.opts.map(o=>'<label><input type="radio" name="r'+x.n+'" data-n="'+x.n+'" value="'+o+'"> '+o+'</label>').join('')+'</div>';
  return x.text+x.opts.map(o=>'<label class="op"><input type="radio" name="r'+x.n+'" data-n="'+x.n+'" value="'+o[0]+'"><span><b>'+o[0]+'</b> '+o[1]+'</span></label>').join('');}
+const grid=g=>'<table class="mg"><tr><th></th>'+g.opts.map(o=>'<th>'+o+'</th>').join('')+'</tr>'+g.items.map(x=>'<tr id="q'+x.n+'"><td><span class="qn">'+x.n+'</span>'+x.text+chk(x.n)+'</td>'+g.opts.map(o=>'<td><input type="radio" name="r'+x.n+'" data-n="'+x.n+'" value="'+o+'"></td>').join('')+'</tr>').join('')+'</table>';
 function qhtml(g){
  let h='<div class="grp"><h3>'+g.title+'</h3><p class="ins">'+g.ins+'</p>';
  if(g.box)h+='<div class="box">'+g.box.join('\n')+'</div>';
  if(g.head)h+='<h4>'+g.head+'</h4>';
  if(g.type==='summary')h+='<p>'+g.body.replace(/\{(\d+)\}/g,(m,n)=>'<span class="qn" id="q'+n+'">'+n+'</span>'+sel(n,g.opts))+'</p>'+g.ns.map(chk).join('');
+ else if(g.type==='select'&&g.opts.length>3)h+=grid(g);
  else g.items.forEach(x=>{
   if(x.h)h+='<h4>'+x.h+'</h4>';else if(x.p)h+='<p class="pl">• '+x.p+'</p>';
   else h+='<div class="it" id="q'+x.n+'"><span class="qn">'+x.n+'</span><div>'+body(g,x)+chk(x.n)+'</div></div>';});
  return h+'</div>';}
 
 function showPart(i,keep){
- cur=i;const p=P[i].p;
+ cur=i;const p=P[i].p;if(!(curQ>=p.from&&curQ<=p.to))curQ=p.from;
  $('#ban').innerHTML='<b>'+p.title+' · '+({exam:'Exam mode',study:'Study mode',analysis:'Analysis'}[MODE]||'')+'</b>'+p.ban;
- $('#L').innerHTML='<h2>'+p.heading+'</h2><p class="sub">'+p.sub+'</p>'+p.paras.map(t=>'<p>'+t.replace(/^([A-H])\.\s/,'<b>$1</b>&nbsp; ')+'</p>').join('')+p.notes.map(t=>'<p class="fn">'+t+'</p>').join('');
+ $('#L').innerHTML=HL[i]||'<h2>'+p.heading+'</h2><p class="sub">'+p.sub+'</p>'+p.paras.map(t=>'<p>'+t.replace(/^([A-H])\.\s/,'<b>$1</b>&nbsp; ')+'</p>').join('')+p.notes.map(t=>'<p class="fn">'+t+'</p>').join('');
  $('#R').innerHTML=p.groups.map(qhtml).join('');
  document.querySelectorAll('#R [data-n]').forEach(e=>{const v=A[e.dataset.n];if(v==null)return;if(e.type==='radio')e.checked=e.value===v;else e.value=v;});
  if(done)document.querySelectorAll('#R [data-n]').forEach(e=>e.disabled=true);
@@ -132,11 +160,11 @@ function show(s){document.body.className=s==='L'?'sl':'sr';document.querySelecto
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.s));
 function nav(){
  $('#nav').innerHTML=P.map((x,i)=>{const p=x.p;
-  if(i===cur)return '<span class="pt on">'+p.title+'</span>'+rng(p.from,p.to).map(n=>'<button class="nb'+(A[n]?' ans':'')+'" data-g="'+n+'">'+n+'</button>').join('');
+  if(i===cur)return '<span class="pt on">'+p.title+'</span>'+rng(p.from,p.to).map(n=>'<button class="nb'+(A[n]?' ans':'')+(n===curQ?' cur':'')+'" data-g="'+n+'">'+n+'</button>').join('');
   return '<button class="pt" data-p="'+i+'">'+p.title+' <small>'+rng(p.from,p.to).filter(n=>A[n]).length+' of '+(p.to-p.from+1)+'</small></button>';}).join('');}
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.p)return showPart(+b.dataset.p);
- const q=$('#q'+b.dataset.g);if(q){show('R');q.scrollIntoView({block:'center'});}};
+ goQ(+b.dataset.g);};
 $('#R').addEventListener('input',e=>{const n=e.target.dataset.n;if(n){A[n]=e.target.value.trim();nav();}});
 $('#R').addEventListener('change',e=>{const n=e.target.dataset.n;if(n){A[n]=e.target.value.trim();nav();}});
 $('#R').addEventListener('click',async e=>{
@@ -189,6 +217,41 @@ async function analysisMode(){
  for(const n of Object.keys(key)){const ok=key[n].some(x=>x.toLowerCase().trim()===(A[n]||'').toLowerCase().trim());if(ok)sc++;res[n]={ok,correct:key[n][0]};}
  showPart(0);results({score:sc,total:Object.keys(key).length,results:res,coins:0});
 }
+
+const allN=()=>P.flatMap(x=>rng(x.p.from,x.p.to));
+function goQ(n){const i=P.findIndex(x=>n>=x.p.from&&n<=x.p.to);if(i<0)return;if(i!==cur)showPart(i,true);curQ=n;nav();show('R');const q=$('#q'+n);if(q)q.scrollIntoView({block:'center'});}
+$('#pv').onclick=()=>{const a=allN(),k=a.indexOf(curQ||a[0]);goQ(a[Math.max(0,k-1)]);};
+$('#nx2').onclick=()=>{const a=allN(),k=a.indexOf(curQ||a[0]);goQ(a[Math.min(a.length-1,k+1)]);};
+$('#R').addEventListener('focusin',e=>{const q=e.target.closest('[id^="q"]');if(q&&/^q\d+$/.test(q.id)){curQ=+q.id.slice(1);nav();}});
+$('#th').onclick=()=>{const d=document.documentElement,c=d.dataset.th||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.dataset.th=c==='dark'?'light':'dark';};
+const FZ=[15,16.5,18.5,21];let fzi=1;
+$('#fz').onclick=()=>{fzi=(fzi+1)%FZ.length;document.documentElement.style.setProperty('--fz',FZ[fzi]+'px');};
+let bk=false;
+$('#bk').onclick=()=>{if(done||bk){location.href='./';return;}bk=true;$('#bk').textContent='Leave?';setTimeout(()=>{bk=false;$('#bk').textContent='‹ Back';},3000);};
+
+// Highlighting: select text in the passage, then tap Highlight. Tap a highlight to clear it.
+let selR=null,tgt=null,st,keep=0;
+function hlRange(r){
+ const root=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentNode;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];
+ while(w.nextNode()){const n=w.currentNode;if(r.intersectsNode(n)&&n.nodeValue.trim())ns.push(n);}
+ ns.forEach(n=>{let a=0,b=n.nodeValue.length;if(n===r.startContainer)a=r.startOffset;if(n===r.endContainer)b=r.endOffset;if(a>=b)return;
+  const mid=n.splitText(a);mid.splitText(b-a);const m=document.createElement('mark');m.className='hl';mid.parentNode.insertBefore(m,mid);m.appendChild(mid);});
+}
+function unwrap(m){const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();}
+function placeTb(r){const b=$('#tb');b.hidden=false;$('#hb').hidden=!!tgt;const w=b.offsetWidth;
+ b.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';b.style.top=Math.max(6,r.top-52)+'px';}
+function hideTb(){$('#tb').hidden=true;tgt=null;}
+document.addEventListener('selectionchange',()=>{clearTimeout(st);st=setTimeout(()=>{
+ if(Date.now()-keep<700)return;
+ const s=getSelection(),L=$('#L');
+ if(!s.rangeCount||s.isCollapsed||!L.contains(s.anchorNode)||!L.contains(s.focusNode)){if(!tgt)hideTb();return;}
+ selR=s.getRangeAt(0).cloneRange();tgt=null;placeTb(selR.getBoundingClientRect());},200);});
+$('#L').addEventListener('click',e=>{const m=e.target.closest('mark.hl');if(m&&getSelection().isCollapsed){selR=null;tgt=m;placeTb(m.getBoundingClientRect());}});
+$('#tb').addEventListener('pointerdown',()=>{keep=Date.now();});
+$('#hb').onclick=()=>{if(selR){hlRange(selR);HL[cur]=$('#L').innerHTML;}getSelection().removeAllRanges();selR=null;hideTb();};
+$('#cb').onclick=()=>{if(tgt)unwrap(tgt);else if(selR)$('#L').querySelectorAll('mark.hl').forEach(m=>{if(selR.intersectsNode(m))unwrap(m);});
+ HL[cur]=$('#L').innerHTML;getSelection().removeAllRanges();selR=null;hideTb();};
 
 $('#nb').onclick=()=>{$('#nt').hidden=!$('#nt').hidden;$('#nb').classList.toggle('on',!$('#nt').hidden);};
 $('#nx').onclick=()=>{$('#nt').hidden=true;$('#nb').classList.remove('on');};
