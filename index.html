@@ -97,10 +97,9 @@ function render(){
 async function submit(){
  if(submitted)return;
  const a={};document.querySelectorAll('[data-n]').forEach(e=>a[e.dataset.n]=e.value.trim());
- if(Object.values(a).some(v=>!v)&&!confirm('Some questions are empty. Check anyway?'))return;
  const b=$('#go');b.disabled=true;b.textContent='Checking…';
  const {data,error}=await SB.rpc('submit_attempt',{p_test:test.id,p_answers:a});
- if(error){b.disabled=false;b.textContent='Try again';return alert('Could not check: '+error.message);}
+ if(error){const s=$('#score');s.hidden=false;s.textContent='Could not check your answers: '+error.message;b.disabled=false;b.textContent='Try again';tab('q');return;}
  submitted=true;
  document.querySelectorAll('[data-n]').forEach(e=>e.disabled=true);
  for(const [n,r] of Object.entries(data.results)){
