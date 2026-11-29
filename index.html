@@ -90,7 +90,7 @@ nav button.on{color:var(--acc);background:var(--bg)}
 <symbol id="pn" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
 </defs></svg>
 <main>
- <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v9</small></div>
+ <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v10</small></div>
   <div class="chips"><span class="chip"><svg class="i"><use href="#md"/></svg><span id="medals">0</span></span><span class="av" id="av">?</span></div></div>
 
  <section class="view on" id="v-home">
@@ -113,27 +113,28 @@ nav button.on{color:var(--acc);background:var(--bg)}
   </div>
   <h2>Choose your battle</h2>
   <div class="tiles">
-   <div class="tile soon"><svg class="i"><use href="#hs"/></svg>Listening</div>
+   <button class="tile" data-go="listening"><svg class="i"><use href="#hs"/></svg>Listening</button>
    <button class="tile" data-go="reading"><svg class="i"><use href="#bk"/></svg>Reading</button>
    <div class="tile soon"><svg class="i"><use href="#ar"/></svg>Articles</div>
    <div class="tile soon"><svg class="i"><use href="#pd"/></svg>Podcast</div>
   </div>
   <h2>Bands by skill</h2>
   <div class="skills">
-   <div class="skill"><b>Listening <em>–</em></b><div class="pips" id="pl"></div></div>
+   <div class="skill"><b>Listening <em id="lb">–</em></b><div class="pips" id="pl"></div></div>
    <div class="skill"><b>Reading <em id="rb">–</em></b><div class="pips" id="pr"></div></div>
   </div>
  </section>
 
  <section class="view" id="v-practice"><h2 style="margin-top:6px">Practice</h2>
   <div class="pgrid">
-   <div class="pc soon"><span class="tag">Soon</span><div class="ic"><svg class="i"><use href="#hs"/></svg></div><b>Listening</b><small>Audio tests, scored instantly</small></div>
+   <button class="pc" data-go="listening"><span class="tag" id="lcount">–</span><div class="ic"><svg class="i"><use href="#hs"/></svg></div><b>Listening</b><small>Audio tests, scored instantly</small></button>
    <button class="pc" data-go="reading"><span class="tag" id="rcount">–</span><div class="ic"><svg class="i"><use href="#bk"/></svg></div><b>Reading</b><small>Exam-style passages and questions</small></button>
    <div class="pc soon"><span class="tag">Soon</span><div class="ic"><svg class="i"><use href="#ar"/></svg></div><b>Articles</b><small>Read, learn new words, summarize</small></div>
    <div class="pc soon"><span class="tag">Soon</span><div class="ic"><svg class="i"><use href="#pd"/></svg></div><b>Podcast</b><small>Real talks with questions as you listen</small></div>
   </div>
  </section>
  <section class="view" id="v-reading"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Reading</h2><div id="list"><p class="empty">Loading…</p></div></section>
+ <section class="view" id="v-listening"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Listening</h2><div id="listl"><p class="empty">Loading…</p></div></section>
  <section class="view" id="v-vocab"><div class="empty"><svg class="i"><use href="#bm"/></svg><h2 style="margin-top:0">Vocab</h2>Words you save from articles will be kept here, with flashcards and quizzes to practice them. Coming soon.</div></section>
  <section class="view" id="v-rank"><div class="empty"><svg class="i"><use href="#tr"/></svg><h2 style="margin-top:0">Ranking</h2>The leaderboard is being built. Soon you will see how you stand against the other soldiers.</div></section>
  <section class="view" id="v-prog"><div class="empty"><svg class="i"><use href="#ch"/></svg><h2 style="margin-top:0">Progress</h2>Weekly and monthly progress charts are coming soon.</div></section>
@@ -163,6 +164,8 @@ nav button.on{color:var(--acc);background:var(--bg)}
 const S={name:'',target:null,exam:null,rows:[],best:{},tests:[],uid:null,ledger:[],coins:0,today:false,claimed:false};
 const RANKS=[[0,'Recruit'],[1,'Private'],[3,'Corporal'],[6,'Sergeant'],[10,'Captain'],[15,'Major'],[25,'General']];
 const BANDS=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+const BANDL=[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+const bandS=(p,sk)=>{const n=Math.round(p*40);for(const [a,b] of (sk==='listening'?BANDL:BANDS))if(n>=a)return b;return 2;};
 const band=p=>{const n=Math.round(p*40);for(const [a,b] of BANDS)if(n>=a)return b;return 2;};
 const pips=b=>[1,2,3,4,5,6,7,8,9].map(i=>'<i class="'+(b!=null&&b>=i?'f':b!=null&&b>=i-.5?'h':'')+'"></i>').join('');
 
@@ -175,7 +178,7 @@ if(tg){
  pad();
 }
 function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='reading'?'practice':v)));scrollTo(0,0);}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===((v==='reading'||v==='listening')?'practice':v)));scrollTo(0,0);}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#mb').onclick=async()=>{
@@ -185,7 +188,10 @@ $('#mb').onclick=async()=>{
 
 function render(){
  const bests=Object.values(S.best), n=S.rows.length;
- const bd=bests.length?band(bests.reduce((a,r)=>a+r.score/r.total,0)/bests.length):null;
+ const skOf=id=>(S.tests.find(t=>t.id===id)||{}).skill||'reading';
+ const avg=sk=>{const b=bests.filter(r=>skOf(r.test_id)===sk);return b.length?bandS(b.reduce((a,r)=>a+r.score/r.total,0)/b.length,sk):null;};
+ const bdR=avg('reading'),bdL=avg('listening'),ba=[bdR,bdL].filter(x=>x!=null);
+ const bd=ba.length?Math.round(ba.reduce((a,b)=>a+b,0)/ba.length*2)/2:null;
  $('#nm').textContent=S.name||'soldier';
  $('#av').textContent=(S.name||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
  $('#rk').textContent=[...RANKS].reverse().find(r=>n>=r[0])[1];
@@ -197,20 +203,21 @@ function render(){
   d=k>0?k+' days to your exam':k===0?'Your exam is today':'Set a new exam date';}
  $('#dx').textContent=d;
  $('#cap').textContent=bd==null?'Finish a test to see your band':'Estimated band: '+bd.toFixed(1);
- $('#pips').innerHTML=pips(bd);$('#pr').innerHTML=pips(bd);$('#pl').innerHTML=pips(null);
- $('#rb').textContent=bd==null?'–':bd.toFixed(1);
+ $('#pips').innerHTML=pips(bd);$('#pr').innerHTML=pips(bdR);$('#pl').innerHTML=pips(bdL);
+ $('#rb').textContent=bdR==null?'–':bdR.toFixed(1);$('#lb').textContent=bdL==null?'–':bdL.toFixed(1);
  const tk=d=>new Date(new Date(d).getTime()+5*36e5).toISOString().slice(0,10), day=tk(Date.now());
  const today=S.rows.some(r=>tk(r.created_at)===day), claimed=S.ledger.some(l=>l.reason==='mission'&&l.ref===day);
  S.today=today;S.claimed=claimed;
  $('#ms').textContent=claimed?'Mission complete. +3 coins earned!':today?'Test done! Claim your coins':'Finish 1 test today';
  $('#mb').textContent=claimed?'DONE':today?'CLAIM +3':'GO';$('#mb').classList.toggle('ok',claimed);
- $('#rcount').textContent=S.tests.length+(S.tests.length===1?' test':' tests');
- const tests=[...S.tests].sort((x,y)=>(x.sort-y.sort)||x.id.localeCompare(y.id,undefined,{numeric:true}));
- $('#list').innerHTML=tests.length?tests.map(x=>{
-  const b=S.best[x.id];
+  const sorted=[...S.tests].sort((x,y)=>(x.sort-y.sort)||x.id.localeCompare(y.id,undefined,{numeric:true}));
+ const card=x=>{const b=S.best[x.id];
   return '<button class="card" onclick="openMs(\''+x.id+'\')"><span class="tag'+(b?' done':'')+'">'+(b?'Best '+b.score+'/'+b.total:'New')+'</span>'
    +'<div class="t">'+x.title+(x.tag?'<span class="lab">'+x.tag+'</span>':'')+'</div><div class="s">'+(x.blurb||'')+'<br>'+x.nq+' questions · '+x.minutes+' min</div>'
-   +(b?'<div class="bar"><i style="width:'+Math.round(b.score/b.total*100)+'%"></i></div>':'')+'</button>';}).join(''):'<p class="empty">No tests yet.</p>';
+   +(b?'<div class="bar"><i style="width:'+Math.round(b.score/b.total*100)+'%"></i></div>':'')+'</button>';};
+ const rd=sorted.filter(x=>(x.skill||'reading')==='reading'),ls=sorted.filter(x=>x.skill==='listening'),none='<p class="empty">No tests yet.</p>';
+ $('#list').innerHTML=rd.length?rd.map(card).join(''):none;$('#listl').innerHTML=ls.length?ls.map(card).join(''):none;
+ $('#rcount').textContent=rd.length+(rd.length===1?' test':' tests');$('#lcount').textContent=ls.length+(ls.length===1?' test':' tests');
 }
 
 async function init(){
@@ -224,7 +231,7 @@ async function init(){
 }
 async function load(){
  const [t,a,p,c]=await Promise.all([
-  SB.from('tests').select('id,title,tag,minutes,nq,np,blurb,premium,sort').order('sort'),
+  SB.from('tests').select('id,title,tag,skill,minutes,nq,np,blurb,premium,sort').order('sort'),
   SB.from('attempts').select('test_id,score,total,created_at,part'),
   SB.from('profiles').select('target_band,exam_date').eq('id',S.uid).maybeSingle(),
   SB.from('coin_ledger').select('amount,reason,ref')]);
