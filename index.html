@@ -90,7 +90,7 @@ nav button.on{color:var(--acc);background:var(--bg)}
 <symbol id="pn" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
 </defs></svg>
 <main>
- <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v10</small></div>
+ <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v11</small></div>
   <div class="chips"><span class="chip"><svg class="i"><use href="#md"/></svg><span id="medals">0</span></span><span class="av" id="av">?</span></div></div>
 
  <section class="view on" id="v-home">
@@ -250,7 +250,7 @@ addEventListener('error',e=>bad(e.message));
 function openMs(id){try{CUR=S.tests.find(t=>t.id===id);if(!CUR)return bad('Test not found: '+id);MD=null;drawMs();$('#msheet').hidden=false;}catch(e){bad(e.message);}}
 function closeMs(){$('#msheet').hidden=true;}
 function pickMode(m){MD=m;drawMs();}
-function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p;}
+function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=11';}
 function drawMs(){
  const t=CUR,b=S.best[t.id],mo=[['study','Study mode','Your own pace. Answers and explanations while you work.'],['exam','Exam mode','Strict timer. Result and coins at the end.']];
  if(b)mo.push(['analysis','Analysis mode','Find each answer in the text, fix your mistakes, learn why.']);
