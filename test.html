@@ -80,6 +80,16 @@ table.mg td{border-bottom:1px solid var(--line);padding:8px 2px;text-align:cente
 mark.hl{background:var(--hl);color:inherit}mark#ev{outline:2px solid var(--acc)}
 #tb{position:fixed;z-index:12;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px;display:flex;gap:4px;box-shadow:0 4px 16px #0006;user-select:none;-webkit-user-select:none}#tb[hidden]{display:none}
 #tb button{border:0;background:none;color:inherit;font-weight:700;padding:7px 12px;border-radius:8px}
+html[data-lis] #L,html[data-lis] #dv,html[data-lis] #tabs{display:none!important}
+html[data-lis] #R{flex:1!important;display:block!important;max-width:860px;margin:0 auto;width:100%}
+html[data-lis][data-tr] #L{display:block!important;flex:1!important;max-width:860px;margin:0 auto}
+html[data-lis][data-tr] #R{display:none!important}
+#au{display:flex;gap:8px;align-items:center;margin:10px 12px 0;padding:8px 10px;border:1px solid var(--line);border-radius:30px;background:var(--card)}#au[hidden]{display:none}
+#au button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;font-weight:700;min-width:44px}
+#au #ap{background:var(--acc);color:var(--onacc);border-color:var(--acc)}#au.ex button{display:none}
+#as{flex:1;min-width:0}#at{font-size:13px;color:var(--mut);white-space:nowrap}
+#st{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}#st[hidden]{display:none}
+table.tb{width:100%;border-collapse:collapse;margin:6px 0}table.tb th,table.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.tb th{background:var(--ban)}
 </style>
 </head>
 <body class="sl">
@@ -88,6 +98,8 @@ mark.hl{background:var(--hl);color:inherit}mark#ev{outline:2px solid var(--acc)}
  <button class="ib" id="th" title="Night mode">☾</button><button class="ib" id="fs" title="Full screen">⤢</button><button class="ib" id="nb" title="Notes">✎</button><button class="ib" id="fz" title="Text size">Aa</button>
 </header>
 <div id="ban"></div>
+<div id="au" hidden><button id="ap">▶</button><button id="a10b" title="Back 10 seconds">−10</button><button id="a10f" title="Forward 10 seconds">+10</button><input type="range" id="as" min="0" max="1000" value="0"><span id="at">0:00</span><button id="asp">1×</button></div>
+<audio id="ao" preload="auto"></audio>
 <div id="tabs"><button data-s="L" class="on">Passage</button><button data-s="R">Questions</button></div>
 <div id="wrap"><section id="L"></section><div id="dv"></div><section id="R"></section></div>
 <div id="msg"></div>
@@ -96,14 +108,16 @@ mark.hl{background:var(--hl);color:inherit}mark#ev{outline:2px solid var(--acc)}
 <button id="back" hidden>← Back to results</button>
 <div id="fa"><button id="pv" title="Previous question">‹</button><button id="nx2" title="Next question">›</button></div>
 <div id="tb" hidden><button id="hb">Highlight</button><button id="cb">Clear</button></div>
+<div id="st" hidden><h2 id="sth"></h2><p id="stp"></p><button class="btn" id="stb">Start audio</button></div>
 <div id="res" hidden></div>
 <script>
 const Qs=new URLSearchParams(location.search),TID=Qs.get('test'),MODE=Qs.get('mode')||'exam',PART=+Qs.get('part')||0;
 const BT=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
-const band=s=>{for(const [a,b] of BT)if(s>=a)return b;return 2;};
+const BTL=[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+const band=s=>{for(const [a,b] of (T&&T.skill==='listening'?BTL:BT))if(s>=a)return b;return 2;};
 const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const wide=()=>matchMedia('(min-width:900px)').matches;
-let HL={},curQ=0,T,P=[],A={},cur=0,uid,done=false,secs=0,tick,ask=false,key,ana,nTimer;
+let LIS=false,aIdx=0,totalDur=0,aStarted=false,trs={},grpm={},HL={},curQ=0,T,P=[],A={},cur=0,uid,done=false,secs=0,tick,ask=false,key,ana,nTimer;
 
 function fail(m){$('#R').innerHTML='<p>'+m+'</p>';}
 async function init(){
@@ -117,14 +131,18 @@ async function init(){
  uid=s.user.id;
  const r=await SB.from('tests').select('*').eq('id',TID).maybeSingle();
  if(r.error||!r.data)return fail('Test not found.');
- T=r.data;P=(PART?[{p:T.parts[PART-1]}]:T.parts.map(p=>({p}))).filter(x=>x.p);
+ T=r.data;LIS=T.skill==='listening';if(LIS)document.documentElement.dataset.lis='1';P=(PART?[{p:T.parts[PART-1]}]:T.parts.map(p=>({p}))).filter(x=>x.p);
  $('#lg').textContent=T.title;$('#pl').textContent=T.tag||'';
  const n=await SB.from('notes').select('body').eq('user_id',uid).eq('test_id',TID).maybeSingle();
  if(n.data)$('#note').value=n.data.body;
  if(MODE==='analysis')return analysisMode();
- secs=MODE==='exam'?(PART?20:T.minutes)*60:0;
- tick=setInterval(()=>{secs+=MODE==='exam'?-1:1;clock();if(MODE==='exam'&&secs<=0){clearInterval(tick);submit(true);}},1000);
+ if(LIS&&MODE==='exam'){totalDur=P.reduce((x,y)=>x+y.p.dur,0);secs=totalDur;}
+ else{secs=MODE==='exam'?(PART?20:T.minutes)*60:0;
+  tick=setInterval(()=>{secs+=MODE==='exam'?-1:1;clock();if(MODE==='exam'&&secs<=0){clearInterval(tick);submit(true);}},1000);}
  clock();showPart(0);
+ if(LIS){$('#au').hidden=false;
+  if(MODE==='exam'){$('#au').className='ex';$('#as').disabled=true;$('#sth').textContent=T.title+' · Exam mode';
+   $('#stp').textContent='The audio plays once. You cannot pause or replay it. When it ends, your answers are submitted.';$('#st').hidden=false;}}
 }
 function clock(){const v=Math.max(secs,0),x=String(Math.floor(v/60)).padStart(2,'0')+String(v%60).padStart(2,'0');
  $('#tm').innerHTML='<i>'+x[0]+'</i><i>'+x[1]+'</i><b>:</b><i>'+x[2]+'</i><i>'+x[3]+'</i>';$('#tm').classList.toggle('low',MODE==='exam'&&secs<300);}
@@ -136,11 +154,14 @@ function body(g,x){
  if(g.type==='select')return x.text+'<div class="tf">'+g.opts.map(o=>'<label><input type="radio" name="r'+x.n+'" data-n="'+x.n+'" value="'+o+'"> '+o+'</label>').join('')+'</div>';
  return x.text+x.opts.map(o=>'<label class="op"><input type="radio" name="r'+x.n+'" data-n="'+x.n+'" value="'+o[0]+'"><span><b>'+o[0]+'</b> '+o[1]+'</span></label>').join('');}
 const grid=g=>'<table class="mg"><tr><th></th>'+g.opts.map(o=>'<th>'+o+'</th>').join('')+'</tr>'+g.items.map(x=>'<tr id="q'+x.n+'"><td><span class="qn">'+x.n+'</span>'+x.text+chk(x.n)+'</td>'+g.opts.map(o=>'<td><input type="radio" name="r'+x.n+'" data-n="'+x.n+'" value="'+o+'"></td>').join('')+'</tr>').join('')+'</table>';
+const tok=s=>s.replace(/\{(\d+)\}/g,(m,n)=>'<span class="qn" id="q'+n+'">'+n+'</span><input type="text" data-n="'+n+'" placeholder="'+n+'" autocomplete="off" autocapitalize="off">');
+const tbl=g=>'<table class="tb">'+g.rows.map((r,i)=>'<tr>'+r.map(c=>(i?'<td>':'<th>')+tok(c)+(i?'</td>':'</th>')).join('')+'</tr>').join('')+'</table>';
 function qhtml(g){
  let h='<div class="grp"><h3>'+g.title+'</h3><p class="ins">'+g.ins+'</p>';
  if(g.box)h+='<div class="box">'+g.box.join('\n')+'</div>';
  if(g.head)h+='<h4>'+g.head+'</h4>';
- if(g.type==='summary')h+='<p>'+g.body.replace(/\{(\d+)\}/g,(m,n)=>'<span class="qn" id="q'+n+'">'+n+'</span>'+sel(n,g.opts))+'</p>'+g.ns.map(chk).join('');
+ if(g.type==='table')h+=tbl(g)+g.ns.map(chk).join('');
+ else if(g.type==='summary')h+='<p>'+g.body.replace(/\{(\d+)\}/g,(m,n)=>'<span class="qn" id="q'+n+'">'+n+'</span>'+sel(n,g.opts))+'</p>'+g.ns.map(chk).join('');
  else if(g.type==='select'&&g.opts.length>3)h+=grid(g);
  else g.items.forEach(x=>{
   if(x.h)h+='<h4>'+x.h+'</h4>';else if(x.p)h+='<p class="pl">• '+x.p+'</p>';
@@ -150,7 +171,9 @@ function qhtml(g){
 function showPart(i,keep){
  cur=i;const p=P[i].p;if(!(curQ>=p.from&&curQ<=p.to))curQ=p.from;
  $('#ban').innerHTML='<b>'+p.title+' · '+({exam:'Exam mode',study:'Study mode',analysis:'Analysis'}[MODE]||'')+'</b>'+p.ban;
- $('#L').innerHTML=HL[i]||'<h2>'+p.heading+'</h2><p class="sub">'+p.sub+'</p>'+p.paras.map(t=>'<p>'+t.replace(/^([A-H])\.\s/,'<b>$1</b>&nbsp; ')+'</p>').join('')+p.notes.map(t=>'<p class="fn">'+t+'</p>').join('');
+ $('#L').innerHTML=HL[i]||(p.paras?('<h2>'+p.heading+'</h2><p class="sub">'+p.sub+'</p>'+p.paras.map(t=>'<p>'+t.replace(/^([A-H])\.\s/,'<b>$1</b>&nbsp; ')+'</p>').join('')+p.notes.map(t=>'<p class="fn">'+t+'</p>').join('')):'');
+ delete document.documentElement.dataset.tr;
+ if(LIS&&MODE==='study')loadAudio(i);
  $('#R').innerHTML=p.groups.map(qhtml).join('');
  document.querySelectorAll('#R [data-n]').forEach(e=>{const v=A[e.dataset.n];if(v==null)return;if(e.type==='radio')e.checked=e.value===v;else e.value=v;});
  if(done)document.querySelectorAll('#R [data-n]').forEach(e=>e.disabled=true);
@@ -178,11 +201,11 @@ async function submit(auto){
  if(done)return;
  const all=P.flatMap(x=>rng(x.p.from,x.p.to)),un=all.filter(n=>!A[n]).length;
  if(un&&!auto&&!ask){ask=true;$('#msg').textContent=un+' unanswered. Tap Submit again to finish.';setTimeout(()=>{ask=false;$('#msg').textContent='';},4000);return;}
- $('#sub').disabled=true;$('#sub').textContent='Checking…';clearInterval(tick);
+ $('#sub').disabled=true;$('#sub').textContent='Checking…';clearInterval(tick);AO.pause();$('#au').hidden=true;AO.pause();$('#au').hidden=true;
  const {data,error}=await SB.rpc('submit_attempt',{p_test:TID,p_answers:A,p_mode:MODE,p_part:PART});
  if(error){$('#sub').disabled=false;$('#sub').textContent='Try again';$('#msg').textContent='Could not check: '+error.message;return;}
  done=true;$('#sub').textContent='Done';
- const g=await SB.rpc('get_analysis',{p_test:TID});if(g.data){ana=g.data.analysis;key=g.data.key;}
+ const g=await SB.rpc('get_analysis',{p_test:TID});if(g.data){ana=g.data.analysis;key=g.data.key;trs=g.data.tr||{};}
  results(data);
 }
 $('#sub').onclick=()=>submit(false);
@@ -195,26 +218,32 @@ function results(d){
  const nums=Object.keys(d.results).map(Number).sort((a,b)=>a-b);
  h+=nums.map(n=>{const x=d.results[n],a=ana&&ana[n];
   return '<div class="row '+(x.ok?'ok':'bad')+'"><b>'+n+'</b><div><div class="ln"><span>Your answer: '+(A[n]||'–')+'</span><span>Correct: '+x.correct+'</span></div>'
-   +(a?'<div class="why">'+a.why+'</div><button data-ev="'+n+'">Show in text</button>':'')+'</div></div>';}).join('');
+   +(a?'<div class="why">'+a.why+'</div><button data-ev="'+n+'">'+(LIS?'Show in transcript':'Show in text')+'</button>':'')+'</div></div>';}).join('');
  r.innerHTML=h+'</div>';r.scrollTop=0;
 }
 $('#res').onclick=e=>{const b=e.target.closest('[data-ev]');if(b)showEv(+b.dataset.ev);};
 function showEv(n){
  $('#res').hidden=true;$('#back').hidden=false;
  showPart(Math.max(0,P.findIndex(x=>n>=x.p.from&&n<=x.p.to)),true);
- const L=$('#L'),ev=ana[n].ev;L.innerHTML=L.innerHTML.replace(ev,'<mark id="ev">'+ev+'</mark>');
+ const L=$('#L'),ev=ana[n].ev;
+ if(LIS){const x=P[Math.max(0,P.findIndex(y=>n>=y.p.from&&n<=y.p.to))].p,no=T.parts.findIndex(y=>y.from===x.from)+1;
+  L.innerHTML='<h2>'+x.title+' transcript</h2>'+(trs[no]||[]).map(s=>'<p>'+s+'</p>').join('');document.documentElement.dataset.tr='1';}
+ L.innerHTML=L.innerHTML.replace(ev,'<mark id="ev">'+ev+'</mark>');
  show('L');const m=$('#ev');if(m)m.scrollIntoView({block:'center'});
  const q=$('#q'+n);if(q)q.style.outline='2px solid var(--acc)';
 }
-$('#back').onclick=()=>{$('#back').hidden=true;$('#res').hidden=false;};
+$('#back').onclick=()=>{delete document.documentElement.dataset.tr;$('#back').hidden=true;$('#res').hidden=false;};
 
 async function analysisMode(){
  const a=await SB.from('attempts').select('answers,score,total').eq('test_id',TID).eq('part',0).order('created_at',{ascending:false}).limit(1);
  if(!a.data||!a.data.length){fail('Finish this test first, then you can analyse it here.');return;}
  const g=await SB.rpc('get_analysis',{p_test:TID});if(g.error){fail(g.error.message);return;}
- A=a.data[0].answers||{};ana=g.data.analysis;key=g.data.key;done=true;$('#sub').hidden=true;$('#tm').hidden=true;
+ A=a.data[0].answers||{};ana=g.data.analysis;key=g.data.key;trs=g.data.tr||{};grpm=g.data.groups||{};done=true;$('#sub').hidden=true;$('#tm').hidden=true;
  const res={};let sc=0;
- for(const n of Object.keys(key)){const ok=key[n].some(x=>x.toLowerCase().trim()===(A[n]||'').toLowerCase().trim());if(ok)sc++;res[n]={ok,correct:key[n][0]};}
+ const seen={};
+ for(const n of Object.keys(key)){const gv=(A[n]||'').toLowerCase().trim();let ok=key[n].some(x=>x.toLowerCase().trim()===gv);const gid=grpm[n];
+  if(ok&&gid){if((seen[gid]||[]).includes(gv))ok=false;else(seen[gid]=seen[gid]||[]).push(gv);}
+  if(ok)sc++;res[n]={ok,correct:key[n].join(' / ')};}
  showPart(0);results({score:sc,total:Object.keys(key).length,results:res,coins:0});
 }
 
@@ -253,6 +282,19 @@ $('#hb').onclick=()=>{if(selR){hlRange(selR);HL[cur]=$('#L').innerHTML;}getSelec
 $('#cb').onclick=()=>{if(tgt)unwrap(tgt);else if(selR)$('#L').querySelectorAll('mark.hl').forEach(m=>{if(selR.intersectsNode(m))unwrap(m);});
  HL[cur]=$('#L').innerHTML;getSelection().removeAllRanges();selR=null;hideTb();};
 
+const AO=$('#ao'),fmtT=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+function loadAudio(i){aIdx=i;AO.src=P[i].p.audio;AO.playbackRate=1;$('#asp').textContent='1×';}
+AO.addEventListener('timeupdate',()=>{const d=AO.duration||P[aIdx].p.dur||1;$('#as').value=Math.round(AO.currentTime/d*1000);
+ $('#at').textContent=(MODE==='exam'?'🔊 Part '+(aIdx+1)+' · ':'')+fmtT(AO.currentTime)+' / '+fmtT(d);
+ if(MODE==='exam'&&aStarted){secs=Math.ceil(totalDur-P.slice(0,aIdx).reduce((x,y)=>x+y.p.dur,0)-AO.currentTime);clock();}});
+AO.addEventListener('play',()=>{$('#ap').textContent='❚❚';});AO.addEventListener('pause',()=>{$('#ap').textContent='▶';});
+AO.addEventListener('ended',()=>{if(MODE!=='exam'||!aStarted)return;if(aIdx<P.length-1){aIdx++;AO.src=P[aIdx].p.audio;AO.play();showPart(aIdx,true);}else submit(true);});
+$('#stb').onclick=()=>{aStarted=true;$('#st').hidden=true;loadAudio(0);AO.play();};
+$('#ap').onclick=()=>{AO.paused?AO.play():AO.pause();};
+$('#a10b').onclick=()=>{AO.currentTime=Math.max(0,AO.currentTime-10);};
+$('#a10f').onclick=()=>{AO.currentTime=Math.min(AO.duration||1e9,AO.currentTime+10);};
+$('#as').oninput=()=>{if(AO.duration)AO.currentTime=$('#as').value/1000*AO.duration;};
+const SP=[1,0.75,1.25,1.5];let spi=0;$('#asp').onclick=()=>{spi=(spi+1)%SP.length;AO.playbackRate=SP[spi];$('#asp').textContent=SP[spi]+'×';};
 $('#nb').onclick=()=>{$('#nt').hidden=!$('#nt').hidden;$('#nb').classList.toggle('on',!$('#nt').hidden);};
 $('#nx').onclick=()=>{$('#nt').hidden=true;$('#nb').classList.remove('on');};
 $('#note').addEventListener('input',()=>{$('#ns').textContent='Saving…';clearTimeout(nTimer);
