@@ -8,7 +8,7 @@ window.ARTICLES=[
  "level": "B2",
  "topic": "Business & Money",
  "mins": 4,
- "coins": 2,
+ "coins": 5,
  "P": [
   "Markets are among the oldest institutions in human society. Long before cities had town halls or theatres, people gathered in a central place to exchange goods and news. This long tradition has shaped the way towns are planned, and its influence is still visible today. A weekly street stall and a glittering shopping centre may look nothing alike, yet they serve the same purpose, and both reveal how a society organises its economic life.",
   "The earliest trade was based on barter. A farmer with surplus grain might swap it for pottery, and a shepherd might offer wool in return for tools. These exchanges were temporary at first, but as settlements grew, they became regular events. Markets began to spring up beside rivers, harbours and the caravan routes that linked distant regions. Traders who crossed deserts and mountains needed safe places to rest and sell, and the towns that provided them grew rich. Commercial expansion of this kind turned small villages into dynamic cities.",
