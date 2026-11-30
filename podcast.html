@@ -72,16 +72,19 @@ const PD=(window.PODCASTS||[]).find(a=>a.id===new URLSearchParams(location.searc
 const V=PD.V,TN={c:'collocation',p:'phrasal verb',f:'figurative',h:'high-level',t:'topic'};
 const ST={},root=document.documentElement;let uid=null,player=null,dur=PD.dur,seen=new Array(dur+1).fill(0),D={cp:{},dict:{},done:false},active=-1,segEnd=null,dirty=false,sT=null,claimed=false;
 document.title=PD.title;$('#ti').textContent=PD.title;$('#lv').textContent=PD.level;$('#tp').textContent=PD.topic;
-$('#mt').textContent=PD.show+' · '+PD.mins+' min · '+PD.cp.length+' checkpoints · '+PD.dict.length+' dictation clips · +'+PD.coins+' coins';
+const setMeta=()=>{$('#mt').textContent=PD.show+' · '+PD.mins+' min · '+PD.cp.length+' checkpoints · '+PD.dict.length+' dictation clips · up to +'+PD.coins+' coins';};setMeta();
 $('#ya').href='https://youtu.be/'+PD.yt;$('#cr').textContent='Audio: '+PD.show+'. Questions and exercises written for The Battleground.';
 $('#bk').onclick=()=>location.href='index.html?v=14#podcast';
 // ---- progress panel
 const nDict=()=>PD.dict.filter((d,k)=>(D.dict[k]||0)>=0.7).length,nCp=()=>Object.keys(D.cp).length,pct=()=>Math.min(100,Math.round(seen.reduce((a,b)=>a+b,0)/Math.max(1,dur)*100));
 function ring(){const L=pct(),C=nCp(),X=nDict(),rows=[['Listening (90% needed)',L+'%',Math.min(100,L/0.9),L>=90],['Checkpoints',C+' / '+PD.cp.length,C/PD.cp.length*100,C>=PD.cp.length],['Dictation',X+' / '+PD.dict.length,X/PD.dict.length*100,X>=PD.dict.length]];
  $('#ck').innerHTML='<b>Complete this podcast</b>'+rows.map(r=>'<div class="r'+(r[3]?' ok':'')+'"><b>'+r[0]+'</b><span>'+r[1]+(r[3]?' \u2713':'')+'</span><div class="bar2"><i style="width:'+r[2]+'%"></i></div></div>').join('');
- if(L>=90&&C>=PD.cp.length&&X>=PD.dict.length&&!D.done)finish();}
-async function finish(){D.done=true;await save(true);$('#win').hidden=false;$('#win').textContent='Podcast complete!';
- if(uid){const {data,error}=await SB.rpc('claim_podcast',{p_slug:PD.id});if(!error&&data>0)$('#win').textContent='Podcast complete! +'+data+' coins earned';}}
+ if(L>=90&&C>=PD.cp.length&&X>=PD.dict.length&&!D.done)finish();claimSoon();}
+let cT=null,earned=0;
+function claimSoon(){clearTimeout(cT);if(!uid)return;cT=setTimeout(async()=>{const L=pct(),C=nCp(),X=nDict();
+ const {data,error}=await SB.rpc('claim_podcast',{p_slug:PD.id,p_listen:Math.min(100,Math.round(L/0.9)),p_cp:Math.round(C/PD.cp.length*100),p_dict:Math.round(X/PD.dict.length*100)});
+ if(error){showErr(error.message);return;}if(data>0){earned+=data;toast('+'+data+' coins earned');$('#win').hidden=false;$('#win').textContent=(D.done?'Podcast complete! ':'')+'Coins earned: '+earned;}},1500);}
+async function finish(){D.done=true;await save(true);$('#win').hidden=false;$('#win').textContent='Podcast complete!'+(earned?' Coins earned: '+earned:'');claimSoon();}
 async function save(now){clearTimeout(sT);const go=async()=>{if(!uid)return;const {error}=await SB.from('podcast_progress').upsert({user_id:uid,podcast:PD.id,data:{seen:seen.join(''),cp:D.cp,dict:D.dict,done:D.done},updated_at:new Date().toISOString()});if(error)showErr(error.message);};if(now)return go();sT=setTimeout(go,1000);}
 // ---- checkpoints
 function showCp(i){active=i;const c=PD.cp[i],box=$('#cpc');box.hidden=false;
@@ -139,5 +142,7 @@ ring();
 getSession().then(async s=>{uid=s.user.id;
  const [p,w,n]=await Promise.all([SB.from('podcast_progress').select('data').eq('user_id',uid).eq('podcast',PD.id).maybeSingle(),SB.from('saved_words').select('word,status').eq('article',PD.id),SB.from('article_notes').select('body').eq('user_id',uid).eq('article',PD.id).maybeSingle()]);
  if(p.data&&p.data.data){const x=p.data.data;(x.seen||'').split('').forEach((c,i)=>{if(i<seen.length&&c==='1')seen[i]=1;});D.cp=x.cp||{};D.dict=x.dict||{};D.done=!!x.done;if(D.done){$('#win').hidden=false;$('#win').textContent='Podcast complete!';}ring();}
- (w.data||[]).forEach(r=>ST[r.word]=r.status);if(n.data&&!na.value)na.value=n.data.body;}).catch(e=>showErr(e.message));
+ (w.data||[]).forEach(r=>ST[r.word]=r.status);if(n.data&&!na.value)na.value=n.data.body;claimSoon();}).catch(e=>showErr(e.message));
+getRules().then(r=>{if(r.podcast!=null){PD.coins=r.podcast;setMeta();}}).catch(()=>{});
+function toast(m){const d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#0e7c4a;color:#fff;padding:10px 12px;border-radius:10px;font:600 14px sans-serif;text-align:center';d.textContent=m;d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),3500);}
 </script></body></html>
