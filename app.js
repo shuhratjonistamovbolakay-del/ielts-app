@@ -26,6 +26,10 @@ async function getSession(){
  return session;
 }
 
+// Coin amounts live in the Supabase table coin_rules, so one change there updates every page.
+let _rules=null;
+async function getRules(){if(_rules)return _rules;_rules={};try{const {data}=await SB.from('coin_rules').select('kind,amount');(data||[]).forEach(r=>_rules[r.kind]=r.amount);}catch(e){}return _rules;}
+
 // Shows any unexpected error on screen, so problems can be reported with the exact message.
 function showErr(m){const d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#b3261e;color:#fff;padding:8px 12px;border-radius:8px;font:13px sans-serif';d.textContent='Error: '+m;d.onclick=()=>d.remove();document.body.appendChild(d);}
 addEventListener('error',e=>showErr(e.message));
