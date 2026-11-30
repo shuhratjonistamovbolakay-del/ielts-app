@@ -78,6 +78,10 @@ button.card{width:100%;text-align:left;font:inherit;color:var(--ink)}.btn:disabl
 .qo{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font:600 16px "Public Sans",sans-serif;color:var(--ink)}.qo.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}.qo.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
 .qq{font-size:20px;font-weight:700;margin:6px 0 14px}.big2{font:700 54px "Barlow Condensed",sans-serif;color:var(--acc);text-align:center}
 .two{display:flex;gap:8px}
+
+.rkr{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}.rkr.me{border-color:var(--acc)}
+.rkr .p{width:30px;text-align:center;font:700 20px "Barlow Condensed",sans-serif;color:var(--mut)}.rkr.g1 .p{color:#f2c94c}.rkr.g2 .p{color:#c0c7cf}.rkr.g3 .p{color:#d9893f}
+.rkr .n{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkr .c{font:700 20px "Barlow Condensed",sans-serif;color:var(--acc)}.rkn{color:var(--mut);font-size:13px;margin:0 0 10px}.rkg{text-align:center;color:var(--mut);margin:-2px 0 6px}
 .card .tag.done{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .bar{height:6px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}.empty .i{width:44px;height:44px;color:var(--acc);margin-bottom:8px}
@@ -108,8 +112,8 @@ nav button.on{color:var(--acc);background:var(--bg)}
 <symbol id="pn" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
 </defs></svg>
 <main>
- <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v14</small></div>
-  <div class="chips"><span class="chip"><svg class="i"><use href="#md"/></svg><span id="medals">0</span></span><span class="av" id="av">?</span></div></div>
+ <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v16</small></div>
+  <div class="chips"><span class="chip" id="stk" style="display:none">🔥 <span id="stn">0</span></span><span class="chip"><svg class="i"><use href="#md"/></svg><span id="medals">0</span></span><span class="av" id="av">?</span></div></div>
 
  <section class="view on" id="v-home">
   <div class="row">
@@ -156,7 +160,7 @@ nav button.on{color:var(--acc);background:var(--bg)}
  <section class="view" id="v-podcast"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Podcast</h2><div id="pcl"></div></section>
  <section class="view" id="v-listening"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Listening</h2><div id="listl"><p class="empty">Loading…</p></div></section>
  <section class="view" id="v-vocab"><h2 style="margin-top:6px">Vocab</h2><div id="vx"><p class="empty">Loading…</p></div></section>
- <section class="view" id="v-rank"><div class="empty"><svg class="i"><use href="#tr"/></svg><h2 style="margin-top:0">Ranking</h2>The leaderboard is being built. Soon you will see how you stand against the other soldiers.</div></section>
+ <section class="view" id="v-rank"><h2 style="margin-top:6px">Ranking</h2><div class="chips"><button data-rp="week" class="on">This week</button><button data-rp="all">All time</button></div><div id="rkb"><p class="empty">Loading…</p></div></section>
  <section class="view" id="v-prog"><div class="empty"><svg class="i"><use href="#ch"/></svg><h2 style="margin-top:0">Progress</h2>Weekly and monthly progress charts are coming soon.</div></section>
 </main>
 
@@ -199,7 +203,7 @@ if(tg){
  pad();
 }
 function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===((v==='reading'||v==='listening'||v==='articles'||v==='podcast')?'practice':v)));scrollTo(0,0);if(v==='vocab')loadVocab();}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===((v==='reading'||v==='listening'||v==='articles'||v==='podcast')?'practice':v)));scrollTo(0,0);if(v==='vocab')loadVocab();if(v==='rank')loadRank();}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#mb').onclick=async()=>{
@@ -249,6 +253,8 @@ async function init(){
  const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
  if(u){S.name=u.first_name;render();}
  await load();
+ await claimStreak();
+ applyRules();
 }
 async function load(){
  const [t,a,p,c]=await Promise.all([
@@ -271,7 +277,7 @@ addEventListener('error',e=>bad(e.message));
 function openMs(id){try{CUR=S.tests.find(t=>t.id===id);if(!CUR)return bad('Test not found: '+id);MD=null;drawMs();$('#msheet').hidden=false;}catch(e){bad(e.message);}}
 function closeMs(){$('#msheet').hidden=true;}
 function pickMode(m){MD=m;drawMs();}
-function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=14';}
+function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=16';}
 function drawMs(){
  const t=CUR,b=S.best[t.id],mo=[['study','Study mode','Your own pace. Answers and explanations while you work.'],['exam','Exam mode','Strict timer. Result and coins at the end.']];
  if(b)mo.push(['analysis','Analysis mode','Find each answer in the text, fix your mistakes, learn why.']);
@@ -326,16 +332,18 @@ $('#vx').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const
  else if(d.mv){const w=VX.words.find(x=>x.article+'|'+x.word===d.mv);if(await setStatus(d.mv,w.status==='learn'?'known':'learn'))renderVocab();}
  else if(d.rm){if(VX.del!==d.rm){VX.del=d.rm;renderVocab();}else{VX.del=null;if(await setStatus(d.rm,null))renderVocab();}}
  else if(d.fx==='cards')cards();else if(d.fx==='quiz')quiz();else if(d.pdf)exportPdf();};
-async function vcoins(kind,before){const {data,error}=await SB.rpc('claim_vocab',{p_kind:kind});if(error||!(data>0))return;const el=$(before);if(el)el.insertAdjacentHTML('beforebegin','<p style="text-align:center;color:var(--acc);font-weight:700">+'+data+' coins earned</p>');await load();}
+let VS=null;
+async function vsend(){const v=VS;if(!v||v.done<=v.sent||v.planned<3)return 0;const d=v.done;const {data,error}=await SB.rpc('claim_vocab',{p_kind:v.kind,p_done:d,p_planned:v.planned});if(error)return 0;v.sent=d;if(data>0){note('+'+data+' coins earned');await load();}return data||0;}
+async function vend(before){const n=await vsend();if(n>0){const el=$(before);if(el)el.insertAdjacentHTML('beforebegin','<p style="text-align:center;color:var(--acc);font-weight:700">+'+n+' coins earned</p>');}}
 const fx=(n,h)=>{$('#vfn').textContent=n;$('#vfb').innerHTML=h;$('#vfx').hidden=false;};
-$('#vfc').onclick=()=>{$('#vfx').hidden=true;renderVocab();};
+$('#vfc').onclick=()=>{vsend();VS=null;$('#vfx').hidden=true;renderVocab();};
 // Flashcards: tap card to flip, then say if you know it
-function cards(){const deck=shuf(VX.words.filter(w=>w.status==='learn'));let i=0,flip=false,got=0;
- const draw=()=>{if(i>=deck.length){fx('Done','<div class="big2">'+got+' / '+deck.length+'</div><p style="text-align:center">words moved to Known</p><button class="btn" id="fdn">Finish</button>');$('#fdn').onclick=()=>$('#vfc').click();if(deck.length>=3)vcoins('cards','#fdn');return;}
+function cards(){const deck=shuf(VX.words.filter(w=>w.status==='learn')).slice(0,10);let i=0,flip=false,got=0;VS={kind:'cards',planned:deck.length,done:0,sent:0};
+ const draw=()=>{if(i>=deck.length){fx('Done','<div class="big2">'+got+' / '+deck.length+'</div><p style="text-align:center">words moved to Known</p><button class="btn" id="fdn">Finish</button>');$('#fdn').onclick=()=>$('#vfc').click();vend('#fdn');return;}
   const w=deck[i];fx((i+1)+' / '+deck.length,'<div class="fc" id="fcd">'+(flip?'<div class="u"></div><div style="margin-top:8px"></div><div class="ex"></div>':'<div class="w"></div><small></small><small style="margin-top:14px">Tap to see the meaning</small>')+'</div>'+(flip?'<div class="two"><button class="btn ok" id="fno">Still learning</button><button class="btn" id="fyes">I know it</button></div>':''));
   const c=$('#fcd');if(flip){c.children[0].textContent=w.uz;c.children[1].textContent=w.def;c.children[2].textContent=w.ex;}else{c.children[0].textContent=w.word;c.children[1].textContent=VT[w.t];}
   c.onclick=()=>{if(!flip){flip=true;draw();}};
-  if(flip){$('#fno').onclick=()=>{i++;flip=false;draw();};$('#fyes').onclick=async()=>{if(await setStatus(w.article+'|'+w.word,'known'))got++;i++;flip=false;draw();};}};
+  if(flip){$('#fno').onclick=()=>{i++;VS.done++;flip=false;draw();};$('#fyes').onclick=async()=>{if(await setStatus(w.article+'|'+w.word,'known'))got++;i++;VS.done++;flip=false;draw();};}};
  draw();}
 // Quiz: made automatically from saved words; wrong options come from the whole article word bank
 function quiz(){const bank=[];SRC().forEach(a=>a.V.forEach(v=>bank.push({word:v[1],t:v[0],def:v[3],uz:v[4]})));
@@ -343,11 +351,11 @@ function quiz(){const bank=[];SRC().forEach(a=>a.V.forEach(v=>bank.push({word:v[
   if(k===0)return{q:'What does "'+w.word+'" mean?',a:w.uz,o:shuf([w.uz,...o.map(x=>x.uz)])};
   if(k===1)return{q:'Which English word means "'+w.uz+'"?',a:w.word,o:shuf([w.word,...o.map(x=>x.word)])};
   return{q:'Which word fits this meaning: '+w.def+'?',a:w.word,o:shuf([w.word,...o.map(x=>x.word)])};};
- const Qs=qs.map(w=>({w,...mk(w,Math.floor(Math.random()*3))}));let i=0,sc=0;const miss=[];
+ const Qs=qs.map(w=>({w,...mk(w,Math.floor(Math.random()*3))}));let i=0,sc=0;const miss=[];VS={kind:'quiz',planned:Qs.length,done:0,sent:0};
  const draw=()=>{if(i>=Qs.length){fx('Result','<div class="big2">'+sc+' / '+Qs.length+'</div>'+(miss.length?'<p>Review these:</p>'+miss.map(w=>'<div class="vw"><div class="h"></div><div class="uz"></div></div>').join(''):'<p style="text-align:center">Perfect!</p>')+'<button class="btn" id="qdn">Finish</button>');
-   $('#vfb').querySelectorAll('.vw').forEach((e,k)=>{e.children[0].textContent=miss[k].word;e.children[1].textContent=miss[k].uz;});$('#qdn').onclick=()=>$('#vfc').click();if(Qs.length>=3)vcoins('quiz','#qdn');return;}
+   $('#vfb').querySelectorAll('.vw').forEach((e,k)=>{e.children[0].textContent=miss[k].word;e.children[1].textContent=miss[k].uz;});$('#qdn').onclick=()=>$('#vfc').click();vend('#qdn');return;}
   const q=Qs[i];fx((i+1)+' / '+Qs.length,'<div class="qq"></div>'+q.o.map((x,k)=>'<button class="qo" data-k="'+k+'"></button>').join('')+'<div id="qnx"></div>');
-  $('#vfb .qq').textContent=q.q;const bs=[...$('#vfb').querySelectorAll('.qo')];bs.forEach((b,k)=>{b.textContent=q.o[k];b.onclick=()=>{if($('#qnx').firstChild)return;const ok=q.o[k]===q.a;if(ok)sc++;else miss.push(q.w);b.classList.add(ok?'ok':'no');bs.forEach((x,m)=>{if(q.o[m]===q.a)x.classList.add('ok');});$('#qnx').innerHTML='<button class="btn" id="qn">'+(i+1<Qs.length?'Next':'See result')+'</button>';$('#qn').onclick=()=>{i++;draw();};};});};
+  $('#vfb .qq').textContent=q.q;const bs=[...$('#vfb').querySelectorAll('.qo')];bs.forEach((b,k)=>{b.textContent=q.o[k];b.onclick=()=>{if($('#qnx').firstChild)return;const ok=q.o[k]===q.a;VS.done++;if(ok)sc++;else miss.push(q.w);b.classList.add(ok?'ok':'no');bs.forEach((x,m)=>{if(q.o[m]===q.a)x.classList.add('ok');});$('#qnx').innerHTML='<button class="btn" id="qn">'+(i+1<Qs.length?'Next':'See result')+'</button>';$('#qn').onclick=()=>{i++;draw();};};});};
  draw();}
 
 // ===== PDF export (drawn on canvas pages so every language prints correctly) =====
@@ -381,14 +389,35 @@ async function exportPdf(){const isN=VX.tab==='notes',b=$('[data-pdf]');let titl
  try{await deliver(makePdf(title,blocks),isN?'my-notes.pdf':'my-words.pdf');}catch(e){bad(e.message);}
  b.disabled=false;b.textContent=isN?'Download PDF':'PDF';}
 const PL=window.PODCASTS||[];
-$('#pcl').innerHTML=PL.length?PL.map(a=>'<button class="card" onclick="location.href=\'podcast.html?p='+a.id+'&v=14\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+String(a.topic).replace(/&/g,'&amp;')+'</span><div class="s">'+a.show+'<br>'+a.mins+' min · '+a.cp.length+' checkpoints · '+a.dict.length+' dictation clips · +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No podcasts yet.</p>';
+function pcList(){$('#pcl').innerHTML=PL.length?PL.map(a=>'<button class="card" onclick="location.href=\'podcast.html?p='+a.id+'&v=16\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+String(a.topic).replace(/&/g,'&amp;')+'</span><div class="s">'+a.show+'<br>'+a.mins+' min · '+a.cp.length+' checkpoints · '+a.dict.length+' dictation clips · up to +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No podcasts yet.</p>';}pcList();
 $('#pcount').textContent=PL.length+(PL.length===1?' episode':' episodes');
 if(location.hash==='#podcast')go('podcast');
+
+// ===== Ranking, streak and coin rules =====
+const RK={p:'week'};const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function loadRank(){const box=$('#rkb');if(!S.uid){box.innerHTML='<p class="empty">Signing in…</p>';return;}
+ const {data,error}=await SB.rpc('leaderboard',{p_period:RK.p});
+ if(error){box.innerHTML='<p class="empty">Could not load: '+escH(error.message)+'</p>';return;}
+ const rows=data||[];if(!rows.length){box.innerHTML='<p class="empty">'+(RK.p==='week'?'No coins earned this week yet. Be the first!':'No coins earned yet.')+'</p>';return;}
+ const me=rows.find(r=>r.me);let h=RK.p==='week'?'<p class="rkn">Resets every Monday (Tashkent time).</p>':'';
+ if(me)h+='<p class="rkn">You are <b>#'+me.pos+'</b> with <b>'+me.coins+'</b> coins.</p>';
+ let last=0;rows.forEach(r=>{if(last&&r.pos>20&&last<=20)h+='<div class="rkg">\u22EF</div>';last=r.pos;
+  h+='<div class="rkr'+(r.me?' me':'')+(r.pos<=3?' g'+r.pos:'')+'"><span class="p">'+r.pos+'</span><span class="n">'+escH(r.nm)+(r.me?' (you)':'')+'</span><span class="c">'+r.coins+'</span></div>';});
+ box.innerHTML=h;}
+$('#v-rank').onclick=e=>{const b=e.target.closest('[data-rp]');if(!b)return;RK.p=b.dataset.rp;$('#v-rank').querySelectorAll('[data-rp]').forEach(x=>x.classList.toggle('on',x===b));loadRank();};
+function note(m){const d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#0e7c4a;color:#fff;padding:10px 12px;border-radius:10px;font:600 14px sans-serif;text-align:center';d.textContent=m;d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),4500);}
+async function claimStreak(){const {data,error}=await SB.rpc('claim_streak');if(error||!data||!data[0])return;const r=data[0];
+ $('#stn').textContent=r.out_streak;$('#stk').style.display=r.out_streak>0?'':'none';
+ if(r.out_bonus>0){note('Daily streak: day '+r.out_streak+', +'+r.out_bonus+' coins');await load();}}
+async function applyRules(){const R=await getRules();let ch=false;
+ if(R.article!=null){(window.ARTICLES||[]).forEach(a=>a.coins=R.article);ch=true;}
+ if(R.podcast!=null){(window.PODCASTS||[]).forEach(a=>a.coins=R.podcast);ch=true;}
+ if(ch){artList();pcList();}}
 const AL=window.ARTICLES||[];
 const esc=t=>String(t).replace(/&/g,'&amp;');let AF='All';
 function artList(){const tops=['All',...new Set(AL.map(a=>a.topic))];
  $('#artl').innerHTML=(AL.length?'<div class="chips">'+tops.map(t=>'<button data-tp="'+esc(t)+'" class="'+(t===AF?'on':'')+'">'+esc(t)+'</button>').join('')+'</div>'
- +AL.filter(a=>AF==='All'||a.topic===AF).map(a=>'<button class="card" onclick="location.href=\'article.html?a='+a.id+'&v=14\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+esc(a.topic)+'</span><div class="s">'+a.mins+' min read · '+a.Q.length+' questions · +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No articles yet.</p>');
+ +AL.filter(a=>AF==='All'||a.topic===AF).map(a=>'<button class="card" onclick="location.href=\'article.html?a='+a.id+'&v=16\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+esc(a.topic)+'</span><div class="s">'+a.mins+' min read · '+a.Q.length+' questions · up to +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No articles yet.</p>');
  $('#artl').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{AF=b.dataset.tp;artList();});}
 artList();
 $('#acount').textContent=AL.length+(AL.length===1?' article':' articles');
