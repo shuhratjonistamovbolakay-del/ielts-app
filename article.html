@@ -34,6 +34,7 @@ body.sr #L{display:none}body:not(.sr) #R{display:none}
 @media(min-width:900px){#tabs{display:none}body.sr #L,body:not(.sr) #R{display:block}}
 .btn.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 #st{font-size:13px;margin-top:8px;min-height:18px;color:var(--ok)}#st.e{color:var(--bad)}
+#nt{position:fixed;left:0;right:0;bottom:0;height:42vh;z-index:8;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;flex-direction:column;gap:6px}#nt[hidden]{display:none}#nt .nh{display:flex;align-items:center;justify-content:space-between}#nt textarea{flex:1;min-height:0;resize:none}#nt small{color:var(--mut);min-height:16px}body.nop #L,body.nop #R{padding-bottom:46vh}
 .pill{font-size:12px;font-weight:700;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:1px 10px}
 #pop{position:fixed;left:0;right:0;bottom:0;z-index:9;display:none;justify-content:center;padding:0 10px calc(env(safe-area-inset-bottom,0px) + 10px)}
 #pop.on{display:flex}#pop .card{width:min(560px,100%);background:var(--card);border:1px solid var(--acc);border-radius:16px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
@@ -41,7 +42,7 @@ body.sr #L{display:none}body:not(.sr) #R{display:none}
 #pop .top span{font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:1px 8px}
 #pop .uz{color:var(--acc);font-weight:700;margin-top:6px}#pop .ex{color:var(--mut);font-style:italic;border-left:3px solid var(--line);padding-left:10px;margin:8px 0}#pop .row{display:flex;gap:8px}
 </style></head><body>
-<header><span class="logo">THE BATTLEGROUND</span><span class="pill" id="lv"></span><span class="pill" id="tp" style="border-color:var(--line);color:var(--mut)"></span><button class="btn" id="th" style="margin-left:auto"></button><button class="btn" id="bk">Back</button></header>
+<header><span class="logo">THE BATTLEGROUND</span><span class="pill" id="lv"></span><span class="pill" id="tp" style="border-color:var(--line);color:var(--mut)"></span><button class="btn" id="th" style="margin-left:auto"></button><button class="btn" id="nb">Notes</button><button class="btn" id="bk">Back</button></header>
 <div id="tabs"><button id="t1" class="on">Article</button><button id="t2">Questions</button></div>
 <div id="wrap">
 <div id="L"><h1 id="ti"></h1><p class="meta" id="mt"></p>
@@ -53,6 +54,7 @@ body.sr #L{display:none}body:not(.sr) #R{display:none}
 <textarea id="sm" placeholder="Write your summary here…"></textarea>
 <p><button id="sb" class="btn">Show checklist</button></p><div id="ck"></div></div>
 </div>
+<div id="nt" hidden><div class="nh"><b>My notes</b><button class="btn" id="nx">Close</button></div><textarea id="na" placeholder="Write down words you don’t know and ideas. Saved automatically."></textarea><small id="ns"></small></div>
 <div id="pop"><div class="card" id="pc"></div></div>
 <script>
 const AR=(window.ARTICLES||[]).find(a=>a.id===new URLSearchParams(location.search).get('a'))||(window.ARTICLES||[])[0];
@@ -61,7 +63,7 @@ const TN={c:'collocation',p:'phrasal verb',f:'figurative',h:'high-level',t:'topi
 const seen={},ST={},A={};let uid=null,done=false;
 document.title=AR.title;$('#ti').textContent=AR.title;$('#lv').textContent=AR.level;$('#tp').textContent=AR.topic;
 $('#mt').textContent=AR.topic+' · '+AR.mins+' min read · '+Q.length+' questions · +'+AR.coins+' coins';
-$('#bk').onclick=()=>location.href='index.html?v=12#articles';
+$('#bk').onclick=()=>location.href='index.html?v=13#articles';
 // tabs (phone)
 const tab=n=>{document.body.classList.toggle('sr',n===2);$('#t1').classList.toggle('on',n===1);$('#t2').classList.toggle('on',n===2);};
 $('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
@@ -96,5 +98,10 @@ let TH=null;try{TH=localStorage.getItem('theme');}catch(e){}
 function theme(t){TH=t;root.dataset.theme=t;$('#th').textContent=t==='dark'?'Day':'Night';try{localStorage.setItem('theme',t);}catch(e){}}
 $('#th').onclick=()=>theme(root.dataset.theme==='dark'?'light':'dark');
 theme(TH||(mq.matches?'dark':'light'));
-getSession().then(async s=>{uid=s.user.id;const {data}=await SB.from('saved_words').select('word,status').eq('article',AR.id);(data||[]).forEach(r=>ST[r.word]=r.status);}).catch(e=>showErr(e.message));
+const nt=$('#nt'),na=$('#na');let nT=null;
+$('#nb').onclick=()=>{nt.hidden=!nt.hidden;document.body.classList.toggle('nop',!nt.hidden);};
+$('#nx').onclick=()=>{nt.hidden=true;document.body.classList.remove('nop');};
+na.oninput=()=>{clearTimeout(nT);if(!uid){$('#ns').textContent='Sign in through the Telegram bot to save notes.';return;}$('#ns').textContent='';
+ nT=setTimeout(async()=>{const {error}=await SB.from('article_notes').upsert({user_id:uid,article:AR.id,body:na.value,updated_at:new Date().toISOString()});$('#ns').textContent=error?'Could not save: '+error.message:'Saved';},800);};
+getSession().then(async s=>{uid=s.user.id;const nn=await SB.from('article_notes').select('body').eq('user_id',uid).eq('article',AR.id).maybeSingle();if(nn.data&&!na.value)na.value=nn.data.body;const {data}=await SB.from('saved_words').select('word,status').eq('article',AR.id);(data||[]).forEach(r=>ST[r.word]=r.status);}).catch(e=>showErr(e.message));
 </script></body></html>
