@@ -50,7 +50,8 @@ body.sr #L{display:none}body:not(.sr) #R{display:none}
 <p class="meta">Tap a coloured word to see its meaning.</p><div id="art"></div></div>
 <div id="R"><h2 style="margin-top:0">Questions</h2><p class="meta">Choose True, False or Not Given.</p><div id="qs"></div>
 <p><button id="qb" class="btn pri">Check answers</button> <span id="qr"></span></p>
-<h2>Summary task</h2><p class="meta">Write 3–4 sentences: how has the marketplace changed over time?</p>
+<p class="meta" id="cn"></p>
+<h2>Summary task</h2><p class="meta">Write 3–4 sentences: how has the marketplace changed over time? (20+ words earns the summary coin)</p>
 <textarea id="sm" placeholder="Write your summary here…"></textarea>
 <p><button id="sb" class="btn">Show checklist</button></p><div id="ck"></div></div>
 </div>
@@ -62,7 +63,7 @@ const P=AR.P,Q=AR.Q,V=AR.V.map(v=>[v[0],v[1],new RegExp(v[2],'i'),v[3],v[4],v[5]
 const TN={c:'collocation',p:'phrasal verb',f:'figurative',h:'high-level',t:'topic'};
 const seen={},ST={},A={};let uid=null,done=false;
 document.title=AR.title;$('#ti').textContent=AR.title;$('#lv').textContent=AR.level;$('#tp').textContent=AR.topic;
-$('#mt').textContent=AR.topic+' · '+AR.mins+' min read · '+Q.length+' questions · +'+AR.coins+' coins';
+const setMeta=()=>{$('#mt').textContent=AR.topic+' · '+AR.mins+' min read · '+Q.length+' questions · up to +'+AR.coins+' coins';};setMeta();
 $('#bk').onclick=()=>location.href='index.html?v=13#articles';
 // tabs (phone)
 const tab=n=>{document.body.classList.toggle('sr',n===2);$('#t1').classList.toggle('on',n===1);$('#t2').classList.toggle('on',n===2);};
@@ -88,11 +89,17 @@ document.addEventListener('click',async e=>{const t=e.target;
 // questions
 $('#qs').innerHTML=Q.map((q,i)=>'<div class="q" id="q'+i+'"><b>'+(i+1)+'.</b> '+q[0]+'<div class="o">'+['True','False','Not Given'].map(o=>'<button data-q="'+i+'" data-a="'+o+'">'+o+'</button>').join('')+'</div></div>').join('');
 $('#qs').onclick=e=>{const b=e.target;if(!b.dataset.q)return;A[b.dataset.q]=b.dataset.a;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));};
-$('#qb').onclick=async()=>{if(Object.keys(A).length<Q.length){$('#qr').textContent='Answer all '+Q.length+' questions first.';return;}
- let s=0;Q.forEach((q,i)=>{const ok=A[i]===q[1];s+=ok;const el=$('#q'+i);el.classList.add('r');const o=el.querySelector('.rs');if(o)o.remove();el.insertAdjacentHTML('beforeend','<div class="rs '+(ok?'ok':'no')+'">'+(ok?'Correct':'Answer: '+q[1])+'</div>');});
- $('#qr').textContent='Score: '+s+' / '+Q.length;
- if(!done&&uid){done=true;const {data,error}=await SB.rpc('claim_article',{p_slug:AR.id});if(!error&&data>0)$('#qr').textContent+=' · +'+data+' coins earned';}};
-$('#sb').onclick=()=>{$('#ck').innerHTML='<div class="chk"><b>Model summary checklist</b>'+AR.S.map(x=>'<br>\u2610 '+x).join('')+'</div>';};
+let earned=0;
+async function claim(){if(!uid)return;const words=($('#sm').value.trim().match(/\S+/g)||[]).length;
+ const {data,error}=await SB.rpc('claim_article',{p_slug:AR.id,p_answered:Object.keys(A).length,p_total:Q.length,p_summary_words:words});
+ if(error){showErr(error.message);return;}if(data>0){earned+=data;toast('+'+data+' coins earned');$('#cn').textContent='Coins earned here: '+earned;}}
+$('#qb').onclick=async()=>{const n=Object.keys(A).length;if(!n){$('#qr').textContent='Answer at least one question first.';return;}
+ let s=0;Q.forEach((q,i)=>{const el=$('#q'+i);el.classList.add('r');const o=el.querySelector('.rs');if(o)o.remove();
+  if(A[i]===undefined){el.insertAdjacentHTML('beforeend','<div class="rs no">Not answered. Answer: '+q[1]+'</div>');return;}
+  const ok=A[i]===q[1];s+=ok;el.insertAdjacentHTML('beforeend','<div class="rs '+(ok?'ok':'no')+'">'+(ok?'Correct':'Answer: '+q[1])+'</div>');});
+ $('#qr').textContent='Score: '+s+' / '+Q.length+(n<Q.length?' ('+(Q.length-n)+' not answered)':'');await claim();};
+$('#sm').onblur=claim;
+$('#sb').onclick=()=>{claim();$('#ck').innerHTML='<div class="chk"><b>Model summary checklist</b>'+AR.S.map(x=>'<br>\u2610 '+x).join('')+'</div>';};
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
 let TH=null;try{TH=localStorage.getItem('theme');}catch(e){}
 function theme(t){TH=t;root.dataset.theme=t;$('#th').textContent=t==='dark'?'Day':'Night';try{localStorage.setItem('theme',t);}catch(e){}}
@@ -104,4 +111,6 @@ $('#nx').onclick=()=>{nt.hidden=true;document.body.classList.remove('nop');};
 na.oninput=()=>{clearTimeout(nT);if(!uid){$('#ns').textContent='Sign in through the Telegram bot to save notes.';return;}$('#ns').textContent='';
  nT=setTimeout(async()=>{const {error}=await SB.from('article_notes').upsert({user_id:uid,article:AR.id,body:na.value,updated_at:new Date().toISOString()});$('#ns').textContent=error?'Could not save: '+error.message:'Saved';},800);};
 getSession().then(async s=>{uid=s.user.id;const nn=await SB.from('article_notes').select('body').eq('user_id',uid).eq('article',AR.id).maybeSingle();if(nn.data&&!na.value)na.value=nn.data.body;const {data}=await SB.from('saved_words').select('word,status').eq('article',AR.id);(data||[]).forEach(r=>ST[r.word]=r.status);}).catch(e=>showErr(e.message));
+getRules().then(r=>{if(r.article!=null){AR.coins=r.article;setMeta();}}).catch(()=>{});
+function toast(m){const d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#0e7c4a;color:#fff;padding:10px 12px;border-radius:10px;font:600 14px sans-serif;text-align:center';d.textContent=m;d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),3500);}
 </script></body></html>
