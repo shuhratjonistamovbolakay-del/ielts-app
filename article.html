@@ -9,7 +9,8 @@
 <script src="articles-data.js"></script>
 <style>
 :root{--bg:#ece8e1;--card:#fff;--ink:#1d2228;--mut:#6a727b;--line:#ddd7cd;--acc:#c2410c;--onacc:#fff;--ok:#0e7c4a;--bad:#b3261e;--c:#2f6fdc;--p:#14925c;--f:#8250d6;--h:#c26a00;--t:#a38400}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1318;--card:#1a2027;--ink:#eceff2;--mut:#8f9aa5;--line:#2a323b;--acc:#f2682a;--onacc:#1a0c04;--ok:#4ad08a;--bad:#ff8a80;--c:#6aa2ff;--p:#3ecf8e;--f:#b28cff;--h:#f2a03a;--t:#e9c946}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1318;--card:#1a2027;--ink:#eceff2;--mut:#8f9aa5;--line:#2a323b;--acc:#f2682a;--onacc:#1a0c04;--ok:#4ad08a;--bad:#ff8a80;--c:#6aa2ff;--p:#3ecf8e;--f:#b28cff;--h:#f2a03a;--t:#e9c946}}
+:root[data-theme=dark]{--bg:#0f1318;--card:#1a2027;--ink:#eceff2;--mut:#8f9aa5;--line:#2a323b;--acc:#f2682a;--onacc:#1a0c04;--ok:#4ad08a;--bad:#ff8a80;--c:#6aa2ff;--p:#3ecf8e;--f:#b28cff;--h:#f2a03a;--t:#e9c946}
 *{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif}
 body{display:flex;flex-direction:column}button{font:inherit;color:inherit;cursor:pointer}
 header{display:flex;align-items:center;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px}
@@ -31,6 +32,8 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
 #wrap{flex:1;display:flex;min-height:0}#L,#R{overflow:auto;padding:14px 16px;min-width:0;flex:1}#R{border-left:1px solid var(--line)}
 body.sr #L{display:none}body:not(.sr) #R{display:none}
 @media(min-width:900px){#tabs{display:none}body.sr #L,body:not(.sr) #R{display:block}}
+.btn.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+#st{font-size:13px;margin-top:8px;min-height:18px;color:var(--ok)}#st.e{color:var(--bad)}
 .pill{font-size:12px;font-weight:700;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:1px 10px}
 #pop{position:fixed;left:0;right:0;bottom:0;z-index:9;display:none;justify-content:center;padding:0 10px calc(env(safe-area-inset-bottom,0px) + 10px)}
 #pop.on{display:flex}#pop .card{width:min(560px,100%);background:var(--card);border:1px solid var(--acc);border-radius:16px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
@@ -38,7 +41,7 @@ body.sr #L{display:none}body:not(.sr) #R{display:none}
 #pop .top span{font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:1px 8px}
 #pop .uz{color:var(--acc);font-weight:700;margin-top:6px}#pop .ex{color:var(--mut);font-style:italic;border-left:3px solid var(--line);padding-left:10px;margin:8px 0}#pop .row{display:flex;gap:8px}
 </style></head><body>
-<header><span class="logo">THE BATTLEGROUND</span><span class="pill" id="lv"></span><span class="pill" id="tp" style="border-color:var(--line);color:var(--mut)"></span><button class="btn" id="bk" style="margin-left:auto">Back</button></header>
+<header><span class="logo">THE BATTLEGROUND</span><span class="pill" id="lv"></span><span class="pill" id="tp" style="border-color:var(--line);color:var(--mut)"></span><button class="btn" id="th" style="margin-left:auto"></button><button class="btn" id="bk">Back</button></header>
 <div id="tabs"><button id="t1" class="on">Article</button><button id="t2">Questions</button></div>
 <div id="wrap">
 <div id="L"><h1 id="ti"></h1><p class="meta" id="mt"></p>
@@ -68,13 +71,18 @@ const idx=m=>V.findIndex(v=>new RegExp('^(?:'+v[2].source+')$','i').test(m));
 $('#art').innerHTML=P.map(p=>'<p>'+p.replace(big,m=>{const i=idx(m);if(i<0||seen[i])return m;seen[i]=1;return '<span class="hl k-'+V[i][0]+'" data-i="'+i+'">'+m+'</span>';})+'</p>').join('');
 // word pop-up (only when a highlighted word is tapped)
 function pop(i){const v=V[i],s=ST[v[1]];
- $('#pc').innerHTML='<div class="top">'+v[1]+'<span style="color:var(--'+v[0]+')">'+TN[v[0]]+'</span><button class="btn x" data-x="1">\u2715</button></div><div class="uz">'+v[4]+'</div><div>'+v[3]+'</div><div class="ex">'+v[5]+'</div><div class="row"><button class="btn'+(s==='known'?' on':'')+'" data-s="known" data-i="'+i+'">Know</button><button class="btn'+(s==='learn'?' on':'')+'" data-s="learn" data-i="'+i+'">Save to learn</button></div>';
+ $('#pc').innerHTML='<div class="top">'+v[1]+'<span style="color:var(--'+v[0]+')">'+TN[v[0]]+'</span><button class="btn x" data-x="1">\u2715</button></div><div class="uz">'+v[4]+'</div><div>'+v[3]+'</div><div class="ex">'+v[5]+'</div><div class="row"><button class="btn'+(s==='known'?' on':'')+'" data-s="known" data-i="'+i+'">'+(s==='known'?'Known \u2713':'Know')+'</button><button class="btn'+(s==='learn'?' on':'')+'" data-s="learn" data-i="'+i+'">'+(s==='learn'?'Saved \u2713':'Save to learn')+'</button></div><div id="st"></div>';
  $('#pop').classList.add('on');}
 document.addEventListener('click',async e=>{const t=e.target;
  if(t.classList.contains('hl'))pop(t.dataset.i);
  else if(t.dataset.x||t.id==='pop')$('#pop').classList.remove('on');
- else if(t.dataset.s){const v=V[t.dataset.i];ST[v[1]]=t.dataset.s;pop(t.dataset.i);
-  if(uid){const {error}=await SB.from('saved_words').upsert({user_id:uid,article:AR.id,word:v[1],type:v[0],status:t.dataset.s});if(error)showErr(error.message);}}});
+ else if(t.dataset.s){const v=V[t.dataset.i],i=t.dataset.i,k=t.dataset.s,prev=ST[v[1]];ST[v[1]]=k;pop(i);
+  const st=$('#st'),msg=k==='learn'?'Saved to your Vocab list':'Marked as known';
+  if(!uid){st.className='e';st.textContent='Sign in through the Telegram bot to save words.';ST[v[1]]=prev;pop(i);$('#st').className='e';$('#st').textContent='Sign in through the Telegram bot to save words.';return;}
+  st.textContent='Saving\u2026';
+  const {error}=await SB.from('saved_words').upsert({user_id:uid,article:AR.id,word:v[1],type:v[0],status:k});
+  if(error){ST[v[1]]=prev;pop(i);$('#st').className='e';$('#st').textContent='Not saved: '+error.message;return;}
+  $('#st').textContent=msg+' \u2713';}});
 // questions
 $('#qs').innerHTML=Q.map((q,i)=>'<div class="q" id="q'+i+'"><b>'+(i+1)+'.</b> '+q[0]+'<div class="o">'+['True','False','Not Given'].map(o=>'<button data-q="'+i+'" data-a="'+o+'">'+o+'</button>').join('')+'</div></div>').join('');
 $('#qs').onclick=e=>{const b=e.target;if(!b.dataset.q)return;A[b.dataset.q]=b.dataset.a;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));};
@@ -83,5 +91,10 @@ $('#qb').onclick=async()=>{if(Object.keys(A).length<Q.length){$('#qr').textConte
  $('#qr').textContent='Score: '+s+' / '+Q.length;
  if(!done&&uid){done=true;const {data,error}=await SB.rpc('claim_article',{p_slug:AR.id});if(!error&&data>0)$('#qr').textContent+=' · +'+data+' coins earned';}};
 $('#sb').onclick=()=>{$('#ck').innerHTML='<div class="chk"><b>Model summary checklist</b>'+AR.S.map(x=>'<br>\u2610 '+x).join('')+'</div>';};
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
+let TH=null;try{TH=localStorage.getItem('theme');}catch(e){}
+function theme(t){TH=t;root.dataset.theme=t;$('#th').textContent=t==='dark'?'Day':'Night';try{localStorage.setItem('theme',t);}catch(e){}}
+$('#th').onclick=()=>theme(root.dataset.theme==='dark'?'light':'dark');
+theme(TH||(mq.matches?'dark':'light'));
 getSession().then(async s=>{uid=s.user.id;const {data}=await SB.from('saved_words').select('word,status').eq('article',AR.id);(data||[]).forEach(r=>ST[r.word]=r.status);}).catch(e=>showErr(e.message));
 </script></body></html>
