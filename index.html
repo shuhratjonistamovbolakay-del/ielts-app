@@ -62,6 +62,21 @@ button.card{width:100%;text-align:left;font:inherit;color:var(--ink)}.btn:disabl
 .card{display:block;text-decoration:none;color:inherit;padding:14px;margin-bottom:10px}
 .card .t{font-weight:700}.card .s{color:var(--mut);font-size:14px}.card .tag{float:right}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.chips button{border:1px solid var(--line);background:none;border-radius:99px;padding:4px 12px;font:600 13px "Public Sans",sans-serif;color:var(--mut)}.chips button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.tp{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--mut);margin:6px 0 4px}
+
+:root{--ok:#0e7c4a;--bad:#b3261e}@media(prefers-color-scheme:dark){:root{--ok:#4ad08a;--bad:#ff8a80}}
+.vsum{display:flex;gap:8px;margin:0 0 12px}.vsum div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.vsum b{display:block;font:700 24px "Barlow Condensed",sans-serif;color:var(--acc)}.vsum span{font-size:12px;color:var(--mut)}
+.vact{display:flex;gap:8px;margin:0 0 12px}.vw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.vw .h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}.vw .h span{font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:0 8px;color:var(--mut)}
+.vw .uz{color:var(--acc);font-weight:700;margin-top:4px}.vw .ex{color:var(--mut);font-style:italic;font-size:14px;margin-top:4px}
+.vw .r{display:flex;gap:8px;margin-top:10px}.vw .r button{flex:1;border:1px solid var(--line);background:none;border-radius:10px;padding:6px;font:600 13px "Public Sans",sans-serif;color:var(--ink)}.vw .r button.d{color:var(--bad);border-color:var(--bad)}
+.vn{white-space:pre-wrap;font-size:15px;margin-top:6px}
+#vfx{position:fixed;inset:0;z-index:30;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);overflow:auto}#vfx[hidden]{display:none}
+.vfh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}#vfb{max-width:520px;margin:0 auto}
+.fc{min-height:260px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;margin-bottom:14px}
+.fc .w{font:700 32px "Barlow Condensed",sans-serif}.fc .u{font:700 26px "Barlow Condensed",sans-serif;color:var(--acc)}.fc small{color:var(--mut)}.fc .ex{color:var(--mut);font-style:italic;margin-top:10px}
+.qo{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font:600 16px "Public Sans",sans-serif;color:var(--ink)}.qo.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}.qo.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.qq{font-size:20px;font-weight:700;margin:6px 0 14px}.big2{font:700 54px "Barlow Condensed",sans-serif;color:var(--acc);text-align:center}
+.two{display:flex;gap:8px}
 .card .tag.done{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .bar{height:6px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}.empty .i{width:44px;height:44px;color:var(--acc);margin-bottom:8px}
@@ -92,7 +107,7 @@ nav button.on{color:var(--acc);background:var(--bg)}
 <symbol id="pn" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
 </defs></svg>
 <main>
- <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v12</small></div>
+ <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v13</small></div>
   <div class="chips"><span class="chip"><svg class="i"><use href="#md"/></svg><span id="medals">0</span></span><span class="av" id="av">?</span></div></div>
 
  <section class="view on" id="v-home">
@@ -138,11 +153,12 @@ nav button.on{color:var(--acc);background:var(--bg)}
  <section class="view" id="v-reading"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Reading</h2><div id="list"><p class="empty">Loading…</p></div></section>
  <section class="view" id="v-articles"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Articles</h2><div id="artl"></div></section>
  <section class="view" id="v-listening"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Listening</h2><div id="listl"><p class="empty">Loading…</p></div></section>
- <section class="view" id="v-vocab"><div class="empty"><svg class="i"><use href="#bm"/></svg><h2 style="margin-top:0">Vocab</h2>Words you save from articles will be kept here, with flashcards and quizzes to practice them. Coming soon.</div></section>
+ <section class="view" id="v-vocab"><h2 style="margin-top:6px">Vocab</h2><div id="vx"><p class="empty">Loading…</p></div></section>
  <section class="view" id="v-rank"><div class="empty"><svg class="i"><use href="#tr"/></svg><h2 style="margin-top:0">Ranking</h2>The leaderboard is being built. Soon you will see how you stand against the other soldiers.</div></section>
  <section class="view" id="v-prog"><div class="empty"><svg class="i"><use href="#ch"/></svg><h2 style="margin-top:0">Progress</h2>Weekly and monthly progress charts are coming soon.</div></section>
 </main>
 
+<div id="vfx" hidden><div class="vfh"><button class="back" id="vfc">← Close</button><b id="vfn"></b></div><div id="vfb"></div></div>
 <nav id="nav">
  <button data-v="home" class="on"><svg class="i"><use href="#sh"/></svg>Home</button>
  <button data-v="practice"><svg class="i"><use href="#sw"/></svg>Practice</button>
@@ -181,7 +197,7 @@ if(tg){
  pad();
 }
 function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===((v==='reading'||v==='listening'||v==='articles')?'practice':v)));scrollTo(0,0);}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===((v==='reading'||v==='listening'||v==='articles')?'practice':v)));scrollTo(0,0);if(v==='vocab')loadVocab();}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#mb').onclick=async()=>{
@@ -253,7 +269,7 @@ addEventListener('error',e=>bad(e.message));
 function openMs(id){try{CUR=S.tests.find(t=>t.id===id);if(!CUR)return bad('Test not found: '+id);MD=null;drawMs();$('#msheet').hidden=false;}catch(e){bad(e.message);}}
 function closeMs(){$('#msheet').hidden=true;}
 function pickMode(m){MD=m;drawMs();}
-function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=12';}
+function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=13';}
 function drawMs(){
  const t=CUR,b=S.best[t.id],mo=[['study','Study mode','Your own pace. Answers and explanations while you work.'],['exam','Exam mode','Strict timer. Result and coins at the end.']];
  if(b)mo.push(['analysis','Analysis mode','Find each answer in the text, fix your mistakes, learn why.']);
@@ -275,11 +291,97 @@ $('#save').onclick=async()=>{
  if(error){$('#err').textContent='Could not save: '+error.message;return;}
  S.target=row.target_band;S.exam=row.exam_date;$('#sheet').hidden=true;render();
 };
+
+// ===== Vocab tab: saved words, flashcards, quiz, notes =====
+const VT={c:'collocation',p:'phrasal verb',f:'figurative',h:'high-level',t:'topic'};
+const VX={words:[],notes:[],tab:'words',flt:'learn',del:null};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const vinfo=(art,w)=>{const a=(window.ARTICLES||[]).find(x=>x.id===art),v=a&&a.V.find(y=>y[1]===w);return v?{t:v[0],def:v[3],uz:v[4],ex:v[5]}:null;};
+async function loadVocab(){if(!S.uid){$('#vx').innerHTML='<p class="empty">Signing in…</p>';return;}
+ const [a,b,c]=await Promise.all([SB.from('saved_words').select('article,word,status,created_at').eq('user_id',S.uid).order('created_at',{ascending:false}),SB.from('notes').select('test_id,body,updated_at').eq('user_id',S.uid).order('updated_at',{ascending:false}),SB.from('article_notes').select('article,body,updated_at').eq('user_id',S.uid)]);
+ if(a.error){$('#vx').innerHTML='<p class="empty">Could not load: '+a.error.message+'</p>';return;}
+ VX.words=(a.data||[]).map(r=>({...r,...vinfo(r.article,r.word)})).filter(r=>r.def);
+ const ok=n=>n.body&&n.body.trim(),AR=window.ARTICLES||[];
+ VX.notes=[...(b.data||[]).filter(ok).map(n=>{const t=S.tests.find(x=>x.id===n.test_id);return{title:t?t.title:'Test',body:n.body,at:n.updated_at};}),
+  ...(c.data||[]).filter(ok).map(n=>{const a=AR.find(x=>x.id===n.article);return{title:a?a.title:'Article',body:n.body,at:n.updated_at};})].sort((x,y)=>new Date(y.at)-new Date(x.at));renderVocab();}
+function renderVocab(){const W=VX.words,L=W.filter(w=>w.status==='learn'),K=W.filter(w=>w.status==='known');
+ let h='<div class="chips"><button data-vt="words" class="'+(VX.tab==='words'?'on':'')+'">Words ('+W.length+')</button><button data-vt="notes" class="'+(VX.tab==='notes'?'on':'')+'">My notes ('+VX.notes.length+')</button></div>';
+ if(VX.tab==='notes'){
+  h+=VX.notes.length?'<div class="vact"><button class="btn ok" data-pdf="1">Download PDF</button></div>'+VX.notes.map(n=>'<div class="vw"><div class="h">'+n.title.replace(/</g,'&lt;')+'<span>'+new Date(n.at).toLocaleDateString()+'</span></div><div class="vn"></div></div>').join(''):'<p class="empty">No notes yet. Notes you write in Reading tests, Listening tests and articles are saved here.</p>';
+  $('#vx').innerHTML=h;$('#vx').querySelectorAll('.vn').forEach((e,i)=>e.textContent=VX.notes[i].body);}
+ else{
+  h+='<div class="vsum"><div><b>'+L.length+'</b><span>To learn</span></div><div><b>'+K.length+'</b><span>Known</span></div></div>';
+  h+='<div class="vact"><button class="btn" data-fx="cards"'+(L.length?'':' disabled')+'>Flashcards</button><button class="btn" data-fx="quiz"'+(W.length?'':' disabled')+'>Quiz</button><button class="btn ok" data-pdf="1"'+(W.length?'':' disabled')+'>PDF</button></div>';
+  h+='<div class="chips">'+[['learn','To learn'],['known','Known'],['all','All']].map(f=>'<button data-vf="'+f[0]+'" class="'+(VX.flt===f[0]?'on':'')+'">'+f[1]+'</button>').join('')+'</div>';
+  const shown=W.filter(w=>VX.flt==='all'||w.status===VX.flt);
+  h+=shown.length?shown.map(w=>'<div class="vw"><div class="h">'+w.word+'<span>'+VT[w.t]+'</span></div><div class="uz">'+w.uz+'</div><div>'+w.def+'</div><div class="ex">'+w.ex+'</div><div class="r"><button data-mv="'+w.article+'|'+w.word+'">'+(w.status==='learn'?'I know it':'Back to learn')+'</button><button class="d" data-rm="'+w.article+'|'+w.word+'">'+(VX.del===w.article+'|'+w.word?'Tap again to remove':'Remove')+'</button></div></div>').join(''):'<p class="empty">'+(W.length?'Nothing here.':'No saved words yet. Open an article, tap a coloured word and press Save to learn.')+'</p>';
+  $('#vx').innerHTML=h;}}
+async function setStatus(k,st){const [art,word]=k.split('|');const {error}=st?await SB.from('saved_words').update({status:st}).eq('user_id',S.uid).eq('article',art).eq('word',word):await SB.from('saved_words').delete().eq('user_id',S.uid).eq('article',art).eq('word',word);
+ if(error){bad(error.message);return false;}const w=VX.words.find(x=>x.article===art&&x.word===word);if(st&&w)w.status=st;else VX.words=VX.words.filter(x=>x!==w);return true;}
+$('#vx').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.vt){VX.tab=d.vt;renderVocab();}else if(d.vf){VX.flt=d.vf;renderVocab();}
+ else if(d.mv){const w=VX.words.find(x=>x.article+'|'+x.word===d.mv);if(await setStatus(d.mv,w.status==='learn'?'known':'learn'))renderVocab();}
+ else if(d.rm){if(VX.del!==d.rm){VX.del=d.rm;renderVocab();}else{VX.del=null;if(await setStatus(d.rm,null))renderVocab();}}
+ else if(d.fx==='cards')cards();else if(d.fx==='quiz')quiz();else if(d.pdf)exportPdf();};
+async function vcoins(kind,before){const {data,error}=await SB.rpc('claim_vocab',{p_kind:kind});if(error||!(data>0))return;const el=$(before);if(el)el.insertAdjacentHTML('beforebegin','<p style="text-align:center;color:var(--acc);font-weight:700">+'+data+' coins earned</p>');await load();}
+const fx=(n,h)=>{$('#vfn').textContent=n;$('#vfb').innerHTML=h;$('#vfx').hidden=false;};
+$('#vfc').onclick=()=>{$('#vfx').hidden=true;renderVocab();};
+// Flashcards: tap card to flip, then say if you know it
+function cards(){const deck=shuf(VX.words.filter(w=>w.status==='learn'));let i=0,flip=false,got=0;
+ const draw=()=>{if(i>=deck.length){fx('Done','<div class="big2">'+got+' / '+deck.length+'</div><p style="text-align:center">words moved to Known</p><button class="btn" id="fdn">Finish</button>');$('#fdn').onclick=()=>$('#vfc').click();if(deck.length>=3)vcoins('cards','#fdn');return;}
+  const w=deck[i];fx((i+1)+' / '+deck.length,'<div class="fc" id="fcd">'+(flip?'<div class="u"></div><div style="margin-top:8px"></div><div class="ex"></div>':'<div class="w"></div><small></small><small style="margin-top:14px">Tap to see the meaning</small>')+'</div>'+(flip?'<div class="two"><button class="btn ok" id="fno">Still learning</button><button class="btn" id="fyes">I know it</button></div>':''));
+  const c=$('#fcd');if(flip){c.children[0].textContent=w.uz;c.children[1].textContent=w.def;c.children[2].textContent=w.ex;}else{c.children[0].textContent=w.word;c.children[1].textContent=VT[w.t];}
+  c.onclick=()=>{if(!flip){flip=true;draw();}};
+  if(flip){$('#fno').onclick=()=>{i++;flip=false;draw();};$('#fyes').onclick=async()=>{if(await setStatus(w.article+'|'+w.word,'known'))got++;i++;flip=false;draw();};}};
+ draw();}
+// Quiz: made automatically from saved words; wrong options come from the whole article word bank
+function quiz(){const bank=[];(window.ARTICLES||[]).forEach(a=>a.V.forEach(v=>bank.push({word:v[1],t:v[0],def:v[3],uz:v[4]})));
+ const qs=shuf(VX.words).slice(0,10),mk=(w,k)=>{const o=shuf(bank.filter(b=>b.word!==w.word)).slice(0,3);
+  if(k===0)return{q:'What does "'+w.word+'" mean?',a:w.uz,o:shuf([w.uz,...o.map(x=>x.uz)])};
+  if(k===1)return{q:'Which English word means "'+w.uz+'"?',a:w.word,o:shuf([w.word,...o.map(x=>x.word)])};
+  return{q:'Which word fits this meaning: '+w.def+'?',a:w.word,o:shuf([w.word,...o.map(x=>x.word)])};};
+ const Qs=qs.map(w=>({w,...mk(w,Math.floor(Math.random()*3))}));let i=0,sc=0;const miss=[];
+ const draw=()=>{if(i>=Qs.length){fx('Result','<div class="big2">'+sc+' / '+Qs.length+'</div>'+(miss.length?'<p>Review these:</p>'+miss.map(w=>'<div class="vw"><div class="h"></div><div class="uz"></div></div>').join(''):'<p style="text-align:center">Perfect!</p>')+'<button class="btn" id="qdn">Finish</button>');
+   $('#vfb').querySelectorAll('.vw').forEach((e,k)=>{e.children[0].textContent=miss[k].word;e.children[1].textContent=miss[k].uz;});$('#qdn').onclick=()=>$('#vfc').click();if(Qs.length>=3)vcoins('quiz','#qdn');return;}
+  const q=Qs[i];fx((i+1)+' / '+Qs.length,'<div class="qq"></div>'+q.o.map((x,k)=>'<button class="qo" data-k="'+k+'"></button>').join('')+'<div id="qnx"></div>');
+  $('#vfb .qq').textContent=q.q;const bs=[...$('#vfb').querySelectorAll('.qo')];bs.forEach((b,k)=>{b.textContent=q.o[k];b.onclick=()=>{if($('#qnx').firstChild)return;const ok=q.o[k]===q.a;if(ok)sc++;else miss.push(q.w);b.classList.add(ok?'ok':'no');bs.forEach((x,m)=>{if(q.o[m]===q.a)x.classList.add('ok');});$('#qnx').innerHTML='<button class="btn" id="qn">'+(i+1<Qs.length?'Next':'See result')+'</button>';$('#qn').onclick=()=>{i++;draw();};};});};
+ draw();}
+
+// ===== PDF export (drawn on canvas pages so every language prints correctly) =====
+function makePdf(title,blocks){const W=1190,H=1684,M=90,LW=W-2*M,pages=[];let cx,y;
+ const np=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,W,H);y=M;pages.push(c);};
+ const wrap=(txt,font)=>{cx.font=font;const out=[];String(txt).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{while(cx.measureText(w).width>LW){let k=w.length;while(k>1&&cx.measureText(w.slice(0,k)).width>LW)k--;if(line){out.push(line);line='';}out.push(w.slice(0,k));w=w.slice(k);}const t=line?line+' '+w:w;if(cx.measureText(t).width>LW&&line){out.push(line);line=w;}else line=t;});out.push(line);});return out;};
+ const put=(txt,font,col,lh)=>{wrap(txt,font).forEach(l=>{if(y+lh>H-M)np();cx.font=font;cx.fillStyle=col;cx.fillText(l,M,y+lh*0.75);y+=lh;});};
+ np();put('THE BATTLEGROUND','700 22px sans-serif','#c2410c',34);put(title,'700 40px sans-serif','#1d2228',56);put(new Date().toLocaleDateString(),'20px sans-serif','#6a727b',30);y+=24;
+ blocks.forEach(b=>{if(y+120>H-M)np();put(b.h,'700 26px sans-serif','#1d2228',38);if(b.s)put(b.s,'700 22px sans-serif','#c2410c',32);if(b.t)put(b.t,'22px sans-serif','#1d2228',32);if(b.e)put(b.e,'italic 21px sans-serif','#6a727b',30);y+=22;});
+ const enc=new TextEncoder(),parts=[],off=[];let len=0;const add=u=>{parts.push(u);len+=u.length;},s=t=>add(enc.encode(t)),n=pages.length;
+ const obj=(id,body)=>{off[id]=len;s(id+' 0 obj\n'+body+'\nendobj\n');};
+ s('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids['+pages.map((_,i)=>(3+3*i)+' 0 R').join(' ')+']/Count '+n+'>>');
+ pages.forEach((c,i)=>{const jp=Uint8Array.from(atob(c.toDataURL('image/jpeg',0.85).split(',')[1]),ch=>ch.charCodeAt(0)),pg=3+3*i,ct='q 595 0 0 842 0 0 cm /Im0 Do Q';
+  obj(pg,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</Im0 '+(pg+2)+' 0 R>>>>/Contents '+(pg+1)+' 0 R>>');
+  obj(pg+1,'<</Length '+ct.length+'>>\nstream\n'+ct+'\nendstream');
+  off[pg+2]=len;s((pg+2)+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jp.length+'>>\nstream\n');add(jp);s('\nendstream\nendobj\n');});
+ const tot=2+3*n,xo=len;s('xref\n0 '+(tot+1)+'\n0000000000 65535 f \n');for(let i=1;i<=tot;i++)s(String(off[i]).padStart(10,'0')+' 00000 n \n');
+ s('trailer\n<</Size '+(tot+1)+'/Root 1 0 R>>\nstartxref\n'+xo+'\n%%EOF');
+ const out=new Uint8Array(len);let p=0;parts.forEach(u=>{out.set(u,p);p+=u.length;});return out;}
+// Telegram blocks normal downloads, so there the file goes through a private 5-minute link.
+async function deliver(bytes,name){const blob=new Blob([bytes],{type:'application/pdf'});
+ if(tg&&tg.initData){const path=S.uid+'/'+name;
+  const up=await SB.storage.from('exports').upload(path,blob,{upsert:true,contentType:'application/pdf'});if(up.error)throw up.error;
+  const sg=await SB.storage.from('exports').createSignedUrl(path,300,{download:name});if(sg.error)throw sg.error;
+  if(tg.downloadFile&&tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0'))tg.downloadFile({url:sg.data.signedUrl,file_name:name});else tg.openLink(sg.data.signedUrl);}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();}}
+async function exportPdf(){const isN=VX.tab==='notes',b=$('[data-pdf]');let title,blocks;
+ if(isN){title='My notes';blocks=VX.notes.map(n=>({h:n.title,s:new Date(n.at).toLocaleDateString(),t:n.body}));}
+ else{const L=VX.words.filter(w=>VX.flt==='all'||w.status===VX.flt);title='My words'+(VX.flt==='learn'?' (to learn)':VX.flt==='known'?' (known)':'');blocks=L.map(w=>({h:w.word+'   ('+VT[w.t]+')',s:w.uz,t:w.def,e:w.ex}));}
+ if(!blocks.length||!b)return;b.disabled=true;b.textContent='Preparing…';
+ try{await deliver(makePdf(title,blocks),isN?'my-notes.pdf':'my-words.pdf');}catch(e){bad(e.message);}
+ b.disabled=false;b.textContent=isN?'Download PDF':'PDF';}
 const AL=window.ARTICLES||[];
 const esc=t=>String(t).replace(/&/g,'&amp;');let AF='All';
 function artList(){const tops=['All',...new Set(AL.map(a=>a.topic))];
  $('#artl').innerHTML=(AL.length?'<div class="chips">'+tops.map(t=>'<button data-tp="'+esc(t)+'" class="'+(t===AF?'on':'')+'">'+esc(t)+'</button>').join('')+'</div>'
- +AL.filter(a=>AF==='All'||a.topic===AF).map(a=>'<button class="card" onclick="location.href=\'article.html?a='+a.id+'&v=12\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+esc(a.topic)+'</span><div class="s">'+a.mins+' min read · '+a.Q.length+' questions · +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No articles yet.</p>');
+ +AL.filter(a=>AF==='All'||a.topic===AF).map(a=>'<button class="card" onclick="location.href=\'article.html?a='+a.id+'&v=13\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+esc(a.topic)+'</span><div class="s">'+a.mins+' min read · '+a.Q.length+' questions · +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No articles yet.</p>');
  $('#artl').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{AF=b.dataset.tp;artList();});}
 artList();
 $('#acount').textContent=AL.length+(AL.length===1?' article':' articles');
