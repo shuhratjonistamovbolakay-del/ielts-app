@@ -10,6 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="app.js"></script>
 <script src="articles-data.js"></script>
+<script src="podcasts-data.js"></script>
 <style>
 :root{--bg:#ece8e1;--card:#fff;--ink:#1d2228;--mut:#6a727b;--line:#ddd7cd;--acc:#c2410c;--onacc:#fff;--gold:#b7791f;--h1:#fff;--h2:#ffe3d2}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1318;--card:#1a2027;--ink:#eceff2;--mut:#8f9aa5;--line:#2a323b;--acc:#f2682a;--onacc:#1a0c04;--gold:#e8b64a;--h1:#222b34;--h2:#3a2418}}
@@ -107,7 +108,7 @@ nav button.on{color:var(--acc);background:var(--bg)}
 <symbol id="pn" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
 </defs></svg>
 <main>
- <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v13</small></div>
+ <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v14</small></div>
   <div class="chips"><span class="chip"><svg class="i"><use href="#md"/></svg><span id="medals">0</span></span><span class="av" id="av">?</span></div></div>
 
  <section class="view on" id="v-home">
@@ -133,7 +134,7 @@ nav button.on{color:var(--acc);background:var(--bg)}
    <button class="tile" data-go="listening"><svg class="i"><use href="#hs"/></svg>Listening</button>
    <button class="tile" data-go="reading"><svg class="i"><use href="#bk"/></svg>Reading</button>
    <button class="tile" data-go="articles"><svg class="i"><use href="#ar"/></svg>Articles</button>
-   <div class="tile soon"><svg class="i"><use href="#pd"/></svg>Podcast</div>
+   <button class="tile" data-go="podcast"><svg class="i"><use href="#pd"/></svg>Podcast</button>
   </div>
   <h2>Bands by skill</h2>
   <div class="skills">
@@ -147,11 +148,12 @@ nav button.on{color:var(--acc);background:var(--bg)}
    <button class="pc" data-go="listening"><span class="tag" id="lcount">–</span><div class="ic"><svg class="i"><use href="#hs"/></svg></div><b>Listening</b><small>Audio tests, scored instantly</small></button>
    <button class="pc" data-go="reading"><span class="tag" id="rcount">–</span><div class="ic"><svg class="i"><use href="#bk"/></svg></div><b>Reading</b><small>Exam-style passages and questions</small></button>
    <button class="pc" data-go="articles"><span class="tag" id="acount">–</span><div class="ic"><svg class="i"><use href="#ar"/></svg></div><b>Articles</b><small>Read, learn new words, summarize</small></button>
-   <div class="pc soon"><span class="tag">Soon</span><div class="ic"><svg class="i"><use href="#pd"/></svg></div><b>Podcast</b><small>Real talks with questions as you listen</small></div>
+   <button class="pc" data-go="podcast"><span class="tag" id="pcount">–</span><div class="ic"><svg class="i"><use href="#pd"/></svg></div><b>Podcast</b><small>Real talks with questions as you listen</small></button>
   </div>
  </section>
  <section class="view" id="v-reading"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Reading</h2><div id="list"><p class="empty">Loading…</p></div></section>
  <section class="view" id="v-articles"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Articles</h2><div id="artl"></div></section>
+ <section class="view" id="v-podcast"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Podcast</h2><div id="pcl"></div></section>
  <section class="view" id="v-listening"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Listening</h2><div id="listl"><p class="empty">Loading…</p></div></section>
  <section class="view" id="v-vocab"><h2 style="margin-top:6px">Vocab</h2><div id="vx"><p class="empty">Loading…</p></div></section>
  <section class="view" id="v-rank"><div class="empty"><svg class="i"><use href="#tr"/></svg><h2 style="margin-top:0">Ranking</h2>The leaderboard is being built. Soon you will see how you stand against the other soldiers.</div></section>
@@ -197,7 +199,7 @@ if(tg){
  pad();
 }
 function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===((v==='reading'||v==='listening'||v==='articles')?'practice':v)));scrollTo(0,0);if(v==='vocab')loadVocab();}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===((v==='reading'||v==='listening'||v==='articles'||v==='podcast')?'practice':v)));scrollTo(0,0);if(v==='vocab')loadVocab();}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#mb').onclick=async()=>{
@@ -269,7 +271,7 @@ addEventListener('error',e=>bad(e.message));
 function openMs(id){try{CUR=S.tests.find(t=>t.id===id);if(!CUR)return bad('Test not found: '+id);MD=null;drawMs();$('#msheet').hidden=false;}catch(e){bad(e.message);}}
 function closeMs(){$('#msheet').hidden=true;}
 function pickMode(m){MD=m;drawMs();}
-function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=13';}
+function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=14';}
 function drawMs(){
  const t=CUR,b=S.best[t.id],mo=[['study','Study mode','Your own pace. Answers and explanations while you work.'],['exam','Exam mode','Strict timer. Result and coins at the end.']];
  if(b)mo.push(['analysis','Analysis mode','Find each answer in the text, fix your mistakes, learn why.']);
@@ -296,12 +298,13 @@ $('#save').onclick=async()=>{
 const VT={c:'collocation',p:'phrasal verb',f:'figurative',h:'high-level',t:'topic'};
 const VX={words:[],notes:[],tab:'words',flt:'learn',del:null};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-const vinfo=(art,w)=>{const a=(window.ARTICLES||[]).find(x=>x.id===art),v=a&&a.V.find(y=>y[1]===w);return v?{t:v[0],def:v[3],uz:v[4],ex:v[5]}:null;};
+const SRC=()=>[...(window.ARTICLES||[]),...(window.PODCASTS||[])];
+const vinfo=(art,w)=>{const a=SRC().find(x=>x.id===art),v=a&&a.V.find(y=>y[1]===w);return v?{t:v[0],def:v[3],uz:v[4],ex:v[5]}:null;};
 async function loadVocab(){if(!S.uid){$('#vx').innerHTML='<p class="empty">Signing in…</p>';return;}
  const [a,b,c]=await Promise.all([SB.from('saved_words').select('article,word,status,created_at').eq('user_id',S.uid).order('created_at',{ascending:false}),SB.from('notes').select('test_id,body,updated_at').eq('user_id',S.uid).order('updated_at',{ascending:false}),SB.from('article_notes').select('article,body,updated_at').eq('user_id',S.uid)]);
  if(a.error){$('#vx').innerHTML='<p class="empty">Could not load: '+a.error.message+'</p>';return;}
  VX.words=(a.data||[]).map(r=>({...r,...vinfo(r.article,r.word)})).filter(r=>r.def);
- const ok=n=>n.body&&n.body.trim(),AR=window.ARTICLES||[];
+ const ok=n=>n.body&&n.body.trim(),AR=SRC();
  VX.notes=[...(b.data||[]).filter(ok).map(n=>{const t=S.tests.find(x=>x.id===n.test_id);return{title:t?t.title:'Test',body:n.body,at:n.updated_at};}),
   ...(c.data||[]).filter(ok).map(n=>{const a=AR.find(x=>x.id===n.article);return{title:a?a.title:'Article',body:n.body,at:n.updated_at};})].sort((x,y)=>new Date(y.at)-new Date(x.at));renderVocab();}
 function renderVocab(){const W=VX.words,L=W.filter(w=>w.status==='learn'),K=W.filter(w=>w.status==='known');
@@ -335,7 +338,7 @@ function cards(){const deck=shuf(VX.words.filter(w=>w.status==='learn'));let i=0
   if(flip){$('#fno').onclick=()=>{i++;flip=false;draw();};$('#fyes').onclick=async()=>{if(await setStatus(w.article+'|'+w.word,'known'))got++;i++;flip=false;draw();};}};
  draw();}
 // Quiz: made automatically from saved words; wrong options come from the whole article word bank
-function quiz(){const bank=[];(window.ARTICLES||[]).forEach(a=>a.V.forEach(v=>bank.push({word:v[1],t:v[0],def:v[3],uz:v[4]})));
+function quiz(){const bank=[];SRC().forEach(a=>a.V.forEach(v=>bank.push({word:v[1],t:v[0],def:v[3],uz:v[4]})));
  const qs=shuf(VX.words).slice(0,10),mk=(w,k)=>{const o=shuf(bank.filter(b=>b.word!==w.word)).slice(0,3);
   if(k===0)return{q:'What does "'+w.word+'" mean?',a:w.uz,o:shuf([w.uz,...o.map(x=>x.uz)])};
   if(k===1)return{q:'Which English word means "'+w.uz+'"?',a:w.word,o:shuf([w.word,...o.map(x=>x.word)])};
@@ -377,11 +380,15 @@ async function exportPdf(){const isN=VX.tab==='notes',b=$('[data-pdf]');let titl
  if(!blocks.length||!b)return;b.disabled=true;b.textContent='Preparing…';
  try{await deliver(makePdf(title,blocks),isN?'my-notes.pdf':'my-words.pdf');}catch(e){bad(e.message);}
  b.disabled=false;b.textContent=isN?'Download PDF':'PDF';}
+const PL=window.PODCASTS||[];
+$('#pcl').innerHTML=PL.length?PL.map(a=>'<button class="card" onclick="location.href=\'podcast.html?p='+a.id+'&v=14\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+String(a.topic).replace(/&/g,'&amp;')+'</span><div class="s">'+a.show+'<br>'+a.mins+' min · '+a.cp.length+' checkpoints · '+a.dict.length+' dictation clips · +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No podcasts yet.</p>';
+$('#pcount').textContent=PL.length+(PL.length===1?' episode':' episodes');
+if(location.hash==='#podcast')go('podcast');
 const AL=window.ARTICLES||[];
 const esc=t=>String(t).replace(/&/g,'&amp;');let AF='All';
 function artList(){const tops=['All',...new Set(AL.map(a=>a.topic))];
  $('#artl').innerHTML=(AL.length?'<div class="chips">'+tops.map(t=>'<button data-tp="'+esc(t)+'" class="'+(t===AF?'on':'')+'">'+esc(t)+'</button>').join('')+'</div>'
- +AL.filter(a=>AF==='All'||a.topic===AF).map(a=>'<button class="card" onclick="location.href=\'article.html?a='+a.id+'&v=13\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+esc(a.topic)+'</span><div class="s">'+a.mins+' min read · '+a.Q.length+' questions · +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No articles yet.</p>');
+ +AL.filter(a=>AF==='All'||a.topic===AF).map(a=>'<button class="card" onclick="location.href=\'article.html?a='+a.id+'&v=14\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+esc(a.topic)+'</span><div class="s">'+a.mins+' min read · '+a.Q.length+' questions · +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No articles yet.</p>');
  $('#artl').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{AF=b.dataset.tp;artList();});}
 artList();
 $('#acount').textContent=AL.length+(AL.length===1?' article':' articles');
