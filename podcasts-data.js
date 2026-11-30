@@ -9,7 +9,7 @@ window.PODCASTS=[
  "level": "B1",
  "topic": "Education",
  "mins": 6,
- "coins": 3,
+ "coins": 5,
  "yt": "Q0Cgk4kKDfQ",
  "dur": 390,
  "cp": [
