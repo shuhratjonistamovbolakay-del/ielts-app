@@ -9,6 +9,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="app.js"></script>
+<script src="articles-data.js"></script>
 <style>
 :root{--bg:#ece8e1;--card:#fff;--ink:#1d2228;--mut:#6a727b;--line:#ddd7cd;--acc:#c2410c;--onacc:#fff;--gold:#b7791f;--h1:#fff;--h2:#ffe3d2}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1318;--card:#1a2027;--ink:#eceff2;--mut:#8f9aa5;--line:#2a323b;--acc:#f2682a;--onacc:#1a0c04;--gold:#e8b64a;--h1:#222b34;--h2:#3a2418}}
@@ -60,6 +61,7 @@ button.card{width:100%;text-align:left;font:inherit;color:var(--ink)}.btn:disabl
 .skill b em{font-style:normal;color:var(--acc)}.skill .pips{margin-top:12px}
 .card{display:block;text-decoration:none;color:inherit;padding:14px;margin-bottom:10px}
 .card .t{font-weight:700}.card .s{color:var(--mut);font-size:14px}.card .tag{float:right}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.chips button{border:1px solid var(--line);background:none;border-radius:99px;padding:4px 12px;font:600 13px "Public Sans",sans-serif;color:var(--mut)}.chips button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.tp{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--mut);margin:6px 0 4px}
 .card .tag.done{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .bar{height:6px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}.empty .i{width:44px;height:44px;color:var(--acc);margin-bottom:8px}
@@ -115,7 +117,7 @@ nav button.on{color:var(--acc);background:var(--bg)}
   <div class="tiles">
    <button class="tile" data-go="listening"><svg class="i"><use href="#hs"/></svg>Listening</button>
    <button class="tile" data-go="reading"><svg class="i"><use href="#bk"/></svg>Reading</button>
-   <button class="tile" onclick="location.href='article.html?v=12'"><svg class="i"><use href="#ar"/></svg>Articles</button>
+   <button class="tile" data-go="articles"><svg class="i"><use href="#ar"/></svg>Articles</button>
    <div class="tile soon"><svg class="i"><use href="#pd"/></svg>Podcast</div>
   </div>
   <h2>Bands by skill</h2>
@@ -129,11 +131,12 @@ nav button.on{color:var(--acc);background:var(--bg)}
   <div class="pgrid">
    <button class="pc" data-go="listening"><span class="tag" id="lcount">–</span><div class="ic"><svg class="i"><use href="#hs"/></svg></div><b>Listening</b><small>Audio tests, scored instantly</small></button>
    <button class="pc" data-go="reading"><span class="tag" id="rcount">–</span><div class="ic"><svg class="i"><use href="#bk"/></svg></div><b>Reading</b><small>Exam-style passages and questions</small></button>
-   <button class="pc" onclick="location.href='article.html?v=12'"><span class="tag">1</span><div class="ic"><svg class="i"><use href="#ar"/></svg></div><b>Articles</b><small>Read, learn new words, summarize</small></button>
+   <button class="pc" data-go="articles"><span class="tag" id="acount">–</span><div class="ic"><svg class="i"><use href="#ar"/></svg></div><b>Articles</b><small>Read, learn new words, summarize</small></button>
    <div class="pc soon"><span class="tag">Soon</span><div class="ic"><svg class="i"><use href="#pd"/></svg></div><b>Podcast</b><small>Real talks with questions as you listen</small></div>
   </div>
  </section>
  <section class="view" id="v-reading"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Reading</h2><div id="list"><p class="empty">Loading…</p></div></section>
+ <section class="view" id="v-articles"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Articles</h2><div id="artl"></div></section>
  <section class="view" id="v-listening"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Listening</h2><div id="listl"><p class="empty">Loading…</p></div></section>
  <section class="view" id="v-vocab"><div class="empty"><svg class="i"><use href="#bm"/></svg><h2 style="margin-top:0">Vocab</h2>Words you save from articles will be kept here, with flashcards and quizzes to practice them. Coming soon.</div></section>
  <section class="view" id="v-rank"><div class="empty"><svg class="i"><use href="#tr"/></svg><h2 style="margin-top:0">Ranking</h2>The leaderboard is being built. Soon you will see how you stand against the other soldiers.</div></section>
@@ -178,7 +181,7 @@ if(tg){
  pad();
 }
 function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===((v==='reading'||v==='listening')?'practice':v)));scrollTo(0,0);}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===((v==='reading'||v==='listening'||v==='articles')?'practice':v)));scrollTo(0,0);}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#mb').onclick=async()=>{
@@ -272,6 +275,15 @@ $('#save').onclick=async()=>{
  if(error){$('#err').textContent='Could not save: '+error.message;return;}
  S.target=row.target_band;S.exam=row.exam_date;$('#sheet').hidden=true;render();
 };
+const AL=window.ARTICLES||[];
+const esc=t=>String(t).replace(/&/g,'&amp;');let AF='All';
+function artList(){const tops=['All',...new Set(AL.map(a=>a.topic))];
+ $('#artl').innerHTML=(AL.length?'<div class="chips">'+tops.map(t=>'<button data-tp="'+esc(t)+'" class="'+(t===AF?'on':'')+'">'+esc(t)+'</button>').join('')+'</div>'
+ +AL.filter(a=>AF==='All'||a.topic===AF).map(a=>'<button class="card" onclick="location.href=\'article.html?a='+a.id+'&v=12\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+esc(a.topic)+'</span><div class="s">'+a.mins+' min read · '+a.Q.length+' questions · +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No articles yet.</p>');
+ $('#artl').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{AF=b.dataset.tp;artList();});}
+artList();
+$('#acount').textContent=AL.length+(AL.length===1?' article':' articles');
+if(location.hash==='#articles')go('articles');
 init();
 addEventListener('pageshow',e=>{if(e.persisted)init();});
 </script>
