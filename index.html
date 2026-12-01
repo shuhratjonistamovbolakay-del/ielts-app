@@ -82,6 +82,13 @@ button.card{width:100%;text-align:left;font:inherit;color:var(--ink)}.btn:disabl
 .rkr{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}.rkr.me{border-color:var(--acc)}
 .rkr .p{width:30px;text-align:center;font:700 20px "Barlow Condensed",sans-serif;color:var(--mut)}.rkr.g1 .p{color:#f2c94c}.rkr.g2 .p{color:#c0c7cf}.rkr.g3 .p{color:#d9893f}
 .rkr .n{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkr .c{font:700 20px "Barlow Condensed",sans-serif;color:var(--acc)}.rkn{color:var(--mut);font-size:13px;margin:0 0 10px}.rkg{text-align:center;color:var(--mut);margin:-2px 0 6px}
+
+.pgt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}.pgt div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}.pgt b{display:block;font:700 22px "Barlow Condensed",sans-serif;color:var(--acc)}.pgt span{font-size:11px;color:var(--mut)}
+.pgc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px}.pgc h3{margin:0 0 2px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.03em}.pgc .s{font-size:12px;color:var(--mut);margin:0 0 8px}
+.pgc svg{width:100%;height:auto;display:block}.gt{fill:var(--mut);font:10px "Public Sans",sans-serif}.gl{stroke:var(--line);stroke-width:1}.gd{stroke:var(--acc);stroke-width:1;stroke-dasharray:4 3}
+.lgd{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.gap{margin:8px 0}.gap .r{display:flex;justify-content:space-between;font-weight:600;font-size:14px}.gap .r span{color:var(--mut);font-weight:400}.gap .b{height:8px;background:var(--line);border-radius:4px;margin-top:4px;overflow:hidden}.gap .b i{display:block;height:100%;border-radius:4px}
+.rec{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.rec:first-of-type{border-top:0}.rec .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.rec .d{color:var(--mut);font-size:12px}.rec .bd{font:700 18px "Barlow Condensed",sans-serif;color:var(--acc)}
 .card .tag.done{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .bar{height:6px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}.empty .i{width:44px;height:44px;color:var(--acc);margin-bottom:8px}
@@ -112,7 +119,7 @@ nav button.on{color:var(--acc);background:var(--bg)}
 <symbol id="pn" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
 </defs></svg>
 <main>
- <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v16</small></div>
+ <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v17</small></div>
   <div class="chips"><span class="chip" id="stk" style="display:none">🔥 <span id="stn">0</span></span><span class="chip"><svg class="i"><use href="#md"/></svg><span id="medals">0</span></span><span class="av" id="av">?</span></div></div>
 
  <section class="view on" id="v-home">
@@ -161,7 +168,7 @@ nav button.on{color:var(--acc);background:var(--bg)}
  <section class="view" id="v-listening"><button class="back" data-go="practice">← Practice</button><h2 style="margin-top:0">Listening</h2><div id="listl"><p class="empty">Loading…</p></div></section>
  <section class="view" id="v-vocab"><h2 style="margin-top:6px">Vocab</h2><div id="vx"><p class="empty">Loading…</p></div></section>
  <section class="view" id="v-rank"><h2 style="margin-top:6px">Ranking</h2><div class="chips"><button data-rp="week" class="on">This week</button><button data-rp="all">All time</button></div><div id="rkb"><p class="empty">Loading…</p></div></section>
- <section class="view" id="v-prog"><div class="empty"><svg class="i"><use href="#ch"/></svg><h2 style="margin-top:0">Progress</h2>Weekly and monthly progress charts are coming soon.</div></section>
+ <section class="view" id="v-prog"><h2 style="margin-top:6px">Progress</h2><div id="pg"><p class="empty">Loading…</p></div></section>
 </main>
 
 <div id="vfx" hidden><div class="vfh"><button class="back" id="vfc">← Close</button><b id="vfn"></b></div><div id="vfb"></div></div>
@@ -203,7 +210,7 @@ if(tg){
  pad();
 }
 function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===((v==='reading'||v==='listening'||v==='articles'||v==='podcast')?'practice':v)));scrollTo(0,0);if(v==='vocab')loadVocab();if(v==='rank')loadRank();}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===((v==='reading'||v==='listening'||v==='articles'||v==='podcast')?'practice':v)));scrollTo(0,0);if(v==='vocab')loadVocab();if(v==='rank')loadRank();if(v==='prog')loadProg();}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#mb').onclick=async()=>{
@@ -277,7 +284,7 @@ addEventListener('error',e=>bad(e.message));
 function openMs(id){try{CUR=S.tests.find(t=>t.id===id);if(!CUR)return bad('Test not found: '+id);MD=null;drawMs();$('#msheet').hidden=false;}catch(e){bad(e.message);}}
 function closeMs(){$('#msheet').hidden=true;}
 function pickMode(m){MD=m;drawMs();}
-function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=16';}
+function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=17';}
 function drawMs(){
  const t=CUR,b=S.best[t.id],mo=[['study','Study mode','Your own pace. Answers and explanations while you work.'],['exam','Exam mode','Strict timer. Result and coins at the end.']];
  if(b)mo.push(['analysis','Analysis mode','Find each answer in the text, fix your mistakes, learn why.']);
@@ -389,7 +396,7 @@ async function exportPdf(){const isN=VX.tab==='notes',b=$('[data-pdf]');let titl
  try{await deliver(makePdf(title,blocks),isN?'my-notes.pdf':'my-words.pdf');}catch(e){bad(e.message);}
  b.disabled=false;b.textContent=isN?'Download PDF':'PDF';}
 const PL=window.PODCASTS||[];
-function pcList(){$('#pcl').innerHTML=PL.length?PL.map(a=>'<button class="card" onclick="location.href=\'podcast.html?p='+a.id+'&v=16\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+String(a.topic).replace(/&/g,'&amp;')+'</span><div class="s">'+a.show+'<br>'+a.mins+' min · '+a.cp.length+' checkpoints · '+a.dict.length+' dictation clips · up to +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No podcasts yet.</p>';}pcList();
+function pcList(){$('#pcl').innerHTML=PL.length?PL.map(a=>'<button class="card" onclick="location.href=\'podcast.html?p='+a.id+'&v=17\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+String(a.topic).replace(/&/g,'&amp;')+'</span><div class="s">'+a.show+'<br>'+a.mins+' min · '+a.cp.length+' checkpoints · '+a.dict.length+' dictation clips · up to +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No podcasts yet.</p>';}pcList();
 $('#pcount').textContent=PL.length+(PL.length===1?' episode':' episodes');
 if(location.hash==='#podcast')go('podcast');
 
@@ -413,11 +420,51 @@ async function applyRules(){const R=await getRules();let ch=false;
  if(R.article!=null){(window.ARTICLES||[]).forEach(a=>a.coins=R.article);ch=true;}
  if(R.podcast!=null){(window.PODCASTS||[]).forEach(a=>a.coins=R.podcast);ch=true;}
  if(ch){artList();pcList();}}
+
+// ===== Progress tab: band trend, activity, gap to target =====
+const PR={rng:7,led:[],known:0,saved:0};
+const tday=t=>new Date(new Date(t).getTime()+5*36e5).toISOString().slice(0,10);
+const BLUE='#4c8dff';
+async function loadProg(){if(!S.uid){$('#pg').innerHTML='<p class="empty">Signing in…</p>';return;}
+ const since=new Date(Date.now()-40*864e5).toISOString();
+ const [l,w]=await Promise.all([SB.from('coin_ledger').select('amount,reason,created_at').eq('user_id',S.uid).gte('created_at',since),SB.from('saved_words').select('status').eq('user_id',S.uid)]);
+ PR.led=l.error?[]:(l.data||[]);PR.saved=(w.data||[]).length;PR.known=(w.data||[]).filter(x=>x.status==='known').length;renderProg();}
+function renderProg(){
+ const T=id=>S.tests.find(t=>t.id===id),att=(S.rows||[]).filter(r=>T(r.test_id)&&r.total>0).map(r=>({...r,sk:T(r.test_id).skill,title:T(r.test_id).title,bd:bandS(r.score/r.total,T(r.test_id).skill),at:new Date(r.created_at)})).sort((a,b)=>a.at-b.at);
+ const full=att.filter(r=>!r.part),tgt=Number(S.target)||0;
+ const days=new Set([...att.map(r=>tday(r.created_at)),...PR.led.map(r=>tday(r.created_at))]),d30=[...days].filter(d=>d>=tday(Date.now()-29*864e5)).length;
+ let h='<div class="pgt"><div><b>'+full.length+'</b><span>Full tests</span></div><div><b>'+d30+'</b><span>Active days (30d)</span></div><div><b>'+PR.known+'</b><span>Words known</span></div><div><b>'+(Number($('#stn').textContent)||0)+'</b><span>Day streak</span></div></div>';
+ // band trend
+ const ser=[['reading','Reading','var(--acc)'],['listening','Listening',BLUE]].map(x=>({k:x[0],n:x[1],c:x[2],p:full.filter(r=>r.sk===x[0]).slice(-8)}));
+ const W=320,H=150,L=26,R=8,Tp=10,B=18,y=b=>Tp+(9-b)/7*(H-Tp-B),mx=Math.max(1,...ser.map(x=>x.p.length)),xx=(i,n)=>L+(n<2?(W-L-R)/2:i*(W-L-R)/(n-1));
+ h+='<div class="pgc"><h3>Band trend</h3><p class="s">Estimated band of your last full tests</p>';
+ if(!full.length)h+='<p class="empty" style="padding:14px 0">Finish a full test to see your band trend.</p>';
+ else{let g='<svg viewBox="0 0 '+W+' '+H+'">';[3,5,7,9].forEach(b=>{g+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(b)+'" y2="'+y(b)+'"/><text class="gt" x="2" y="'+(y(b)+3)+'">'+b+'</text>';});
+  if(tgt>=2&&tgt<=9)g+='<line class="gd" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(tgt)+'" y2="'+y(tgt)+'"/><text class="gt" style="fill:var(--acc)" x="'+(W-R)+'" y="'+(y(tgt)-3)+'" text-anchor="end">target '+tgt+'</text>';
+  ser.forEach(x=>{if(!x.p.length)return;const pts=x.p.map((r,i)=>[xx(i,Math.max(mx,x.p.length)),y(r.bd)]);g+='<polyline fill="none" stroke="'+x.c+'" stroke-width="2.5" stroke-linejoin="round" points="'+pts.map(q=>q.join(',')).join(' ')+'"/>'+pts.map((q,i)=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="'+x.c+'"/>').join('');});
+  h+=g+'</svg><div class="lgd">'+ser.filter(x=>x.p.length).map(x=>'<span><i style="background:'+x.c+'"></i>'+x.n+'</span>').join('')+'</div>';}
+ h+='</div>';
+ // gap to target (average of last 3 full tests per skill)
+ h+='<div class="pgc"><h3>Road to your target</h3><p class="s">'+(tgt?'Target band '+tgt:'Set your target band on the home card')+'</p>';
+ ser.forEach(x=>{const l3=x.p.slice(-3);const cur=l3.length?Math.round(l3.reduce((a,r)=>a+r.bd,0)/l3.length*2)/2:0;
+  h+='<div class="gap"><div class="r">'+x.n+'<span>'+(l3.length?'now '+cur.toFixed(1)+(tgt?' · gap '+Math.max(0,tgt-cur).toFixed(1):''):'no full test yet')+'</span></div><div class="b"><i style="width:'+Math.min(100,tgt?cur/tgt*100:cur/9*100)+'%;background:'+x.c+'"></i></div></div>';});
+ h+='</div>';
+ // activity
+ const n=PR.rng,per={},today=Date.now();PR.led.forEach(l=>{const d=tday(l.created_at);per[d]=(per[d]||0)+l.amount;});
+ const ds=Array.from({length:n},(_,i)=>tday(today-(n-1-i)*864e5)),vals=ds.map(d=>per[d]||0),top=Math.max(5,...vals),tot=vals.reduce((a,b)=>a+b,0),bw=(W-L-R)/n;
+ let a='<svg viewBox="0 0 '+W+' 110">';[0,Math.round(top/2),top].forEach(v=>{const yy=100-v/top*85;a+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'"/><text class="gt" x="2" y="'+(yy+3)+'">'+v+'</text>';});
+ vals.forEach((v,i)=>{const hh=v/top*85;a+='<rect x="'+(L+i*bw+bw*0.15)+'" y="'+(100-hh)+'" width="'+(bw*0.7)+'" height="'+hh+'" rx="2" fill="'+(v?'var(--acc)':'var(--line)')+'"/>';if(n===7||i%7===6)a+='<text class="gt" text-anchor="middle" x="'+(L+i*bw+bw/2)+'" y="109">'+ds[i].slice(8)+'</text>';});
+ h+='<div class="pgc"><h3>Activity</h3><p class="s">Coins earned per day · '+tot+' in the last '+n+' days</p><div class="chips" style="margin-bottom:6px"><button data-pr="7" class="'+(n===7?'on':'')+'">7 days</button><button data-pr="30" class="'+(n===30?'on':'')+'">30 days</button></div>'+a+'</svg></div>';
+ // recent
+ const rc=full.slice(-5).reverse();
+ h+='<div class="pgc"><h3>Recent tests</h3>'+(rc.length?rc.map(r=>'<div class="rec"><div class="n"></div><span class="d">'+r.at.toLocaleDateString()+'</span><span class="d">'+r.score+'/'+r.total+'</span><span class="bd">'+r.bd.toFixed(1)+'</span></div>').join(''):'<p class="empty" style="padding:10px 0">No tests yet.</p>')+'</div>';
+ $('#pg').innerHTML=h;$('#pg').querySelectorAll('.rec .n').forEach((e,i)=>e.textContent=rc[i].title+(rc[i].part?' · Part '+rc[i].part:''));}
+$('#v-prog').onclick=e=>{const b=e.target.closest('[data-pr]');if(b){PR.rng=Number(b.dataset.pr);renderProg();}};
 const AL=window.ARTICLES||[];
 const esc=t=>String(t).replace(/&/g,'&amp;');let AF='All';
 function artList(){const tops=['All',...new Set(AL.map(a=>a.topic))];
  $('#artl').innerHTML=(AL.length?'<div class="chips">'+tops.map(t=>'<button data-tp="'+esc(t)+'" class="'+(t===AF?'on':'')+'">'+esc(t)+'</button>').join('')+'</div>'
- +AL.filter(a=>AF==='All'||a.topic===AF).map(a=>'<button class="card" onclick="location.href=\'article.html?a='+a.id+'&v=16\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+esc(a.topic)+'</span><div class="s">'+a.mins+' min read · '+a.Q.length+' questions · up to +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No articles yet.</p>');
+ +AL.filter(a=>AF==='All'||a.topic===AF).map(a=>'<button class="card" onclick="location.href=\'article.html?a='+a.id+'&v=17\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+esc(a.topic)+'</span><div class="s">'+a.mins+' min read · '+a.Q.length+' questions · up to +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No articles yet.</p>');
  $('#artl').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{AF=b.dataset.tp;artList();});}
 artList();
 $('#acount').textContent=AL.length+(AL.length===1?' article':' articles');
