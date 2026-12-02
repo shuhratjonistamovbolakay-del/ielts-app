@@ -2,345 +2,695 @@
 // topic = one of: Business & Money, Education, Environment, Technology, Health, Society, Culture & History, Science, Travel & Tourism, Work & Careers, Architecture & Cities, Media, Language
 // level = B1 / B2 / C1 ... ; V = highlighted items [type, word, pattern, meaning, Uzbek, example]; Q = [statement, answer]
 window.ARTICLES=[
-{
- "id": "marketplace",
- "title": "The Life of the Marketplace",
- "level": "B2",
- "topic": "Business & Money",
- "mins": 4,
- "coins": 5,
- "P": [
-  "Markets are among the oldest institutions in human society. Long before cities had town halls or theatres, people gathered in a central place to exchange goods and news. This long tradition has shaped the way towns are planned, and its influence is still visible today. A weekly street stall and a glittering shopping centre may look nothing alike, yet they serve the same purpose, and both reveal how a society organises its economic life.",
-  "The earliest trade was based on barter. A farmer with surplus grain might swap it for pottery, and a shepherd might offer wool in return for tools. These exchanges were temporary at first, but as settlements grew, they became regular events. Markets began to spring up beside rivers, harbours and the caravan routes that linked distant regions. Traders who crossed deserts and mountains needed safe places to rest and sell, and the towns that provided them grew rich. Commercial expansion of this kind turned small villages into dynamic cities.",
-  "The bazaar of the Middle East is the best-known example of a traditional market. It is usually a covered network of lanes, and a large bazaar divides into dozens of sections, each devoted to a single trade: one for spices, another for carpets, a third for gold. The craftspeople who made the goods often worked in the same shops where they sold them. Although the overall effect is far from uniform, the system is carefully ordered. Rulers also benefited. A busy bazaar generated tax revenue, and in return the authorities offered protection and a measure of internal security, including guards at the gates that closed off the main lanes at night.",
-  "In ancient Greece, the market took a different form. The agora was an open space in the centre of the city, where citizens shopped, argued and voted. Commerce and politics shared the same ground. Merchants displayed their merchandise under temporary awnings, while a few steps away, speakers tried to win support for their ideas. Many later European squares, from the Italian piazza to the village green, descend from this model. Their openness encouraged people to linger and talk, which helped to make them the social heart of the community.",
-  "Cold and wet weather, however, could pose a challenge to open markets. In the early nineteenth century, builders in several European cities found a clever solution: the arcade. An arcade is a narrow street covered by a glass roof and lined with elegant shops. Shoppers could walk safely away from mud, horses and rain, and the glass allowed daylight to flood in. Many arcades had a vaulted ceiling with a large skylight, and some architects tried to simulate the openness of a square while offering better protection. Arcades also introduced a new kind of customer: people who came to browse rather than to buy.",
-  "The twentieth century brought the enclosed shopping mall, which took the arcade idea much further. Planners of the time believed that shopping and housing should be kept strictly apart, so malls were often built on the edge of town, close to the highway. Instead of a single covered street, a mall combined dozens of shops, restaurants and cinemas under one roof. Designers added climate control, which enhanced comfort in both summer and winter, and they created spacious central courts where families could sit and relax. A large department store, known as an anchor store, was usually placed at each end, because its reputation could retain customers and draw them past the smaller shops in between. Before long, many malls had become a commercial rival to the old city centre.",
-  "Some of these buildings are so large that they function as destinations in their own right. A major mall can be a magnet for tourists, offering aquariums, ice rinks and hotels alongside the shops. Developers sometimes commission famous architects to give the building a distinctive identity, and the most successful designs become an archetype that other cities copy. For many governments, a gleaming retail complex is also a status symbol. It suggests that a city is modern and confident, and it signals economic prosperity to visitors and investors alike.",
-  "Today the marketplace is changing again. Online platforms allow millions of people to buy and sell without leaving home, and some experts predict that physical shops will decline. Yet the evidence suggests otherwise. Many shopping districts are developing into mixed spaces with homes, offices, parks and cafés. Their success will depend on offering something that a screen cannot: atmosphere, conversation and the pleasure of seeing the goods in person. The marketplace has changed its shape many times, but its purpose remains the same: it brings people together."
- ],
- "V": [
-  [
-   "c",
-   "long tradition",
-   "long tradition",
-   "something done for a very long time",
-   "uzoq an’ana",
-   "Tea drinking has a long tradition in Uzbekistan."
+ {
+  "id": "marketplace",
+  "title": "The Life of the Marketplace",
+  "level": "B2",
+  "topic": "Business & Money",
+  "mins": 4,
+  "coins": 5,
+  "P": [
+   "Markets are among the oldest institutions in human society. Long before cities had town halls or theatres, people gathered in a central place to exchange goods and news. This long tradition has shaped the way towns are planned, and its influence is still visible today. A weekly street stall and a glittering shopping centre may look nothing alike, yet they serve the same purpose, and both reveal how a society organises its economic life.",
+   "The earliest trade was based on barter. A farmer with surplus grain might swap it for pottery, and a shepherd might offer wool in return for tools. These exchanges were temporary at first, but as settlements grew, they became regular events. Markets began to spring up beside rivers, harbours and the caravan routes that linked distant regions. Traders who crossed deserts and mountains needed safe places to rest and sell, and the towns that provided them grew rich. Commercial expansion of this kind turned small villages into dynamic cities.",
+   "The bazaar of the Middle East is the best-known example of a traditional market. It is usually a covered network of lanes, and a large bazaar divides into dozens of sections, each devoted to a single trade: one for spices, another for carpets, a third for gold. The craftspeople who made the goods often worked in the same shops where they sold them. Although the overall effect is far from uniform, the system is carefully ordered. Rulers also benefited. A busy bazaar generated tax revenue, and in return the authorities offered protection and a measure of internal security, including guards at the gates that closed off the main lanes at night.",
+   "In ancient Greece, the market took a different form. The agora was an open space in the centre of the city, where citizens shopped, argued and voted. Commerce and politics shared the same ground. Merchants displayed their merchandise under temporary awnings, while a few steps away, speakers tried to win support for their ideas. Many later European squares, from the Italian piazza to the village green, descend from this model. Their openness encouraged people to linger and talk, which helped to make them the social heart of the community.",
+   "Cold and wet weather, however, could pose a challenge to open markets. In the early nineteenth century, builders in several European cities found a clever solution: the arcade. An arcade is a narrow street covered by a glass roof and lined with elegant shops. Shoppers could walk safely away from mud, horses and rain, and the glass allowed daylight to flood in. Many arcades had a vaulted ceiling with a large skylight, and some architects tried to simulate the openness of a square while offering better protection. Arcades also introduced a new kind of customer: people who came to browse rather than to buy.",
+   "The twentieth century brought the enclosed shopping mall, which took the arcade idea much further. Planners of the time believed that shopping and housing should be kept strictly apart, so malls were often built on the edge of town, close to the highway. Instead of a single covered street, a mall combined dozens of shops, restaurants and cinemas under one roof. Designers added climate control, which enhanced comfort in both summer and winter, and they created spacious central courts where families could sit and relax. A large department store, known as an anchor store, was usually placed at each end, because its reputation could retain customers and draw them past the smaller shops in between. Before long, many malls had become a commercial rival to the old city centre.",
+   "Some of these buildings are so large that they function as destinations in their own right. A major mall can be a magnet for tourists, offering aquariums, ice rinks and hotels alongside the shops. Developers sometimes commission famous architects to give the building a distinctive identity, and the most successful designs become an archetype that other cities copy. For many governments, a gleaming retail complex is also a status symbol. It suggests that a city is modern and confident, and it signals economic prosperity to visitors and investors alike.",
+   "Today the marketplace is changing again. Online platforms allow millions of people to buy and sell without leaving home, and some experts predict that physical shops will decline. Yet the evidence suggests otherwise. Many shopping districts are developing into mixed spaces with homes, offices, parks and cafés. Their success will depend on offering something that a screen cannot: atmosphere, conversation and the pleasure of seeing the goods in person. The marketplace has changed its shape many times, but its purpose remains the same: it brings people together."
   ],
-  [
-   "c",
-   "commercial expansion",
-   "commercial expansion",
-   "growth of trade and business",
-   "savdo-sotiqning kengayishi",
-   "Commercial expansion brought new roads and ports."
+  "V": [
+   [
+    "c",
+    "long tradition",
+    "long tradition",
+    "something done for a very long time",
+    "uzoq an’ana",
+    "Tea drinking has a long tradition in Uzbekistan."
+   ],
+   [
+    "c",
+    "commercial expansion",
+    "commercial expansion",
+    "growth of trade and business",
+    "savdo-sotiqning kengayishi",
+    "Commercial expansion brought new roads and ports."
+   ],
+   [
+    "c",
+    "economic prosperity",
+    "economic prosperity",
+    "the wealth and success of an economy",
+    "iqtisodiy farovonlik",
+    "Stable laws encourage economic prosperity."
+   ],
+   [
+    "c",
+    "tax revenue",
+    "tax revenue",
+    "money a government earns from taxes",
+    "soliq daromadi",
+    "Tourism is a major source of tax revenue."
+   ],
+   [
+    "c",
+    "internal security",
+    "internal security",
+    "protection and order inside a country",
+    "ichki xavfsizlik",
+    "The police are responsible for internal security."
+   ],
+   [
+    "c",
+    "pose a challenge",
+    "pose a challenge",
+    "to create a difficulty",
+    "qiyinchilik tug’dirmoq",
+    "Heavy snow can pose a challenge to drivers."
+   ],
+   [
+    "c",
+    "climate control",
+    "climate control",
+    "managing temperature and air indoors",
+    "iqlim nazorati",
+    "Modern offices rely on climate control."
+   ],
+   [
+    "c",
+    "kept strictly apart",
+    "kept strictly apart",
+    "separated completely",
+    "qat’iy ajratib turilgan",
+    "Work and home life should be kept strictly apart."
+   ],
+   [
+    "p",
+    "develop into",
+    "develop(?:s|ed|ing)? into",
+    "gradually become something else",
+    "…ga aylanmoq",
+    "A small shop can develop into a large company."
+   ],
+   [
+    "p",
+    "close off",
+    "clos(?:e|es|ed|ing) off",
+    "block or separate with a barrier",
+    "to’sib qo’ymoq",
+    "Police closed off the street after the accident."
+   ],
+   [
+    "p",
+    "divide into",
+    "divid(?:e|es|ed|ing) into",
+    "split into parts",
+    "…ga bo’linmoq",
+    "The book divides into three sections."
+   ],
+   [
+    "p",
+    "spring up",
+    "spring up",
+    "appear quickly",
+    "birdan paydo bo’lmoq",
+    "New cafés spring up near every university."
+   ],
+   [
+    "p",
+    "depend on",
+    "depend(?:s|ed|ing)? on",
+    "need or rely on",
+    "…ga bog’liq bo’lmoq",
+    "Your score will depend on how much you practise."
+   ],
+   [
+    "f",
+    "anchor store",
+    "anchor store",
+    "a major shop that attracts customers to a mall",
+    "mijozlarni jalb qiluvchi yirik do’kon",
+    "The anchor store was on the ground floor."
+   ],
+   [
+    "f",
+    "a magnet (for)",
+    "a magnet",
+    "something that strongly attracts people",
+    "jozibador joy",
+    "The old city is a magnet for tourists."
+   ],
+   [
+    "f",
+    "commercial rival",
+    "commercial rival",
+    "a competing business or business area",
+    "tijoriy raqib",
+    "The new market became a commercial rival to the old one."
+   ],
+   [
+    "f",
+    "status symbol",
+    "status symbol",
+    "an object that shows wealth or rank",
+    "maqom ramzi",
+    "For some people, a big car is a status symbol."
+   ],
+   [
+    "h",
+    "dynamic",
+    "dynamic",
+    "full of energy and change",
+    "dinamik, harakatchan",
+    "Tashkent is a dynamic, fast-growing city."
+   ],
+   [
+    "h",
+    "barter",
+    "barter",
+    "to exchange goods without using money",
+    "tovar ayirboshlamoq",
+    "They bartered wheat for cloth."
+   ],
+   [
+    "h",
+    "merchandise",
+    "merchandise",
+    "goods for sale",
+    "tovar",
+    "The shop sells football merchandise."
+   ],
+   [
+    "h",
+    "uniform",
+    "uniform",
+    "the same everywhere",
+    "bir xil",
+    "The houses on this street are not uniform."
+   ],
+   [
+    "h",
+    "archetype",
+    "archetype",
+    "the most typical example of something",
+    "namuna, timsol",
+    "He is the archetype of a hard-working student."
+   ],
+   [
+    "h",
+    "commission",
+    "commission",
+    "to officially ask someone to make something",
+    "buyurtma bermoq",
+    "The city commissioned a statue of the poet."
+   ],
+   [
+    "h",
+    "simulate",
+    "simulate",
+    "to imitate or copy",
+    "taqlid qilmoq",
+    "The software simulates real exam conditions."
+   ],
+   [
+    "h",
+    "enhance",
+    "enhanced?",
+    "to improve or increase",
+    "yaxshilamoq, kuchaytirmoq",
+    "Good lighting enhances the mood of a room."
+   ],
+   [
+    "h",
+    "retain",
+    "retain",
+    "to keep",
+    "saqlab qolmoq",
+    "Reviewing words helps you retain them."
+   ],
+   [
+    "h",
+    "spacious",
+    "spacious",
+    "having a lot of room",
+    "keng, keng-mo’l",
+    "We rented a spacious flat near the park."
+   ],
+   [
+    "t",
+    "bazaar",
+    "bazaar",
+    "a covered market with many small shops",
+    "bozor (yopiq)",
+    "We bought dried fruit at the bazaar."
+   ],
+   [
+    "t",
+    "agora",
+    "agora",
+    "an open public place in ancient Greek cities",
+    "agora (qadimgi yunon maydoni)",
+    "Citizens met in the agora to discuss politics."
+   ],
+   [
+    "t",
+    "arcade",
+    "arcade",
+    "a covered passage lined with shops",
+    "arkada (usti yopiq savdo galereyasi)",
+    "We sheltered from the rain in the arcade."
+   ],
+   [
+    "t",
+    "piazza",
+    "piazza",
+    "an open town square (Italian)",
+    "maydon",
+    "Children played in the piazza."
+   ],
+   [
+    "t",
+    "skylight",
+    "skylight",
+    "a window in a roof",
+    "tom oynasi",
+    "Sunlight poured through the skylight."
+   ],
+   [
+    "t",
+    "caravan route",
+    "caravan routes?",
+    "a trade road used by groups of travellers",
+    "karvon yo’li",
+    "Samarkand grew rich on the caravan routes."
+   ],
+   [
+    "t",
+    "craftspeople",
+    "craftspeople",
+    "skilled makers of goods by hand",
+    "hunarmandlar",
+    "Local craftspeople sell pottery here."
+   ],
+   [
+    "t",
+    "retail",
+    "retail",
+    "selling goods to the public",
+    "chakana savdo",
+    "She works in retail."
+   ]
   ],
-  [
-   "c",
-   "economic prosperity",
-   "economic prosperity",
-   "the wealth and success of an economy",
-   "iqtisodiy farovonlik",
-   "Stable laws encourage economic prosperity."
+  "Q": [
+   [
+    "Markets existed before cities had town halls or theatres.",
+    "True"
+   ],
+   [
+    "The first exchanges between traders were always regular events.",
+    "False"
+   ],
+   [
+    "Craftspeople in bazaars often sold goods in the shops where they made them.",
+    "True"
+   ],
+   [
+    "The Greek agora was used only for trade.",
+    "False"
+   ],
+   [
+    "Arcades were first built in the twentieth century.",
+    "False"
+   ],
+   [
+    "Malls were usually built in city centres.",
+    "False"
+   ],
+   [
+    "Online shopping is cheaper than shopping in malls.",
+    "Not Given"
+   ],
+   [
+    "The writer believes physical shops will soon disappear.",
+    "False"
+   ]
   ],
-  [
-   "c",
-   "tax revenue",
-   "tax revenue",
-   "money a government earns from taxes",
-   "soliq daromadi",
-   "Tourism is a major source of tax revenue."
+  "S": [
+   "Markets began as barter and became regular events",
+   "Bazaars and the agora combined trade with social or political life",
+   "Arcades added a roof to protect shoppers",
+   "Malls moved shopping to the edge of town",
+   "Today shopping is changing again, but the purpose stays the same"
   ],
-  [
-   "c",
-   "internal security",
-   "internal security",
-   "protection and order inside a country",
-   "ichki xavfsizlik",
-   "The police are responsible for internal security."
+  "task": "Write 3–4 sentences: how has the marketplace changed over time?"
+ },
+ {
+  "id": "sleep",
+  "title": "Why We Need Enough Sleep",
+  "level": "B1",
+  "topic": "Health",
+  "mins": 3,
+  "coins": 5,
+  "task": "Write 3–4 sentences: why is sleep important, and what can help people sleep better?",
+  "P": [
+   "Many students think that sleep is a waste of time. They stay up late to finish homework, chat with friends or watch videos, and they hope they can catch up on sleep at the weekend. However, scientists say that sleep is just as important as food and water. It is not a luxury; it is something our bodies and brains need every single day.",
+   "During the night, the brain is far from idle. While we sleep, it sorts through everything we learned during the day and stores the important parts in our long-term memory. This is one reason why a student who studies hard but sleeps badly often forgets information quickly. Sleep also helps us concentrate, so a well-rested student can pay attention in class for longer.",
+   "Lack of sleep affects the body as well. People who do not get enough rest tend to feel tired, anxious or bad-tempered. They may also get ill more easily, because sleep helps the body fight infections. Over a long period, a poor sleep pattern can even increase the risk of serious health problems. For this reason, doctors advise teenagers to sleep for about eight to ten hours each night, and adults for at least seven.",
+   "So why do so many people sleep badly? One common cause is technology. Many of us scroll through our phones in bed, and the bright light from the screen may make it harder to fall asleep. Another cause is caffeine. Drinks such as coffee, cola and energy drinks keep the brain active, so it is better to avoid them in the evening. Stress is a third factor: when we are worried about exams, our minds race and we lie awake for hours.",
+   "The good news is that small changes can make a big difference. First, try to go to bed and get up at the same time every day, even at weekends. Second, switch off your phone at least an hour before bedtime and wind down with a book or some quiet music. Third, keep your bedroom dark, cool and quiet. Some people also find that a short nap in the afternoon, of about twenty minutes, helps them recover without spoiling their night’s sleep.",
+   "Of course, everybody is different. Some people are early birds who feel fresh at six in the morning, while others are night owls who work best after dark. Neither type is lazy; it is partly natural. Still, school and work usually start early, so night owls need to be especially careful not to burn the midnight oil too often.",
+   "In short, sleep is an investment in your health, your memory and your mood. Next time you are tempted to stay up all night before a test, remember that a good night’s sleep may help you more than three extra hours of study."
   ],
-  [
-   "c",
-   "pose a challenge",
-   "pose a challenge",
-   "to create a difficulty",
-   "qiyinchilik tug’dirmoq",
-   "Heavy snow can pose a challenge to drivers."
+  "V": [
+   [
+    "c",
+    "waste of time",
+    "waste of time",
+    "something that is not a useful way to spend time",
+    "vaqtni bekorga sarflash",
+    "Watching the same video again is a waste of time."
+   ],
+   [
+    "c",
+    "long-term memory",
+    "long-term memory",
+    "the part of the brain that keeps information for a long time",
+    "uzoq muddatli xotira",
+    "Revising often moves words into your long-term memory."
+   ],
+   [
+    "c",
+    "pay attention",
+    "pay attention",
+    "to listen or look carefully",
+    "e’tibor bermoq",
+    "Please pay attention to the teacher."
+   ],
+   [
+    "c",
+    "serious health problems",
+    "serious health problems",
+    "illnesses that are dangerous or long-lasting",
+    "jiddiy sog‘liq muammolari",
+    "Smoking can lead to serious health problems."
+   ],
+   [
+    "c",
+    "poor sleep pattern",
+    "poor sleep pattern",
+    "a bad or irregular routine of sleeping",
+    "yomon uyqu tartibi",
+    "A poor sleep pattern made him tired all day."
+   ],
+   [
+    "c",
+    "get enough rest",
+    "get enough rest",
+    "to have enough time to relax or sleep",
+    "yetarlicha dam olmoq",
+    "You should get enough rest before the exam."
+   ],
+   [
+    "c",
+    "make a big difference",
+    "make a big difference",
+    "to have a very important effect",
+    "katta farq qilmoq",
+    "Daily practice can make a big difference to your English."
+   ],
+   [
+    "c",
+    "fall asleep",
+    "fall asleep",
+    "to start sleeping",
+    "uxlab qolmoq",
+    "I fell asleep during the film."
+   ],
+   [
+    "c",
+    "lie awake",
+    "lie awake",
+    "to be in bed but not able to sleep",
+    "uxlay olmay yotmoq",
+    "She lay awake all night, thinking about her test."
+   ],
+   [
+    "p",
+    "stay up",
+    "stay(?:s|ed|ing)? up",
+    "to not go to bed until late",
+    "kech yotmoq, uxlamay o‘tirmoq",
+    "We stayed up to watch the football match."
+   ],
+   [
+    "p",
+    "catch up on",
+    "catch(?:es|ing)? up on",
+    "to do something you did not have time to do before",
+    "…ni o‘rniga qo‘ymoq",
+    "I need to catch up on my homework."
+   ],
+   [
+    "p",
+    "sort through",
+    "sort(?:s|ed|ing)? through",
+    "to look at many things and organise them",
+    "saralab chiqmoq",
+    "He sorted through old photos."
+   ],
+   [
+    "p",
+    "switch off",
+    "switch(?:es|ed|ing)? off",
+    "to turn a machine or light off",
+    "o‘chirmoq",
+    "Please switch off your phone in the exam."
+   ],
+   [
+    "p",
+    "wind down",
+    "wind(?:s|ing)? down",
+    "to relax after a busy time",
+    "tinchlanmoq, dam olmoq",
+    "I like to wind down with some music after work."
+   ],
+   [
+    "p",
+    "get up",
+    "get(?:s|ting)? up",
+    "to leave your bed in the morning",
+    "o‘rnidan turmoq",
+    "I get up at seven every day."
+   ],
+   [
+    "f",
+    "burn the midnight oil",
+    "burn(?:s|ed|ing)? the midnight oil",
+    "to work or study very late at night",
+    "kechasi kech qolib ishlamoq",
+    "She burned the midnight oil to finish her essay."
+   ],
+   [
+    "f",
+    "night owl",
+    "night owls?",
+    "a person who prefers to stay awake late at night",
+    "tunda faol odam",
+    "My brother is a night owl and rarely sleeps before 2 a.m."
+   ],
+   [
+    "f",
+    "early bird",
+    "early birds?",
+    "a person who likes to get up early",
+    "erta turuvchi odam",
+    "My mother is an early bird and starts work at six."
+   ],
+   [
+    "f",
+    "minds race",
+    "minds? race",
+    "thoughts move very fast and you cannot stop them",
+    "fikrlar to‘xtamay chopmoq",
+    "Before the interview, her mind raced."
+   ],
+   [
+    "f",
+    "far from idle",
+    "far from idle",
+    "very active, not resting at all",
+    "aslo bekor emas, juda faol",
+    "The city is far from idle at night."
+   ],
+   [
+    "f",
+    "an investment in",
+    "an investment in",
+    "something you spend time or money on to get a benefit later",
+    "…ga qo‘yilgan sarmoya",
+    "Learning English is an investment in your future."
+   ],
+   [
+    "h",
+    "luxury",
+    "luxury",
+    "something nice that you do not really need",
+    "hashamat, ortiqcha narsa",
+    "For many families, a holiday is a luxury."
+   ],
+   [
+    "h",
+    "concentrate",
+    "concentrate",
+    "to give all your attention to one thing",
+    "diqqatni jamlamoq",
+    "It is hard to concentrate in a noisy room."
+   ],
+   [
+    "h",
+    "tend to",
+    "tend(?:s)? to",
+    "to usually do something",
+    "…ga moyil bo‘lmoq, odatda …",
+    "Students tend to forget words they do not review."
+   ],
+   [
+    "h",
+    "bad-tempered",
+    "bad-tempered",
+    "easily angry or annoyed",
+    "jahldor",
+    "He is bad-tempered when he is hungry."
+   ],
+   [
+    "h",
+    "advise",
+    "advis(?:e|es|ed)",
+    "to tell someone what you think they should do",
+    "maslahat bermoq",
+    "The doctor advised him to rest."
+   ],
+   [
+    "h",
+    "tempted",
+    "tempted",
+    "wanting to do something that may not be a good idea",
+    "vasvasaga tushgan",
+    "I was tempted to skip class."
+   ],
+   [
+    "h",
+    "recover",
+    "recover",
+    "to become well or strong again",
+    "tuzalmoq, o‘ziga kelmoq",
+    "It took a week to recover from the flu."
+   ],
+   [
+    "h",
+    "risk",
+    "risk",
+    "the chance that something bad will happen",
+    "xavf",
+    "There is a risk of rain this afternoon."
+   ],
+   [
+    "h",
+    "factor",
+    "factor",
+    "one of the things that causes a result",
+    "omil",
+    "Price is an important factor when I buy a phone."
+   ],
+   [
+    "t",
+    "caffeine",
+    "caffeine",
+    "a substance in coffee and tea that makes you feel awake",
+    "kofein",
+    "Too much caffeine can make you nervous."
+   ],
+   [
+    "t",
+    "infections",
+    "infections?",
+    "an illness caused by germs",
+    "infeksiya",
+    "Washing your hands helps stop infections."
+   ],
+   [
+    "t",
+    "nap",
+    "nap",
+    "a short sleep during the day",
+    "kunduzgi qisqa uyqu",
+    "I had a nap after lunch."
+   ],
+   [
+    "t",
+    "bedtime",
+    "bedtime",
+    "the time when you go to bed",
+    "yotish vaqti",
+    "My bedtime is at eleven o’clock."
+   ],
+   [
+    "t",
+    "energy drinks",
+    "energy drinks",
+    "sweet drinks with a lot of caffeine that give you energy",
+    "energetik ichimliklar",
+    "Doctors say teenagers should avoid energy drinks."
+   ],
+   [
+    "t",
+    "stress",
+    "stress",
+    "a feeling of worry that makes it hard to relax",
+    "stress, asabiylashish",
+    "Exams can cause a lot of stress."
+   ]
   ],
-  [
-   "c",
-   "climate control",
-   "climate control",
-   "managing temperature and air indoors",
-   "iqlim nazorati",
-   "Modern offices rely on climate control."
+  "Q": [
+   [
+    "Scientists believe that sleep is as necessary as food and water.",
+    "True"
+   ],
+   [
+    "The brain stops working while we sleep.",
+    "False"
+   ],
+   [
+    "Worry about exams can keep people awake at night.",
+    "True"
+   ],
+   [
+    "The writer recommends drinking coffee or cola in the evening.",
+    "False"
+   ],
+   [
+    "Most students in the writer’s country go to bed after midnight.",
+    "Not Given"
+   ],
+   [
+    "The writer suggests going to bed at the same time every day.",
+    "True"
+   ],
+   [
+    "The writer thinks that night owls are lazy.",
+    "False"
+   ],
+   [
+    "Taking a twenty-minute nap improves exam results.",
+    "Not Given"
+   ]
   ],
-  [
-   "c",
-   "kept strictly apart",
-   "kept strictly apart",
-   "separated completely",
-   "qat’iy ajratib turilgan",
-   "Work and home life should be kept strictly apart."
-  ],
-  [
-   "p",
-   "develop into",
-   "develop(?:s|ed|ing)? into",
-   "gradually become something else",
-   "…ga aylanmoq",
-   "A small shop can develop into a large company."
-  ],
-  [
-   "p",
-   "close off",
-   "clos(?:e|es|ed|ing) off",
-   "block or separate with a barrier",
-   "to’sib qo’ymoq",
-   "Police closed off the street after the accident."
-  ],
-  [
-   "p",
-   "divide into",
-   "divid(?:e|es|ed|ing) into",
-   "split into parts",
-   "…ga bo’linmoq",
-   "The book divides into three sections."
-  ],
-  [
-   "p",
-   "spring up",
-   "spring up",
-   "appear quickly",
-   "birdan paydo bo’lmoq",
-   "New cafés spring up near every university."
-  ],
-  [
-   "p",
-   "depend on",
-   "depend(?:s|ed|ing)? on",
-   "need or rely on",
-   "…ga bog’liq bo’lmoq",
-   "Your score will depend on how much you practise."
-  ],
-  [
-   "f",
-   "anchor store",
-   "anchor store",
-   "a major shop that attracts customers to a mall",
-   "mijozlarni jalb qiluvchi yirik do’kon",
-   "The anchor store was on the ground floor."
-  ],
-  [
-   "f",
-   "a magnet (for)",
-   "a magnet",
-   "something that strongly attracts people",
-   "jozibador joy",
-   "The old city is a magnet for tourists."
-  ],
-  [
-   "f",
-   "commercial rival",
-   "commercial rival",
-   "a competing business or business area",
-   "tijoriy raqib",
-   "The new market became a commercial rival to the old one."
-  ],
-  [
-   "f",
-   "status symbol",
-   "status symbol",
-   "an object that shows wealth or rank",
-   "maqom ramzi",
-   "For some people, a big car is a status symbol."
-  ],
-  [
-   "h",
-   "dynamic",
-   "dynamic",
-   "full of energy and change",
-   "dinamik, harakatchan",
-   "Tashkent is a dynamic, fast-growing city."
-  ],
-  [
-   "h",
-   "barter",
-   "barter",
-   "to exchange goods without using money",
-   "tovar ayirboshlamoq",
-   "They bartered wheat for cloth."
-  ],
-  [
-   "h",
-   "merchandise",
-   "merchandise",
-   "goods for sale",
-   "tovar",
-   "The shop sells football merchandise."
-  ],
-  [
-   "h",
-   "uniform",
-   "uniform",
-   "the same everywhere",
-   "bir xil",
-   "The houses on this street are not uniform."
-  ],
-  [
-   "h",
-   "archetype",
-   "archetype",
-   "the most typical example of something",
-   "namuna, timsol",
-   "He is the archetype of a hard-working student."
-  ],
-  [
-   "h",
-   "commission",
-   "commission",
-   "to officially ask someone to make something",
-   "buyurtma bermoq",
-   "The city commissioned a statue of the poet."
-  ],
-  [
-   "h",
-   "simulate",
-   "simulate",
-   "to imitate or copy",
-   "taqlid qilmoq",
-   "The software simulates real exam conditions."
-  ],
-  [
-   "h",
-   "enhance",
-   "enhanced?",
-   "to improve or increase",
-   "yaxshilamoq, kuchaytirmoq",
-   "Good lighting enhances the mood of a room."
-  ],
-  [
-   "h",
-   "retain",
-   "retain",
-   "to keep",
-   "saqlab qolmoq",
-   "Reviewing words helps you retain them."
-  ],
-  [
-   "h",
-   "spacious",
-   "spacious",
-   "having a lot of room",
-   "keng, keng-mo’l",
-   "We rented a spacious flat near the park."
-  ],
-  [
-   "t",
-   "bazaar",
-   "bazaar",
-   "a covered market with many small shops",
-   "bozor (yopiq)",
-   "We bought dried fruit at the bazaar."
-  ],
-  [
-   "t",
-   "agora",
-   "agora",
-   "an open public place in ancient Greek cities",
-   "agora (qadimgi yunon maydoni)",
-   "Citizens met in the agora to discuss politics."
-  ],
-  [
-   "t",
-   "arcade",
-   "arcade",
-   "a covered passage lined with shops",
-   "arkada (usti yopiq savdo galereyasi)",
-   "We sheltered from the rain in the arcade."
-  ],
-  [
-   "t",
-   "piazza",
-   "piazza",
-   "an open town square (Italian)",
-   "maydon",
-   "Children played in the piazza."
-  ],
-  [
-   "t",
-   "skylight",
-   "skylight",
-   "a window in a roof",
-   "tom oynasi",
-   "Sunlight poured through the skylight."
-  ],
-  [
-   "t",
-   "caravan route",
-   "caravan routes?",
-   "a trade road used by groups of travellers",
-   "karvon yo’li",
-   "Samarkand grew rich on the caravan routes."
-  ],
-  [
-   "t",
-   "craftspeople",
-   "craftspeople",
-   "skilled makers of goods by hand",
-   "hunarmandlar",
-   "Local craftspeople sell pottery here."
-  ],
-  [
-   "t",
-   "retail",
-   "retail",
-   "selling goods to the public",
-   "chakana savdo",
-   "She works in retail."
+  "S": [
+   "Sleep is as important as food and water, not a waste of time",
+   "During sleep the brain stores memories and helps us concentrate",
+   "Too little sleep affects mood and health",
+   "Common causes of poor sleep: phones, caffeine and stress",
+   "Solutions: regular times, no phone before bed, a dark and quiet room"
   ]
- ],
- "Q": [
-  [
-   "Markets existed before cities had town halls or theatres.",
-   "True"
-  ],
-  [
-   "The first exchanges between traders were always regular events.",
-   "False"
-  ],
-  [
-   "Craftspeople in bazaars often sold goods in the shops where they made them.",
-   "True"
-  ],
-  [
-   "The Greek agora was used only for trade.",
-   "False"
-  ],
-  [
-   "Arcades were first built in the twentieth century.",
-   "False"
-  ],
-  [
-   "Malls were usually built in city centres.",
-   "False"
-  ],
-  [
-   "Online shopping is cheaper than shopping in malls.",
-   "Not Given"
-  ],
-  [
-   "The writer believes physical shops will soon disappear.",
-   "False"
-  ]
- ],
- "S": [
-  "Markets began as barter and became regular events",
-  "Bazaars and the agora combined trade with social or political life",
-  "Arcades added a roof to protect shoppers",
-  "Malls moved shopping to the edge of town",
-  "Today shopping is changing again, but the purpose stays the same"
- ]
-}
+ }
 ];
