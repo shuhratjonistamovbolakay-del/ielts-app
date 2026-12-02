@@ -51,7 +51,7 @@ body.sr #L{display:none}body:not(.sr) #R{display:none}
 <div id="R"><h2 style="margin-top:0">Questions</h2><p class="meta">Choose True, False or Not Given.</p><div id="qs"></div>
 <p><button id="qb" class="btn pri">Check answers</button> <span id="qr"></span></p>
 <p class="meta" id="cn"></p>
-<h2>Summary task</h2><p class="meta">Write 3–4 sentences: how has the marketplace changed over time? (20+ words earns the summary coin)</p>
+<h2>Summary task</h2><p class="meta" id="tk"></p>
 <textarea id="sm" placeholder="Write your summary here…"></textarea>
 <p><button id="sb" class="btn">Show checklist</button></p><div id="ck"></div></div>
 </div>
@@ -63,8 +63,9 @@ const P=AR.P,Q=AR.Q,V=AR.V.map(v=>[v[0],v[1],new RegExp(v[2],'i'),v[3],v[4],v[5]
 const TN={c:'collocation',p:'phrasal verb',f:'figurative',h:'high-level',t:'topic'};
 const seen={},ST={},A={};let uid=null,done=false;
 document.title=AR.title;$('#ti').textContent=AR.title;$('#lv').textContent=AR.level;$('#tp').textContent=AR.topic;
+$('#tk').textContent=(AR.task||'Write 3–4 sentences that summarise the article.')+' (20+ words earns the summary coin)';
 const setMeta=()=>{$('#mt').textContent=AR.topic+' · '+AR.mins+' min read · '+Q.length+' questions · up to +'+AR.coins+' coins';};setMeta();
-$('#bk').onclick=()=>location.href='index.html?v=17#articles';
+$('#bk').onclick=()=>location.href='index.html?v=18#articles';
 // tabs (phone)
 const tab=n=>{document.body.classList.toggle('sr',n===2);$('#t1').classList.toggle('on',n===1);$('#t2').classList.toggle('on',n===2);};
 $('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
