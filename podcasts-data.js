@@ -387,5 +387,198 @@ window.PODCASTS=[
     "Don’t waste money on things you never use."
    ]
   ]
+ },
+ {
+  "id": "real-easy-food",
+  "title": "Talking about food",
+  "show": "Real Easy English · BBC Learning English",
+  "level": "A2",
+  "topic": "Health",
+  "mins": 6,
+  "coins": 5,
+  "yt": "4C4wlOAscvY",
+  "dur": 330,
+  "cp": [
+   {
+    "t": 68,
+    "q": "What does “how often” ask about?",
+    "o": [
+     "How many times someone does something",
+     "What someone likes to eat",
+     "Where someone eats"
+    ],
+    "a": 0,
+    "why": "They explain that how often means how many times we eat our favourite food."
+   },
+   {
+    "t": 106,
+    "q": "When does Beth sometimes eat seafood?",
+    "o": [
+     "On holiday and in restaurants",
+     "At home every day",
+     "At school"
+    ],
+    "a": 0,
+    "why": "She says she has it on holiday and sometimes in restaurants, but does not cook it at home."
+   },
+   {
+    "t": 143,
+    "q": "Which food does Beth hate?",
+    "o": [
+     "Fish",
+     "Baked beans",
+     "Rice"
+    ],
+    "a": 1,
+    "why": "She says she absolutely hates baked beans and thinks they are disgusting."
+   },
+   {
+    "t": 212,
+    "q": "In Beth’s example, how many days a week does “generally” mean?",
+    "o": [
+     "About two days",
+     "About five days",
+     "Every day"
+    ],
+    "a": 1,
+    "why": "She says generally cooking pasta or rice means about five times out of seven in a week."
+   }
+  ],
+  "dict": [
+   {
+    "from": 35,
+    "to": 41,
+    "text": "In particular, we’ll talk about our favourite foods and how often we eat them."
+   },
+   {
+    "from": 154,
+    "to": 160,
+    "text": "Often, we’ll eat Indian curries, but also Italian pasta dishes or Spanish dishes"
+   },
+   {
+    "from": 237,
+    "to": 242,
+    "text": "Beth, you said that you hate baked beans."
+   },
+   {
+    "from": 270,
+    "to": 275,
+    "text": "Let’s quickly recap the vocabulary we learnt during the conversation."
+   }
+  ],
+  "V": [
+   [
+    "c",
+    "how often",
+    "how often",
+    "a question to ask how many times someone does something",
+    "qanchalik tez-tez",
+    "How often do you go to the gym?"
+   ],
+   [
+    "c",
+    "in particular",
+    "in particular",
+    "especially; more than the others",
+    "ayniqsa",
+    "I like fruit, apples in particular."
+   ],
+   [
+    "t",
+    "favourite",
+    "favourite",
+    "the one that you like best",
+    "sevimli",
+    "My favourite food is plov."
+   ],
+   [
+    "t",
+    "seafood",
+    "seafood",
+    "fish and other sea animals that we eat",
+    "dengiz mahsulotlari",
+    "We had seafood at the restaurant."
+   ],
+   [
+    "t",
+    "baked beans",
+    "baked beans",
+    "beans in a sweet tomato sauce, often eaten on toast in the UK",
+    "tomat sousidagi loviya",
+    "He has baked beans on toast for breakfast."
+   ],
+   [
+    "t",
+    "roast dinner",
+    "roast dinner",
+    "a traditional British meal of roast meat and vegetables",
+    "qovurilgan go’shtli an’anaviy inglizcha tushlik",
+    "We have a roast dinner on Sundays."
+   ],
+   [
+    "t",
+    "dish",
+    "dish",
+    "food that is prepared in a particular way",
+    "taom",
+    "Plov is a famous dish in Uzbekistan."
+   ],
+   [
+    "h",
+    "disgusting",
+    "disgusting",
+    "very unpleasant, making you feel sick",
+    "jirkanch",
+    "The smell was disgusting."
+   ],
+   [
+    "h",
+    "generally",
+    "generally",
+    "usually; in most cases",
+    "odatda, umuman",
+    "I generally get up at seven."
+   ],
+   [
+    "h",
+    "normally",
+    "normally",
+    "in the usual way; most of the time",
+    "odatda",
+    "I normally walk to school."
+   ],
+   [
+    "h",
+    "sometimes",
+    "sometimes",
+    "not always or often",
+    "ba’zan",
+    "Sometimes we eat in a café."
+   ],
+   [
+    "h",
+    "never",
+    "never",
+    "not at any time",
+    "hech qachon",
+    "I never drink coffee at night."
+   ],
+   [
+    "f",
+    "can’t stand",
+    "can.t stand",
+    "to hate something very much",
+    "ko’rolmaslik, chidab bo’lmaslik",
+    "I can’t stand loud music."
+   ],
+   [
+    "f",
+    "a classic",
+    "a classic",
+    "something very well known and of good quality",
+    "klassika, mashhur va sifatli narsa",
+    "This film is a classic."
+   ]
+  ]
  }
 ];
