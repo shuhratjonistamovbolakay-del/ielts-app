@@ -984,5 +984,346 @@ window.ARTICLES=[
    "We can protect forests, recycle plastic and not drop litter",
    "We should look after animals for the next generation"
   ]
+ },
+ {
+  "id": "learning-memory",
+  "title": "Do We Still Need to Memorise?",
+  "level": "C1",
+  "topic": "Education",
+  "mins": 5,
+  "coins": 5,
+  "task": "Write 4–5 sentences: should schools still teach students to memorise facts? Use ideas from the article.",
+  "P": [
+   "For centuries, education was largely a matter of memory. Pupils learned long poems, dates and tables of figures by heart, and teachers measured success by how much a student could recall under pressure. Today, with a search engine in every pocket, many commentators argue that such rote learning has become redundant. Why fill young minds with facts, they ask, when any fact can be retrieved in seconds?",
+   "The question deserves a serious answer, because the case against memorisation is not without merit. Facts change, and a curriculum that prizes recall can leave little time for creativity or critical thinking. Employers, too, increasingly say that they value adaptability and problem-solving over encyclopaedic knowledge. A student who has memorised a list of the causes of a war, the sceptics point out, has not necessarily understood how historians weigh evidence.",
+   "Yet cognitive scientists have long cautioned against dismissing knowledge so lightly. Working memory, the mental space in which we handle new ideas, is remarkably limited. When relevant facts are already stored in long-term memory, they can be called up almost effortlessly, which frees up working memory for reasoning. A reader who must stop to look up every unfamiliar reference struggles to follow an argument, whereas one with broad background knowledge reads fluently and draws connections that the other misses.",
+   "There is a further point: the way in which information is learned matters as much as how much of it is learned. Research carried out in classrooms and laboratories suggests that actively retrieving material, for example by testing oneself, produces far more durable learning than simply rereading it. Similarly, spreading study sessions over several weeks tends to be more effective than cramming the night before an exam. Both findings imply that a certain amount of effortful practice is not a flaw in education but a feature of it.",
+   "None of this means that traditional methods deserve uncritical praise. Memorisation divorced from understanding is brittle: a pupil who can recite a formula but cannot explain it will be at a loss when the question is phrased differently. The most thoughtful educators therefore reject the false choice between facts and skills. They argue that critical thinking cannot float free of content; it is built from the knowledge a person actually holds.",
+   "The rise of artificial intelligence has sharpened the debate. Such tools are a double-edged sword: they can summarise an article or draft an essay in seconds, yet they tempt students to outsource the very struggle through which learning occurs. Some schools have responded by banning them outright, while others are redesigning assignments so that pupils must show their reasoning in class. It is too early to say which approach will prove wiser, but both recognise that the goal of education is not the production of answers but the development of minds.",
+   "Perhaps the sensible conclusion is a balanced one. Schools should teach enough core knowledge to give pupils something to think with, and enough critical thinking to give them something to do with it. Technology can lighten the load, but it cannot do the learning for us."
+  ],
+  "V": [
+   [
+    "c",
+    "rote learning",
+    "rote learning",
+    "learning by repeating something many times without thinking about its meaning",
+    "mexanik yodlash",
+    "Rote learning helped him pass the test, but he could not use the language."
+   ],
+   [
+    "c",
+    "not without merit",
+    "not without merit",
+    "having some good or useful points",
+    "qadriyatdan xoli emas, ba’zi foydali jihatlari bor",
+    "His idea is not without merit."
+   ],
+   [
+    "c",
+    "critical thinking",
+    "critical thinking",
+    "the ability to analyse information and form your own judgement",
+    "tanqidiy fikrlash",
+    "Good teachers encourage critical thinking."
+   ],
+   [
+    "c",
+    "weigh evidence",
+    "weigh(?:s|ed|ing)? evidence",
+    "to compare facts in order to decide how strong they are",
+    "dalillarni baholamoq",
+    "Judges must weigh the evidence carefully."
+   ],
+   [
+    "c",
+    "background knowledge",
+    "background knowledge",
+    "what you already know about a subject",
+    "dastlabki (fon) bilimlar",
+    "Background knowledge makes a difficult text easier to read."
+   ],
+   [
+    "c",
+    "draw connections",
+    "draw(?:s|n|ing)? connections",
+    "to see how different ideas or facts are related",
+    "ideyalar o’rtasidagi bog’liqlikni topmoq",
+    "Strong students draw connections between subjects."
+   ],
+   [
+    "c",
+    "durable learning",
+    "durable learning",
+    "knowledge that lasts for a long time",
+    "uzoq saqlanadigan bilim",
+    "Regular review leads to durable learning."
+   ],
+   [
+    "c",
+    "false choice",
+    "false choice",
+    "a choice between two options when other options exist",
+    "soxta tanlov",
+    "“Security or freedom?” is a false choice."
+   ],
+   [
+    "p",
+    "call up",
+    "call(?:s|ed|ing)? up",
+    "to bring information from memory or a system so you can use it",
+    "xotiradan chaqirmoq, esga tushirmoq",
+    "She could call up every date from memory."
+   ],
+   [
+    "p",
+    "look up",
+    "look(?:s|ed|ing)? up",
+    "to search for information in a book or online",
+    "(lug’at, internetdan) qidirib topmoq",
+    "I looked up the word in a dictionary."
+   ],
+   [
+    "p",
+    "point out",
+    "point(?:s|ed|ing)? out",
+    "to tell someone a fact they may not have noticed",
+    "ta’kidlamoq, ko’rsatib o’tmoq",
+    "She pointed out a mistake in my essay."
+   ],
+   [
+    "p",
+    "free up",
+    "free(?:s|d)? up",
+    "to make time, space or money available",
+    "bo’shatmoq (vaqt, joy)",
+    "Online banking frees up a lot of time."
+   ],
+   [
+    "p",
+    "carry out",
+    "carr(?:y|ies|ied|ying) out",
+    "to do or complete an activity such as research",
+    "o’tkazmoq, amalga oshirmoq",
+    "Scientists carried out a survey of 500 students."
+   ],
+   [
+    "f",
+    "by heart",
+    "by heart",
+    "from memory, word for word",
+    "yoddan",
+    "The children learned the poem by heart."
+   ],
+   [
+    "f",
+    "at a loss",
+    "at a loss",
+    "not knowing what to do or say",
+    "nima qilishni bilmay qolgan",
+    "I was at a loss when the computer crashed."
+   ],
+   [
+    "f",
+    "brittle",
+    "brittle",
+    "easily broken when tested (here: knowledge that fails under pressure)",
+    "mo’rt, zaif",
+    "His confidence turned out to be brittle."
+   ],
+   [
+    "f",
+    "float free of",
+    "float free of",
+    "to exist separately from something",
+    "…dan mustaqil, ajralgan holda mavjud bo’lmoq",
+    "Ideas do not float free of the society that produces them."
+   ],
+   [
+    "f",
+    "sharpen the debate",
+    "sharpen(?:s|ed|ing)? the debate",
+    "to make a discussion more serious or intense",
+    "munozarani keskinlashtirmoq",
+    "The new law has sharpened the debate on privacy."
+   ],
+   [
+    "f",
+    "double-edged sword",
+    "double-edged sword",
+    "something that has both good and bad effects",
+    "ikki tomonlama ta’sirli narsa (ham foyda, ham zarar)",
+    "Social media is a double-edged sword."
+   ],
+   [
+    "h",
+    "redundant",
+    "redundant",
+    "no longer needed or useful",
+    "keraksiz bo’lib qolgan",
+    "Typewriters became redundant after computers appeared."
+   ],
+   [
+    "h",
+    "retrieve",
+    "retrieved?",
+    "to get information or an object back",
+    "(ma’lumotni) qayta olish, topish",
+    "The software can retrieve deleted files."
+   ],
+   [
+    "h",
+    "adaptability",
+    "adaptability",
+    "the ability to change to fit new situations",
+    "moslashuvchanlik",
+    "Adaptability is a key skill in a changing job market."
+   ],
+   [
+    "h",
+    "encyclopaedic",
+    "encyclop(?:a)?edic",
+    "containing or knowing a huge amount of facts",
+    "ensiklopedik, juda keng",
+    "He has an encyclopaedic knowledge of football."
+   ],
+   [
+    "h",
+    "cautioned",
+    "caution(?:ed|s|ing)?",
+    "warned someone to be careful",
+    "ogohlantirmoq",
+    "Doctors cautioned against skipping meals."
+   ],
+   [
+    "h",
+    "tempt",
+    "tempt(?:s|ed|ing)?",
+    "to make someone want to do something, often something unwise",
+    "vasvasaga solmoq",
+    "The cheap price tempted me to buy two."
+   ],
+   [
+    "h",
+    "outsource",
+    "outsource(?:s|d)?",
+    "to give work to a person or company outside your own",
+    "(ishni) tashqariga topshirmoq",
+    "The company outsources its customer service."
+   ],
+   [
+    "h",
+    "divorced from",
+    "divorced from",
+    "separated from; having no connection with",
+    "…dan ajralgan, bog’liqligi yo’q",
+    "Theory divorced from practice is of little use."
+   ],
+   [
+    "t",
+    "curriculum",
+    "curriculum",
+    "the subjects taught in a school or course",
+    "o’quv dasturi",
+    "The school added coding to its curriculum."
+   ],
+   [
+    "t",
+    "cognitive scientists",
+    "cognitive scientists",
+    "scientists who study how the mind thinks and learns",
+    "kognitiv fan olimlari",
+    "Cognitive scientists study how we remember."
+   ],
+   [
+    "t",
+    "working memory",
+    "working memory",
+    "the part of memory that holds information you are using right now",
+    "ishchi xotira",
+    "Working memory can hold only a few items at once."
+   ],
+   [
+    "t",
+    "long-term memory",
+    "long-term memory",
+    "memory that stores information for months or years",
+    "uzoq muddatli xotira",
+    "Review helps move facts into long-term memory."
+   ],
+   [
+    "t",
+    "pupils",
+    "pupils?",
+    "children who go to school",
+    "o’quvchilar",
+    "The pupils lined up in the playground."
+   ],
+   [
+    "t",
+    "educators",
+    "educators?",
+    "teachers and other people who work in education",
+    "pedagoglar, ta’lim xodimlari",
+    "Educators are discussing the new exam rules."
+   ],
+   [
+    "t",
+    "artificial intelligence",
+    "artificial intelligence",
+    "computer systems that can do tasks that normally need human thinking",
+    "sun’iy intellekt",
+    "Artificial intelligence can translate texts in seconds."
+   ],
+   [
+    "t",
+    "assignments",
+    "assignments?",
+    "tasks given to students to complete",
+    "topshiriqlar",
+    "The assignment is due on Friday."
+   ]
+  ],
+  "Q": [
+   [
+    "In the past, a student’s success was often judged by how much they could remember.",
+    "True"
+   ],
+   [
+    "The writer believes that facts should no longer be taught in schools.",
+    "False"
+   ],
+   [
+    "Employers increasingly prefer encyclopaedic knowledge to problem-solving skills.",
+    "False"
+   ],
+   [
+    "Working memory can hold an unlimited amount of information.",
+    "False"
+   ],
+   [
+    "Testing yourself leads to more lasting learning than rereading notes.",
+    "True"
+   ],
+   [
+    "Pupils in private schools remember more facts than pupils in state schools.",
+    "Not Given"
+   ],
+   [
+    "Some schools have redesigned assignments because of artificial intelligence tools.",
+    "True"
+   ],
+   [
+    "Most universities have banned the use of artificial intelligence tools.",
+    "Not Given"
+   ]
+  ],
+  "S": [
+   "The case against memorisation: facts can be searched and creativity matters",
+   "Working memory is limited, so stored knowledge frees up thinking",
+   "Retrieval practice and spaced study produce more lasting learning",
+   "Memorising without understanding is fragile",
+   "AI tools raise new questions; schools need both core knowledge and critical thinking"
+  ]
  }
 ];
