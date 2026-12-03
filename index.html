@@ -284,7 +284,7 @@ addEventListener('error',e=>bad(e.message));
 function openMs(id){try{CUR=S.tests.find(t=>t.id===id);if(!CUR)return bad('Test not found: '+id);MD=null;drawMs();$('#msheet').hidden=false;}catch(e){bad(e.message);}}
 function closeMs(){$('#msheet').hidden=true;}
 function pickMode(m){MD=m;drawMs();}
-function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=18';}
+function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=19';}
 function drawMs(){
  const t=CUR,b=S.best[t.id],mo=[['study','Study mode','Your own pace. Answers and explanations while you work.'],['exam','Exam mode','Strict timer. Result and coins at the end.']];
  if(b)mo.push(['analysis','Analysis mode','Find each answer in the text, fix your mistakes, learn why.']);
