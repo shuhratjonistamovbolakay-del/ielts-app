@@ -580,5 +580,198 @@ window.PODCASTS=[
     "This film is a classic."
    ]
   ]
+ },
+ {
+  "id": "phone-meaning",
+  "title": "Your phone is destroying your sense of meaning",
+  "show": "Conference talk · ARK",
+  "level": "C1",
+  "topic": "Technology",
+  "mins": 20,
+  "coins": 5,
+  "yt": "PfTcgYwW14E",
+  "dur": 1186,
+  "cp": [
+   {
+    "t": 145,
+    "q": "According to the speaker, which two questions test whether you know the meaning of your life?",
+    "o": [
+     "Why are you alive, and for what would you give your life?",
+     "Who are your friends, and where do you work?",
+     "How much money do you earn, and where do you live?"
+    ],
+    "a": 0,
+    "why": "He gives his students a two-question quiz: why are you alive, and for what would you give your life."
+   },
+   {
+    "t": 211,
+    "q": "When does the speaker say the number of young adults who feel their lives are meaningless started to rise?",
+    "o": [
+     "In the 1990s",
+     "Around 2008 and 2009",
+     "After 2020"
+    ],
+    "a": 1,
+    "why": "He says the graph stayed modest through the 2000s and then, around 2008 and 2009, something happened."
+   },
+   {
+    "t": 550,
+    "q": "What does the speaker say happens when we look at our phones?",
+    "o": [
+     "They push our attention towards information and away from meaning",
+     "They make us better at solving complex problems",
+     "They have no effect on how the brain works"
+    ],
+    "a": 0,
+    "why": "He says looking at the phone pushes activity to the left hemisphere, towards information and things, away from mystery and meaning."
+   },
+   {
+    "t": 859,
+    "q": "What school policy does the speaker propose?",
+    "o": [
+     "More tablets in every classroom",
+     "No devices in any school, from kindergarten to PhD",
+     "Shorter school days"
+    ],
+    "a": 1,
+    "why": "He proposes no devices in any school from kindergarten through PhD."
+   }
+  ],
+  "dict": [
+   {
+    "from": 132,
+    "to": 137,
+    "text": "Question number two, for what would you give your life?"
+   },
+   {
+    "from": 331,
+    "to": 337,
+    "text": "Fancy way of saying the brain has two hemispheres and they do different things."
+   },
+   {
+    "from": 899,
+    "to": 904,
+    "text": "And asking the questions is the essence of the meaning of life."
+   },
+   {
+    "from": 932,
+    "to": 938,
+    "text": "When you ask a question that you can’t Google, that’s a right hemispheric experience."
+   }
+  ],
+  "V": [
+   [
+    "c",
+    "crisis of meaning",
+    "crisis of meaning",
+    "a situation where people feel their lives have no purpose",
+    "ma’no inqirozi",
+    "Many people go through a crisis of meaning after they lose their job."
+   ],
+   [
+    "f",
+    "at loose ends",
+    "at loose ends",
+    "having nothing to do and feeling restless or unsure",
+    "nima qilishni bilmay, bekor yurgan",
+    "After the exams I was at loose ends for a week."
+   ],
+   [
+    "h",
+    "mystified",
+    "mystif(?:ied|ying)",
+    "very confused because you cannot understand something",
+    "dovdirab qolgan, hayron",
+    "The students were mystified by the question."
+   ],
+   [
+    "h",
+    "self-evidently",
+    "self-evident(?:ly)?",
+    "in a way that is obvious without needing proof",
+    "o’z-o’zidan ravshan",
+    "It is self-evidently true that sleep is important."
+   ],
+   [
+    "p",
+    "figure out",
+    "figure(?:s|d)? (?:it )?out",
+    "to find the answer or to understand something",
+    "tushunib olmoq, yechimini topmoq",
+    "I couldn’t figure out how to open the file."
+   ],
+   [
+    "t",
+    "epidemic",
+    "epidemic",
+    "a sudden spread of something harmful among many people",
+    "epidemiya, keng tarqalish",
+    "Experts talk about an epidemic of loneliness."
+   ],
+   [
+    "t",
+    "hemisphere",
+    "hemispher(?:e|es|ic)",
+    "one half of the brain",
+    "(miyaning) yarim shari",
+    "The left hemisphere controls the right side of the body."
+   ],
+   [
+    "c",
+    "complex problem",
+    "complex problems?",
+    "a problem with many connected parts and no simple answer",
+    "murakkab muammo",
+    "Poverty is a complex problem."
+   ],
+   [
+    "h",
+    "crave",
+    "crave",
+    "to want something very much",
+    "juda xohlamoq, ishtiyoq bilan intilmoq",
+    "After a long day he craved a quiet evening."
+   ],
+   [
+    "t",
+    "simulation",
+    "simulation",
+    "a copy of real life, often made by a computer",
+    "simulyatsiya, taqlid",
+    "The pilots practised in a flight simulation."
+   ],
+   [
+    "h",
+    "counterfeit",
+    "counterfeit",
+    "fake, made to look real",
+    "soxta, qalbaki",
+    "The police found counterfeit money."
+   ],
+   [
+    "h",
+    "subjugate",
+    "subjugat(?:e|es|ed|ing)",
+    "to defeat and control someone completely",
+    "bo’ysundirmoq",
+    "The empire subjugated many smaller countries."
+   ],
+   [
+    "c",
+    "addicted to",
+    "addicted to",
+    "unable to stop doing or using something",
+    "…ga o’rganib qolgan, qaram",
+    "Many teenagers feel addicted to their phones."
+   ],
+   [
+    "c",
+    "the essence of",
+    "the essence of",
+    "the most important quality of something",
+    "…ning mohiyati, asosiy mazmuni",
+    "Honesty is the essence of friendship."
+   ]
+  ]
  }
 ];
