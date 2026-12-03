@@ -692,5 +692,297 @@ window.ARTICLES=[
    "Common causes of poor sleep: phones, caffeine and stress",
    "Solutions: regular times, no phone before bed, a dark and quiet room"
   ]
+ },
+ {
+  "id": "animals",
+  "title": "Animals Around Us",
+  "level": "A2",
+  "topic": "Environment",
+  "mins": 3,
+  "coins": 5,
+  "task": "Write 3–4 sentences: why are animals important, and how can we help them?",
+  "P": [
+   "Animals are part of our lives. Many families have a pet, such as a dog, a cat or a bird. A dog is often called man’s best friend. If you have a dog, you must take it for a walk every day, so you also get exercise. Many people say that their pets make them feel happy and less lonely.",
+   "Some animals live on farms. Farmers keep cows, sheep and chickens. These animals give us useful things: cows give us milk, sheep give us wool and chickens lay eggs. Farm animals need food, water and a clean place to sleep. A good farmer looks after them well.",
+   "Other animals live in the wild, in forests, mountains and oceans. Wild animals find their own food, and they do not need people. However, many of them are in danger. Tigers, elephants and many other animals are endangered, which means that there are very few of them left. People cut down forests, so the animals lose their homes. Hunters also kill some animals for money. If we do nothing, some animals may die out.",
+   "Rubbish is another problem. Animals can eat plastic bags and bottles by mistake, and this can make them very ill. Many sea animals get ill or die because of plastic in the ocean.",
+   "What can we do? First, we can protect forests and plant trees. Second, we should not drop litter, and we can pick up litter in the park. We can also recycle plastic. Third, we can give money to groups that help wild animals, or visit a national park to learn more. If you want a pet, you can adopt an animal from an animal shelter. Small actions can go a long way.",
+   "Animals do not have a voice, so we must speak for them. If we look after them, they will still be here for the next generation."
+  ],
+  "V": [
+   [
+    "c",
+    "take it for a walk",
+    "take it for a walk",
+    "to walk with a pet outside",
+    "uni sayrga olib chiqmoq",
+    "Please take your dog for a walk before dinner."
+   ],
+   [
+    "c",
+    "get exercise",
+    "get exercise",
+    "to do sport or walk to stay healthy",
+    "jismoniy mashq qilmoq",
+    "You get exercise when you walk to work."
+   ],
+   [
+    "c",
+    "in danger",
+    "in danger",
+    "in a situation where something bad can happen",
+    "xavf ostida",
+    "The old bridge is in danger."
+   ],
+   [
+    "c",
+    "lose their homes",
+    "lose their homes",
+    "to have no place to live any more",
+    "uy-joyidan ayrilmoq",
+    "Many birds lose their homes when trees are cut down."
+   ],
+   [
+    "c",
+    "by mistake",
+    "by mistake",
+    "when you do something without wanting to",
+    "adashib, bilmasdan",
+    "I took your pen by mistake."
+   ],
+   [
+    "c",
+    "drop litter",
+    "drop litter",
+    "to throw rubbish on the ground",
+    "ko’chaga axlat tashlamoq",
+    "Please do not drop litter in the park."
+   ],
+   [
+    "c",
+    "next generation",
+    "next generation",
+    "the people who will live after us",
+    "keyingi avlod",
+    "We must keep the planet clean for the next generation."
+   ],
+   [
+    "p",
+    "look after",
+    "look(?:s|ed|ing)? after",
+    "to take care of someone or something",
+    "qarab turmoq, g’amxo’rlik qilmoq",
+    "She looks after her little brother."
+   ],
+   [
+    "p",
+    "cut down",
+    "cut(?:s|ting)? down",
+    "to make a tree fall by cutting it",
+    "(daraxtni) kesmoq",
+    "They cut down the old tree."
+   ],
+   [
+    "p",
+    "die out",
+    "die(?:s|d)? out",
+    "to disappear completely",
+    "butunlay yo’qolib ketmoq",
+    "Dinosaurs died out a long time ago."
+   ],
+   [
+    "p",
+    "pick up",
+    "pick(?:s|ed|ing)? up",
+    "to take something from the ground",
+    "yerdan olmoq, terib olmoq",
+    "Please pick up your bag from the floor."
+   ],
+   [
+    "p",
+    "speak for",
+    "speak(?:s)? for",
+    "to say what someone else wants or needs",
+    "…ning nomidan gapirmoq",
+    "Lawyers speak for people in court."
+   ],
+   [
+    "f",
+    "man’s best friend",
+    "man.s best friend",
+    "a way to describe a dog",
+    "insonning eng yaqin do’sti (it haqida)",
+    "Dogs are called man’s best friend."
+   ],
+   [
+    "f",
+    "have a voice",
+    "have a voice",
+    "to be able to say what you think",
+    "fikr bildira olmoq, ovozga ega bo’lmoq",
+    "Every student should have a voice in class."
+   ],
+   [
+    "f",
+    "go a long way",
+    "go a long way",
+    "to be very useful or to help a lot",
+    "katta foyda bermoq",
+    "A kind word can go a long way."
+   ],
+   [
+    "h",
+    "lonely",
+    "lonely",
+    "sad because you are alone",
+    "yolg’iz, yolg’izlikdan qiynalgan",
+    "He felt lonely in the new city."
+   ],
+   [
+    "h",
+    "useful",
+    "useful",
+    "helpful; good to have",
+    "foydali",
+    "A dictionary is a useful book."
+   ],
+   [
+    "h",
+    "however",
+    "however",
+    "but; used to show a different idea",
+    "biroq, lekin",
+    "It was cold. However, we went out."
+   ],
+   [
+    "h",
+    "protect",
+    "protect",
+    "to keep someone or something safe",
+    "himoya qilmoq",
+    "Trees protect us from the sun."
+   ],
+   [
+    "h",
+    "recycle",
+    "recycle",
+    "to use old things again to make new ones",
+    "qayta ishlamoq",
+    "We recycle paper and bottles."
+   ],
+   [
+    "h",
+    "adopt",
+    "adopt",
+    "to take an animal or child into your family",
+    "asrab olmoq",
+    "They adopted a cat from the shelter."
+   ],
+   [
+    "t",
+    "pet",
+    "pets?",
+    "an animal that lives with a family",
+    "uy hayvoni",
+    "Their pet is a small rabbit."
+   ],
+   [
+    "t",
+    "wool",
+    "wool",
+    "the soft hair of sheep used to make clothes",
+    "jun",
+    "This scarf is made of wool."
+   ],
+   [
+    "t",
+    "in the wild",
+    "in the wild",
+    "in nature, not with people",
+    "yovvoyi tabiatda",
+    "Tigers live in the wild."
+   ],
+   [
+    "t",
+    "endangered",
+    "endangered",
+    "in danger of disappearing for ever",
+    "yo’q bo’lib ketish xavfi ostidagi",
+    "The snow leopard is an endangered animal."
+   ],
+   [
+    "t",
+    "hunters",
+    "hunters",
+    "people who kill animals",
+    "ovchilar",
+    "Hunters walked into the forest."
+   ],
+   [
+    "t",
+    "plastic",
+    "plastic",
+    "a light material used to make bags and bottles",
+    "plastik",
+    "Do not use plastic bags."
+   ],
+   [
+    "t",
+    "national park",
+    "national park",
+    "a large natural area protected by the country",
+    "milliy bog’",
+    "We walked in a national park."
+   ],
+   [
+    "t",
+    "animal shelter",
+    "animal shelter",
+    "a place that looks after animals without a home",
+    "hayvonlar boshpanasi",
+    "We found our dog at an animal shelter."
+   ]
+  ],
+  "Q": [
+   [
+    "A dog needs to go for a walk every day.",
+    "True"
+   ],
+   [
+    "Chickens give us wool.",
+    "False"
+   ],
+   [
+    "Farmers usually keep their animals in big cities.",
+    "Not Given"
+   ],
+   [
+    "Wild animals need people to find food for them.",
+    "False"
+   ],
+   [
+    "Tigers and elephants are in danger.",
+    "True"
+   ],
+   [
+    "Plastic can make animals ill.",
+    "True"
+   ],
+   [
+    "Most families in the writer’s country have a dog.",
+    "Not Given"
+   ],
+   [
+    "The writer says that we should not visit national parks.",
+    "False"
+   ]
+  ],
+  "S": [
+   "Animals are important in our lives: pets and farm animals",
+   "Pets are good friends; farm animals give milk, wool and eggs",
+   "Wild animals are in danger because of lost forests, hunters and plastic",
+   "We can protect forests, recycle plastic and not drop litter",
+   "We should look after animals for the next generation"
+  ]
  }
 ];
