@@ -773,5 +773,198 @@ window.PODCASTS=[
     "Honesty is the essence of friendship."
    ]
   ]
+ },
+ {
+  "id": "prion-mystery",
+  "title": "The mystery behind one of the world’s deadliest diseases",
+  "show": "TED-Ed",
+  "level": "C1",
+  "topic": "Science",
+  "mins": 7,
+  "coins": 5,
+  "yt": "y5uNG-0_HpA",
+  "dur": 404,
+  "cp": [
+   {
+    "t": 101,
+    "q": "What did Stanley Prusiner discover about the cause of these diseases?",
+    "o": [
+     "A virus",
+     "A protein, which he called a prion",
+     "A bacterium"
+    ],
+    "a": 1,
+    "why": "He isolated the cause and showed it was a protein, a proteinaceous infectious particle, or prion."
+   },
+   {
+    "t": 148,
+    "q": "According to the video, what mainly determines what a protein does?",
+    "o": [
+     "Its colour",
+     "Its structure",
+     "Its age"
+    ],
+    "a": 1,
+    "why": "The narrator says each protein’s structure essentially determines its function."
+   },
+   {
+    "t": 228,
+    "q": "What did AlphaFold, introduced in 2020, make possible?",
+    "o": [
+     "It cured prion diseases",
+     "It replaced all laboratory experiments",
+     "It predicted protein structures accurately and efficiently"
+    ],
+    "a": 2,
+    "why": "It began accurately and efficiently predicting protein structures, although experiments were still essential."
+   },
+   {
+    "t": 317,
+    "q": "When do prion proteins become harmful and infectious?",
+    "o": [
+     "When they misfold",
+     "When they become too large",
+     "When they meet oxygen"
+    ],
+    "a": 0,
+    "why": "Scientists found they became pathogenic and infectious specifically when they misfolded."
+   }
+  ],
+  "dict": [
+   {
+    "from": 140,
+    "to": 147,
+    "text": "Hemoglobin, for example, precisely binds to oxygen molecules and transports them throughout the body."
+   },
+   {
+    "from": 206,
+    "to": 212,
+    "text": "Introduced in 2020, it began accurately and efficiently predicting protein structures."
+   },
+   {
+    "from": 276,
+    "to": 281,
+    "text": "In their usual state, prion proteins dot cell surfaces."
+   },
+   {
+    "from": 309,
+    "to": 316,
+    "text": "And they act as seeds, triggering the same malformed fate in other prion proteins."
+   }
+  ],
+  "V": [
+   [
+    "h",
+    "transmissible",
+    "transmissible",
+    "able to be passed from one person or animal to another",
+    "yuqadigan, o’tadigan",
+    "Some diseases are transmissible through the air."
+   ],
+   [
+    "t",
+    "neurodegenerative",
+    "neurodegenerative",
+    "causing nerve cells in the brain to slowly die",
+    "asab hujayralarini asta-sekin yemiruvchi",
+    "Alzheimer’s is a neurodegenerative disease."
+   ],
+   [
+    "t",
+    "pathogen",
+    "pathogen(?:ic)?",
+    "a germ or other agent that causes disease",
+    "patogen, kasallik qo’zg’atuvchisi",
+    "Washing hands removes many pathogens."
+   ],
+   [
+    "h",
+    "replicate",
+    "replicat(?:e|es|ed|ing)",
+    "to make an exact copy of itself",
+    "ko’payib bormoq, nusxa ko’chirmoq",
+    "Viruses replicate inside living cells."
+   ],
+   [
+    "h",
+    "isolate",
+    "isolat(?:e|es|ed|ing)",
+    "to separate something so it can be studied",
+    "ajratib olmoq",
+    "Scientists isolated the bacteria from the water."
+   ],
+   [
+    "f",
+    "culprit",
+    "culprit",
+    "the person or thing responsible for a problem",
+    "aybdor, sababchi",
+    "The culprit behind the delay was a broken signal."
+   ],
+   [
+    "t",
+    "misfold",
+    "misfold(?:s|ed|ing)?",
+    "to fold into the wrong shape",
+    "noto’g’ri buklanmoq",
+    "Proteins that misfold can damage cells."
+   ],
+   [
+    "h",
+    "sporadically",
+    "sporadic(?:ally)?",
+    "happening occasionally, with no clear pattern",
+    "vaqti-vaqti bilan, tasodifiy",
+    "The disease appears sporadically in different regions."
+   ],
+   [
+    "p",
+    "ramp up",
+    "ramp(?:s|ed|ing)? up",
+    "to increase or speed up",
+    "kuchaytirmoq, tezlashtirmoq",
+    "The company ramped up production before the holidays."
+   ],
+   [
+    "c",
+    "protein folding problem",
+    "protein folding problem",
+    "the challenge of predicting how a protein folds into its shape",
+    "oqsil buklanishi muammosi",
+    "The protein folding problem puzzled scientists for decades."
+   ],
+   [
+    "f",
+    "blind spots",
+    "blind spots?",
+    "areas that are missed or not understood",
+    "e’tibordan chetda qolgan jihatlar",
+    "The report revealed several blind spots in our research."
+   ],
+   [
+    "h",
+    "painstakingly",
+    "painstakingly",
+    "with great care and effort",
+    "juda sinchkovlik bilan, mashaqqat bilan",
+    "She painstakingly copied the old map."
+   ],
+   [
+    "h",
+    "manifold",
+    "manifold",
+    "many and of different kinds",
+    "ko’p va turli xil",
+    "The benefits of the new method are manifold."
+   ],
+   [
+    "h",
+    "decipher",
+    "decipher(?:s|ed|ing)?",
+    "to work out the meaning of something hard to understand",
+    "shifrini yechmoq, tushunib yetmoq",
+    "Historians deciphered the ancient writing."
+   ]
+  ]
  }
 ];
