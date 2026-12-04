@@ -164,7 +164,7 @@ function qhtml(g){
  let h='<div class="grp"><h3>'+g.title+'</h3><p class="ins">'+g.ins+'</p>';
  if(g.box)h+='<div class="box">'+g.box.join('\n')+'</div>';
  if(g.head)h+='<h4>'+g.head+'</h4>';
- if(g.img)h+='<p class="ins" style="margin:0 0 4px">Tap the map to enlarge it.</p><img class="mapimg" src="'+g.img+'" alt="Map">';
+ if(g.img)h+='<p class="ins" style="margin:0 0 4px">Tap the image to enlarge it.</p><img class="mapimg" src="'+g.img+'" alt="Diagram">';
  if(g.type==='table')h+=tbl(g)+g.ns.map(chk).join('');
  else if(g.type==='summary')h+='<p>'+g.body.replace(/\{(\d+)\}/g,(m,n)=>'<span class="qn" id="q'+n+'">'+n+'</span>'+sel(n,g.opts))+'</p>'+g.ns.map(chk).join('');
  else if(g.type==='select'&&g.opts.length>3)h+=grid(g);
