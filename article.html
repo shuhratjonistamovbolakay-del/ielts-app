@@ -5,8 +5,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js"></script>
-<script src="articles-data.js"></script>
+<script src="app.js?v=20"></script>
+<script src="articles-data.js?v=20"></script>
 <style>
 :root{--bg:#ece8e1;--card:#fff;--ink:#1d2228;--mut:#6a727b;--line:#ddd7cd;--acc:#c2410c;--onacc:#fff;--ok:#0e7c4a;--bad:#b3261e;--c:#2f6fdc;--p:#14925c;--f:#8250d6;--h:#c26a00;--t:#a38400}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1318;--card:#1a2027;--ink:#eceff2;--mut:#8f9aa5;--line:#2a323b;--acc:#f2682a;--onacc:#1a0c04;--ok:#4ad08a;--bad:#ff8a80;--c:#6aa2ff;--p:#3ecf8e;--f:#b28cff;--h:#f2a03a;--t:#e9c946}}
@@ -65,7 +65,7 @@ const seen={},ST={},A={};let uid=null,done=false;
 document.title=AR.title;$('#ti').textContent=AR.title;$('#lv').textContent=AR.level;$('#tp').textContent=AR.topic;
 $('#tk').textContent=(AR.task||'Write 3–4 sentences that summarise the article.')+' (20+ words earns the summary coin)';
 const setMeta=()=>{$('#mt').textContent=AR.topic+' · '+AR.mins+' min read · '+Q.length+' questions · up to +'+AR.coins+' coins';};setMeta();
-$('#bk').onclick=()=>location.href='index.html?v=18#articles';
+$('#bk').onclick=()=>location.href='index.html?v=20#articles';
 // tabs (phone)
 const tab=n=>{document.body.classList.toggle('sr',n===2);$('#t1').classList.toggle('on',n===1);$('#t2').classList.toggle('on',n===2);};
 $('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
