@@ -1674,5 +1674,346 @@ window.ARTICLES=[
    "The market adds rarity, fashion and reputation to a work’s price",
    "Value comes from a conversation between the work, the viewer and the culture around it"
   ]
+ },
+ {
+  "id": "school-debates",
+  "title": "Five Big Questions About School",
+  "level": "B2",
+  "topic": "Education",
+  "mins": 4,
+  "coins": 5,
+  "task": "Write 4–5 sentences: which of the five questions about school is the hardest to decide, and why? Use ideas from the article.",
+  "P": [
+   "Few institutions affect as many lives as school, yet people still disagree about some very basic questions. At what age should children start formal lessons? How long should they be required to stay? Is learning at home a reasonable alternative? Should students take a year out before university? And who should decide which subjects they study? Each question has passionate supporters on both sides, and none has a simple answer.",
+   "Take the starting age. In some countries children begin formal lessons at five, while in others they do not sit down at a desk until six or seven. Supporters of an early start argue that it helps children from poorer homes catch up with their classmates, especially in language. Those who prefer a later start reply that young children learn best through play and that long periods of sitting still can do more harm than good. In fact, research has not shown a clear long-term winner, which suggests that the quality of teaching matters more than the date of the first lesson.",
+   "The length of schooling is equally controversial. Many governments now expect young people to remain in education or training until eighteen, believing that qualifications open doors and that school offers guidance at a vulnerable age. Critics point out that not every teenager is suited to the classroom. Some would gain more from an apprenticeship or a job with training, and students who are made to stay against their will can disturb the lessons of those who want to learn. A common compromise is to require training rather than school attendance, so that a workplace can count as a place of learning.",
+   "Learning at home divides opinion in a similar way. Parents who teach their children themselves can adapt the pace and the topics to each child, and this may suit pupils who find a crowded classroom stressful. Critics worry, however, that children may miss the friendships and teamwork that school provides, and that the quality of teaching depends heavily on what the parents know. Rules differ widely from country to country, and in places where little supervision exists, it can be hard to check what a child is actually learning.",
+   "A gap year raises different concerns. Travelling, volunteering or working can build independence and help young people decide what they really want to study. Some come back to their studies more motivated than before. Others, however, lose the habit of studying, and a year without a plan may bring little benefit. The evidence suggests that what students do during the year matters far more than the fact that they took one.",
+   "Finally, there is the question of what to study. A broad curriculum gives every child a shared base of knowledge and keeps options open, since a teenager who dislikes a subject today may need it at twenty. On the other hand, students who are allowed to focus on subjects that interest them often work harder and reach a higher level. Many education systems therefore keep a core of compulsory subjects and widen the choice as students grow older.",
+   "None of these debates will be settled by a single study, and no one-size-fits-all rule can suit every child. Each system reflects its own history, economy and values. Perhaps the most useful lesson is that flexibility with clear standards works better than rigid rules: children differ, and the best schools find ways to keep doors open for all of them."
+  ],
+  "V": [
+   [
+    "c",
+    "passionate supporters",
+    "passionate supporters",
+    "people who strongly believe in and defend an idea",
+    "ishtiyoqli tarafdorlar",
+    "The team has passionate supporters in every city."
+   ],
+   [
+    "c",
+    "formal lessons",
+    "formal lessons",
+    "organised teaching in a classroom, not informal play",
+    "rasmiy darslar",
+    "Children here start formal lessons at six."
+   ],
+   [
+    "c",
+    "vulnerable age",
+    "vulnerable age",
+    "a time of life when someone is easily hurt or influenced",
+    "himoyasiz (zaif) yosh",
+    "Adolescence is a vulnerable age for many young people."
+   ],
+   [
+    "c",
+    "against their will",
+    "against their will",
+    "when someone is forced to do something they do not want to do",
+    "xohishiga qarshi",
+    "No one should be made to study against their will."
+   ],
+   [
+    "c",
+    "crowded classroom",
+    "crowded classroom",
+    "a classroom with too many students",
+    "gavjum sinf xonasi",
+    "It is hard to concentrate in a crowded classroom."
+   ],
+   [
+    "c",
+    "little supervision",
+    "little supervision",
+    "not much checking or control by an authority",
+    "kam nazorat",
+    "Children with little supervision may skip lessons."
+   ],
+   [
+    "c",
+    "build independence",
+    "build independence",
+    "to help someone learn to do things without help",
+    "mustaqillikni shakllantirmoq",
+    "Living abroad can build independence."
+   ],
+   [
+    "c",
+    "shared base of knowledge",
+    "shared base of knowledge",
+    "basic knowledge that everyone in a group has",
+    "umumiy bilim asosi",
+    "A shared base of knowledge helps people communicate."
+   ],
+   [
+    "c",
+    "keep options open",
+    "keeps? options open",
+    "to avoid making a choice that closes other possibilities",
+    "imkoniyatlarni ochiq qoldirmoq",
+    "I chose a broad degree to keep my options open."
+   ],
+   [
+    "c",
+    "rigid rules",
+    "rigid rules",
+    "rules that cannot be changed or adapted",
+    "qat’iy, o’zgarmas qoidalar",
+    "Rigid rules make it hard to help individual students."
+   ],
+   [
+    "p",
+    "sit down",
+    "sit(?:s|ting)? down",
+    "to take a seat",
+    "o’tirmoq",
+    "Please sit down and open your books."
+   ],
+   [
+    "p",
+    "catch up with",
+    "catch(?:es|ing)? up with",
+    "to reach the same level as others who were ahead",
+    "(boshqalarga) yetib olmoq",
+    "She worked hard to catch up with her classmates."
+   ],
+   [
+    "p",
+    "point out",
+    "point(?:s|ed|ing)? out",
+    "to tell someone a fact they may not have noticed",
+    "ta’kidlamoq, ko’rsatib o’tmoq",
+    "He pointed out a mistake in the plan."
+   ],
+   [
+    "p",
+    "come back to",
+    "come(?:s)? back to",
+    "to return to something you were doing before",
+    "…ga qaytmoq",
+    "After the break he came back to his studies."
+   ],
+   [
+    "p",
+    "take a year out",
+    "tak(?:e|es|ing) a year out",
+    "to stop studying or working for a year to do something else",
+    "bir yillik tanaffus olmoq",
+    "She took a year out to travel in Asia."
+   ],
+   [
+    "f",
+    "do more harm than good",
+    "do(?:es)? more harm than good",
+    "to cause more problems than benefits",
+    "foydadan ko’ra ko’proq zarar keltirmoq",
+    "Too much homework can do more harm than good."
+   ],
+   [
+    "f",
+    "open doors",
+    "open doors",
+    "to give someone new opportunities",
+    "yangi imkoniyatlar ochmoq",
+    "A good degree can open doors."
+   ],
+   [
+    "f",
+    "one-size-fits-all",
+    "one-size-fits-all",
+    "designed to suit everyone, whatever their needs",
+    "hamma uchun bir xil, universal",
+    "A one-size-fits-all approach rarely works in education."
+   ],
+   [
+    "f",
+    "keep doors open",
+    "keep doors open",
+    "to leave future choices available",
+    "eshiklarni ochiq qoldirmoq",
+    "Studying maths keeps many doors open."
+   ],
+   [
+    "h",
+    "controversial",
+    "controversial",
+    "causing strong disagreement",
+    "munozarali",
+    "The new rule is controversial."
+   ],
+   [
+    "h",
+    "compromise",
+    "compromise",
+    "an agreement in which each side gives up something",
+    "murosa, kelishuv",
+    "They reached a compromise on the price."
+   ],
+   [
+    "h",
+    "suited",
+    "suited",
+    "right for a particular person or purpose",
+    "mos, munosib",
+    "He is well suited to teaching."
+   ],
+   [
+    "h",
+    "disturb",
+    "disturb",
+    "to interrupt or upset someone",
+    "bezovta qilmoq",
+    "Please do not disturb the class."
+   ],
+   [
+    "h",
+    "motivated",
+    "motivated",
+    "wanting to do something and willing to work hard",
+    "ishtiyoqli, rag’batlantirilgan",
+    "Motivated students often learn faster."
+   ],
+   [
+    "h",
+    "flexibility",
+    "flexibility",
+    "the ability to change easily to suit new situations",
+    "moslashuvchanlik",
+    "The job offers flexibility in working hours."
+   ],
+   [
+    "h",
+    "reflects",
+    "reflects?",
+    "to show or be a sign of something",
+    "aks ettirmoq",
+    "The test result reflects how much she studied."
+   ],
+   [
+    "h",
+    "settled",
+    "settled",
+    "finally decided or resolved",
+    "hal bo’lgan, kelishilgan",
+    "The argument was settled in court."
+   ],
+   [
+    "t",
+    "qualifications",
+    "qualifications?",
+    "exams passed or courses completed that show your skills",
+    "malaka, diplom va sertifikatlar",
+    "She has several teaching qualifications."
+   ],
+   [
+    "t",
+    "apprenticeship",
+    "apprenticeship",
+    "a period of paid training where you learn a job by working",
+    "shogirdlik, ish o’rganish amaliyoti",
+    "He did an apprenticeship as an electrician."
+   ],
+   [
+    "t",
+    "classmates",
+    "classmates?",
+    "students in the same class as you",
+    "sinfdoshlar",
+    "My classmates and I study together."
+   ],
+   [
+    "t",
+    "pupils",
+    "pupils?",
+    "children who go to school",
+    "o’quvchilar",
+    "The pupils wear a uniform."
+   ],
+   [
+    "t",
+    "teamwork",
+    "teamwork",
+    "working together with other people",
+    "jamoaviy ish",
+    "Good teamwork is important in a hospital."
+   ],
+   [
+    "t",
+    "gap year",
+    "gap year",
+    "a year taken between school and university to travel or work",
+    "(maktab va universitet o’rtasidagi) tanaffus yili",
+    "Many students use a gap year to volunteer."
+   ],
+   [
+    "t",
+    "volunteering",
+    "volunteering",
+    "working without pay to help others",
+    "ko’ngillilik, tekin yordam ishlari",
+    "Volunteering taught me patience."
+   ],
+   [
+    "t",
+    "curriculum",
+    "curriculum",
+    "the subjects taught in a school",
+    "o’quv dasturi",
+    "The curriculum includes science and art."
+   ]
+  ],
+  "Q": [
+   [
+    "In some countries, children start formal lessons later than in others.",
+    "True"
+   ],
+   [
+    "Research has clearly shown that starting school early is better for children.",
+    "False"
+   ],
+   [
+    "Some governments expect young people to stay in education or training until they are eighteen.",
+    "True"
+   ],
+   [
+    "The writer says that making unwilling students stay in school never causes problems.",
+    "False"
+   ],
+   [
+    "Teaching children at home is illegal in most countries.",
+    "Not Given"
+   ],
+   [
+    "The writer says that a gap year always improves a student’s results at university.",
+    "False"
+   ],
+   [
+    "Many education systems keep some subjects compulsory but allow more choice as students get older.",
+    "True"
+   ],
+   [
+    "Students in Finland perform better than students in Germany.",
+    "Not Given"
+   ]
+  ],
+  "S": [
+   "Starting age: an early start may help some children, a later start leaves time for play; teaching quality matters most",
+   "Staying until eighteen: qualifications and guidance versus apprenticeships and disruption in class",
+   "Learning at home: flexibility versus less social contact and uneven quality",
+   "A gap year: independence and motivation versus lost study habits; the plan matters",
+   "Subjects: a broad curriculum versus motivation through choice; many systems compromise"
+  ]
  }
 ];
