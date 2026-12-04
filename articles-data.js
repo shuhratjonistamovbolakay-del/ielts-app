@@ -1325,5 +1325,354 @@ window.ARTICLES=[
    "Memorising without understanding is fragile",
    "AI tools raise new questions; schools need both core knowledge and critical thinking"
   ]
+ },
+ {
+  "id": "art-value",
+  "title": "What Makes Art Valuable?",
+  "level": "B2",
+  "topic": "Culture & History",
+  "mins": 4,
+  "coins": 5,
+  "task": "Write 4–5 sentences: what makes a work of art valuable? Use ideas from the article.",
+  "P": [
+   "Few subjects divide opinion as sharply as art. Some people stand in front of a canvas for an hour, while others walk past it in seconds and wonder why it hangs on a wall at all. The question of what makes a work valuable is far from simple, because value in art can mean at least three different things: beauty, meaning and price.",
+   "For centuries, value was closely linked to skill. In Renaissance Italy, wealthy families such as the Medici paid painters and sculptors to decorate churches and palaces, and an artist’s reputation depended on how convincingly they could imitate nature. Patrons were not only buying beauty; they were displaying their own power and taste, and a commission could raise a family’s status for generations.",
+   "The arrival of photography in the nineteenth century changed this logic. Once a camera could record reality in a fraction of a second, painters no longer needed to compete in realism. Instead, they began to explore what a camera could not capture: light, emotion and the artist’s personal vision. The Impressionists, whose loose brushwork was rejected by the official exhibitions of their day, set up their own show in 1874 and were mocked for it. Within a few decades, the same style was regarded as a cornerstone of modern art.",
+   "This pattern, in which an artist is dismissed in their lifetime and celebrated after their death, has become part of the legend of art. Vincent van Gogh is the most famous example: he sold very few paintings while he was alive, yet today his work attracts enormous crowds. Some historians point out, however, that the story is partly a myth, and that many successful artists were recognised early. Even so, it reminds us that opinions about quality are rarely fixed, and that it takes time to see which works will stand the test of time.",
+   "Today the market adds a further layer of complexity. A painting’s price is influenced by its rarity, its history and the reputation of the people who own and exhibit it, as much as by anything visible on the canvas. A work that sells for millions at auction is not necessarily better than one that sells for thousands; it may simply be more fashionable, or more scarce. A style that is admired in one decade can fall out of favour in the next, and a masterpiece may end up in a private collection where almost nobody sees it. Some observers find this troubling, arguing that money has become a distraction from the experience of looking.",
+   "Defenders of the market respond that high prices fund museums, encourage collectors to look after fragile works and support living artists. In addition, public galleries have made art more accessible than ever, and many offer free entry or online collections. Whether one welcomes or deplores the commercial side of art, it is hard to deny that it has played a part in keeping creative work in public view.",
+   "Perhaps the most honest answer is that art acquires value through a conversation between the work, the viewer and the surrounding culture. A painting that moves one person may leave another cold, and that disagreement is not a failure of art but part of its purpose. If a work makes us look more carefully, or question our assumptions, it has already done something valuable, whatever the price on the label."
+  ],
+  "V": [
+   [
+    "c",
+    "divide opinion",
+    "divide(?:s|d)? opinion",
+    "to make people disagree strongly",
+    "fikrlarni ikkiga bo’lmoq",
+    "The new law divides opinion across the country."
+   ],
+   [
+    "c",
+    "official exhibitions",
+    "official exhibitions?",
+    "shows organised or approved by an authority or institution",
+    "rasmiy ko’rgazmalar",
+    "His work was never accepted by the official exhibitions."
+   ],
+   [
+    "c",
+    "personal vision",
+    "personal vision",
+    "an artist’s own way of seeing and showing the world",
+    "shaxsiy qarash, o’ziga xos ko’rish",
+    "Her films have a strong personal vision."
+   ],
+   [
+    "c",
+    "attract enormous crowds",
+    "attracts? enormous crowds",
+    "to bring very large numbers of visitors",
+    "juda katta olomonni jalb qilmoq",
+    "The festival attracts enormous crowds every summer."
+   ],
+   [
+    "c",
+    "layer of complexity",
+    "layer of complexity",
+    "an extra factor that makes something harder to understand",
+    "murakkablikning qo’shimcha qatlami",
+    "Language adds another layer of complexity to the problem."
+   ],
+   [
+    "c",
+    "sell for millions",
+    "sells? for millions",
+    "to be bought for a very high price",
+    "millionlarga sotilmoq",
+    "The painting sold for millions at auction."
+   ],
+   [
+    "c",
+    "free entry",
+    "free entry",
+    "permission to go in without paying",
+    "bepul kirish",
+    "The museum offers free entry on Sundays."
+   ],
+   [
+    "c",
+    "commercial side",
+    "commercial side",
+    "the part of an activity connected with making money",
+    "tijoriy tomoni",
+    "He prefers the creative work to the commercial side of publishing."
+   ],
+   [
+    "c",
+    "in public view",
+    "in public view",
+    "where everyone can see it",
+    "omma oldida, hamma ko’ra oladigan joyda",
+    "The statue was placed in public view in the main square."
+   ],
+   [
+    "p",
+    "walk past",
+    "walk(?:s|ed|ing)? past",
+    "to go by without stopping",
+    "to’xtamay o’tib ketmoq",
+    "Hundreds of people walk past the sculpture every day."
+   ],
+   [
+    "p",
+    "set up",
+    "set(?:s|ting)? up",
+    "to start or organise something new",
+    "tashkil qilmoq, ochmoq",
+    "They set up a small gallery in their garage."
+   ],
+   [
+    "p",
+    "point out",
+    "point(?:s|ed|ing)? out",
+    "to tell someone a fact they may not have noticed",
+    "ta’kidlamoq, ko’rsatib o’tmoq",
+    "She pointed out an error in the catalogue."
+   ],
+   [
+    "p",
+    "look after",
+    "look(?:s|ed|ing)? after",
+    "to take care of someone or something",
+    "qarab turmoq, asramoq",
+    "Restorers look after the oldest paintings."
+   ],
+   [
+    "p",
+    "end up",
+    "end(?:s|ed|ing)? up",
+    "to finally be in a place or situation you did not plan",
+    "oxiri …ga borib qolmoq",
+    "The vase ended up in a museum in Paris."
+   ],
+   [
+    "f",
+    "far from simple",
+    "far from simple",
+    "very complicated",
+    "oson emas, murakkab",
+    "The decision is far from simple."
+   ],
+   [
+    "f",
+    "in a fraction of a second",
+    "in a fraction of a second",
+    "extremely quickly",
+    "soniyaning ulushida, juda tez",
+    "The camera captured the movement in a fraction of a second."
+   ],
+   [
+    "f",
+    "cornerstone",
+    "cornerstone",
+    "the most important part that other things are built on",
+    "asosiy poydevor",
+    "Honesty is the cornerstone of trust."
+   ],
+   [
+    "f",
+    "stand the test of time",
+    "stand(?:s)? the test of time",
+    "to remain good or popular for a very long time",
+    "vaqt sinovidan o’tmoq",
+    "Her novels have stood the test of time."
+   ],
+   [
+    "f",
+    "fall out of favour",
+    "fall(?:s|ing)? out of favou?r",
+    "to stop being popular or approved of",
+    "e’tibordan qolmoq, modadan chiqmoq",
+    "That style fell out of favour in the 1990s."
+   ],
+   [
+    "f",
+    "leave another cold",
+    "leaves? another cold",
+    "to not interest or move someone at all",
+    "(boshqani) befarq qoldirmoq",
+    "A joke that makes me laugh may leave another cold."
+   ],
+   [
+    "h",
+    "convincingly",
+    "convincingly",
+    "in a way that makes people believe it",
+    "ishonarli tarzda",
+    "The actor played the role convincingly."
+   ],
+   [
+    "h",
+    "commission",
+    "commission",
+    "an official request for an artist to create a work",
+    "buyurtma (asar yaratish uchun)",
+    "The church gave the painter a large commission."
+   ],
+   [
+    "h",
+    "dismissed",
+    "dismiss(?:ed|es|ing)?",
+    "to treat as not worth considering",
+    "e’tiborga olmaslik, rad etmoq",
+    "Critics dismissed his first novel."
+   ],
+   [
+    "h",
+    "scarce",
+    "scarce",
+    "rare; hard to find",
+    "kam uchraydigan, taqchil",
+    "Good-quality water is scarce in the desert."
+   ],
+   [
+    "h",
+    "troubling",
+    "troubling",
+    "worrying or upsetting",
+    "tashvishli, bezovta qiluvchi",
+    "The report contains some troubling figures."
+   ],
+   [
+    "h",
+    "fragile",
+    "fragile",
+    "easily broken or damaged",
+    "mo’rt, sinuvchan",
+    "Old paper is very fragile."
+   ],
+   [
+    "h",
+    "deplores",
+    "deplor(?:e|es|ed|ing)",
+    "to strongly disapprove of",
+    "qattiq qoralamoq",
+    "The mayor deplores the damage to the monument."
+   ],
+   [
+    "h",
+    "accessible",
+    "accessible",
+    "easy to reach, use or understand",
+    "ochiq, hamma uchun qulay",
+    "The museum is accessible to wheelchair users."
+   ],
+   [
+    "t",
+    "canvas",
+    "canvas(?:es)?",
+    "the cloth on which many oil paintings are made",
+    "tuval (rasm chiziladigan mato)",
+    "He painted the landscape on a large canvas."
+   ],
+   [
+    "t",
+    "patrons",
+    "patrons?",
+    "people who give money to support artists",
+    "homiy, mesenat",
+    "Wealthy patrons paid for the new chapel."
+   ],
+   [
+    "t",
+    "sculptors",
+    "sculptors?",
+    "artists who make three-dimensional works from stone, metal or clay",
+    "haykaltaroshlar",
+    "Sculptors worked on the fountain for years."
+   ],
+   [
+    "t",
+    "brushwork",
+    "brushwork",
+    "the way an artist uses a brush",
+    "cho’tka ishlashi, rassomning cho’tka bilan ishlash uslubi",
+    "The brushwork in this portrait is very delicate."
+   ],
+   [
+    "t",
+    "Impressionists",
+    "Impressionists?",
+    "painters of a nineteenth-century style that shows light and mood",
+    "impressionistlar",
+    "The Impressionists often painted outdoors."
+   ],
+   [
+    "t",
+    "auction",
+    "auction",
+    "a public sale where things go to the highest bidder",
+    "kim oshdi savdosi, auksion",
+    "The painting was sold at auction."
+   ],
+   [
+    "t",
+    "collectors",
+    "collectors?",
+    "people who collect works of art or other objects",
+    "kollektsionerlar",
+    "Collectors travelled from abroad to the sale."
+   ],
+   [
+    "t",
+    "galleries",
+    "gall(?:ery|eries)",
+    "places where art is shown to the public",
+    "galereyalar",
+    "The city has several free galleries."
+   ]
+  ],
+  "Q": [
+   [
+    "In Renaissance Italy, wealthy families paid artists to decorate churches and palaces.",
+    "True"
+   ],
+   [
+    "Photography made painters more interested in copying reality exactly.",
+    "False"
+   ],
+   [
+    "Critics praised the Impressionists when they held their own exhibition.",
+    "False"
+   ],
+   [
+    "Van Gogh’s paintings attract large crowds today.",
+    "True"
+   ],
+   [
+    "The writer says that expensive paintings are always better than cheaper ones.",
+    "False"
+   ],
+   [
+    "Most public galleries in Europe offer free entry.",
+    "Not Given"
+   ],
+   [
+    "The writer believes that the commercial side of art has helped keep art visible to the public.",
+    "True"
+   ],
+   [
+    "The writer says that art critics judge quality better than ordinary viewers.",
+    "Not Given"
+   ]
+  ],
+  "S": [
+   "Value in art can mean beauty, meaning or price",
+   "Patrons once valued skill and used art to show their status",
+   "Photography and the Impressionists changed ideas about what art should do",
+   "The market adds rarity, fashion and reputation to a work’s price",
+   "Value comes from a conversation between the work, the viewer and the culture around it"
+  ]
  }
 ];
