@@ -8,9 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js"></script>
-<script src="articles-data.js"></script>
-<script src="podcasts-data.js"></script>
+<script src="app.js?v=20"></script>
+<script src="articles-data.js?v=20"></script>
+<script src="podcasts-data.js?v=20"></script>
 <style>
 :root{--bg:#ece8e1;--card:#fff;--ink:#1d2228;--mut:#6a727b;--line:#ddd7cd;--acc:#c2410c;--onacc:#fff;--gold:#b7791f;--h1:#fff;--h2:#ffe3d2}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1318;--card:#1a2027;--ink:#eceff2;--mut:#8f9aa5;--line:#2a323b;--acc:#f2682a;--onacc:#1a0c04;--gold:#e8b64a;--h1:#222b34;--h2:#3a2418}}
@@ -119,8 +119,8 @@ nav button.on{color:var(--acc);background:var(--bg)}
 <symbol id="pn" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
 </defs></svg>
 <main>
- <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v18</small></div>
-  <div class="chips"><span class="chip" id="stk" style="display:none">🔥 <span id="stn">0</span></span><span class="chip"><svg class="i"><use href="#md"/></svg><span id="medals">0</span></span><span class="av" id="av">?</span></div></div>
+ <div class="top"><div class="logo"><svg class="i"><use href="#sw"/></svg>BATTLEGROUND <small style="font:600 11px 'Public Sans',sans-serif;letter-spacing:0;color:var(--mut)">v20</small></div>
+  <div class="chips"><span class="chip" id="snd" style="cursor:pointer" aria-label="Click sounds">🔊</span><span class="chip" id="stk" style="display:none">🔥 <span id="stn">0</span></span><span class="chip"><svg class="i"><use href="#md"/></svg><span id="medals">0</span></span><span class="av" id="av">?</span></div></div>
 
  <section class="view on" id="v-home">
   <div class="row">
@@ -284,7 +284,7 @@ addEventListener('error',e=>bad(e.message));
 function openMs(id){try{CUR=S.tests.find(t=>t.id===id);if(!CUR)return bad('Test not found: '+id);MD=null;drawMs();$('#msheet').hidden=false;}catch(e){bad(e.message);}}
 function closeMs(){$('#msheet').hidden=true;}
 function pickMode(m){MD=m;drawMs();}
-function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=19';}
+function startTest(p){if(!MD)return;location.href='test.html?test='+encodeURIComponent(CUR.id)+'&mode='+MD+'&part='+p+'&v=20';}
 function drawMs(){
  const t=CUR,b=S.best[t.id],mo=[['study','Study mode','Your own pace. Answers and explanations while you work.'],['exam','Exam mode','Strict timer. Result and coins at the end.']];
  if(b)mo.push(['analysis','Analysis mode','Find each answer in the text, fix your mistakes, learn why.']);
@@ -396,7 +396,7 @@ async function exportPdf(){const isN=VX.tab==='notes',b=$('[data-pdf]');let titl
  try{await deliver(makePdf(title,blocks),isN?'my-notes.pdf':'my-words.pdf');}catch(e){bad(e.message);}
  b.disabled=false;b.textContent=isN?'Download PDF':'PDF';}
 const PL=window.PODCASTS||[];
-function pcList(){$('#pcl').innerHTML=PL.length?PL.map(a=>'<button class="card" onclick="location.href=\'podcast.html?p='+a.id+'&v=18\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+String(a.topic).replace(/&/g,'&amp;')+'</span><div class="s">'+a.show+'<br>'+a.mins+' min · '+a.cp.length+' checkpoints · '+a.dict.length+' dictation clips · up to +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No podcasts yet.</p>';}pcList();
+function pcList(){$('#pcl').innerHTML=PL.length?PL.map(a=>'<button class="card" onclick="location.href=\'podcast.html?p='+a.id+'&v=20\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+String(a.topic).replace(/&/g,'&amp;')+'</span><div class="s">'+a.show+'<br>'+a.mins+' min · '+a.cp.length+' checkpoints · '+a.dict.length+' dictation clips · up to +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No podcasts yet.</p>';}pcList();
 $('#pcount').textContent=PL.length+(PL.length===1?' episode':' episodes');
 if(location.hash==='#podcast')go('podcast');
 
@@ -464,13 +464,17 @@ const AL=window.ARTICLES||[];
 const esc=t=>String(t).replace(/&/g,'&amp;');let AF='All';
 function artList(){const tops=['All',...new Set(AL.map(a=>a.topic))];
  $('#artl').innerHTML=(AL.length?'<div class="chips">'+tops.map(t=>'<button data-tp="'+esc(t)+'" class="'+(t===AF?'on':'')+'">'+esc(t)+'</button>').join('')+'</div>'
- +AL.filter(a=>AF==='All'||a.topic===AF).map(a=>'<button class="card" onclick="location.href=\'article.html?a='+a.id+'&v=18\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+esc(a.topic)+'</span><div class="s">'+a.mins+' min read · '+a.Q.length+' questions · up to +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No articles yet.</p>');
+ +AL.filter(a=>AF==='All'||a.topic===AF).map(a=>'<button class="card" onclick="location.href=\'article.html?a='+a.id+'&v=20\'"><span class="tag done">'+a.level+'</span><div class="t">'+a.title+'</div><span class="tp">'+esc(a.topic)+'</span><div class="s">'+a.mins+' min read · '+a.Q.length+' questions · up to +'+a.coins+' coins</div></button>').join(''):'<p class="empty">No articles yet.</p>');
  $('#artl').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{AF=b.dataset.tp;artList();});}
 artList();
 $('#acount').textContent=AL.length+(AL.length===1?' article':' articles');
 if(location.hash==='#articles')go('articles');
 init();
 addEventListener('pageshow',e=>{if(e.persisted)init();});
+
+;(function(){const s=document.getElementById('snd');if(!s||typeof Sound==='undefined')return;
+ const show=()=>{s.textContent=Sound.on?'\uD83D\uDD0A':'\uD83D\uDD07';};show();
+ s.addEventListener('click',()=>{Sound.toggle();show();});})();
 </script>
 </body>
 </html>
