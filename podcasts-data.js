@@ -966,5 +966,198 @@ window.PODCASTS=[
     "Historians deciphered the ancient writing."
    ]
   ]
+ },
+ {
+  "id": "growth-mindset",
+  "title": "Growth Mindset vs. Fixed Mindset",
+  "show": "Sprouts",
+  "level": "B2",
+  "topic": "Education",
+  "mins": 5,
+  "coins": 5,
+  "yt": "KUWn_TJTrnU",
+  "dur": 285,
+  "cp": [
+   {
+    "t": 24,
+    "q": "According to the video, how do people with a growth mindset see problems?",
+    "o": [
+     "As interesting challenges",
+     "As dangers to avoid",
+     "As proof that they lack talent"
+    ],
+    "a": 0,
+    "why": "The narrator says those who see problems as interesting challenges have a growth mindset."
+   },
+   {
+    "t": 70,
+    "q": "What does Carol Dweck advise leaders, teachers and parents to celebrate?",
+    "o": [
+     "Only the highest grades",
+     "Trying",
+     "Natural talent"
+    ],
+    "a": 1,
+    "why": "She advises them to celebrate trying."
+   },
+   {
+    "t": 136,
+    "q": "How does Ann react to constructive criticism?",
+    "o": [
+     "She takes it personally",
+     "She listens to it in order to improve",
+     "She ignores it"
+    ],
+    "a": 1,
+    "why": "Ann knows that to improve she needs to listen to constructive criticism."
+   },
+   {
+    "t": 214,
+    "q": "Why do modern companies look for employees with a growth mindset?",
+    "o": [
+     "They solve problems and keep going despite obstacles",
+     "They are born managers",
+     "They never make mistakes"
+    ],
+    "a": 0,
+    "why": "The video says such employees solve problems and persist despite obstacles."
+   }
+  ],
+  "dict": [
+   {
+    "from": 96,
+    "to": 101,
+    "text": "Ann knows that she can learn anything if she wants it enough."
+   },
+   {
+    "from": 111,
+    "to": 115,
+    "text": "Ann embraces any challenge. It’s exciting and fun!"
+   },
+   {
+    "from": 177,
+    "to": 182,
+    "text": "Ann likes to see others succeed, it inspires her."
+   },
+   {
+    "from": 223,
+    "to": 228,
+    "text": "They confirm that the brain grows like any other muscle in the body with training."
+   }
+  ],
+  "V": [
+   [
+    "h",
+    "cultivate",
+    "cultivat(?:e|es|ed|ing)",
+    "to develop a quality, skill or attitude",
+    "rivojlantirmoq, shakllantirmoq",
+    "She tries to cultivate patience."
+   ],
+   [
+    "h",
+    "embrace",
+    "embrac(?:e|es|ed|ing)",
+    "to accept something eagerly and willingly",
+    "mamnuniyat bilan qabul qilmoq",
+    "Good learners embrace new ideas."
+   ],
+   [
+    "t",
+    "fixed mindset",
+    "fixed mindset",
+    "the belief that abilities cannot change",
+    "qotib qolgan fikrlash tarzi",
+    "A fixed mindset makes people avoid difficult tasks."
+   ],
+   [
+    "t",
+    "growth mindset",
+    "growth mindset",
+    "the belief that abilities can be developed with effort",
+    "o’sishga yo’naltirilgan fikrlash tarzi",
+    "A growth mindset helps students keep trying."
+   ],
+   [
+    "t",
+    "traits",
+    "traits?",
+    "qualities that are part of a person’s character",
+    "xususiyatlar, fazilatlar",
+    "Patience is a useful trait for a teacher."
+   ],
+   [
+    "p",
+    "figure out",
+    "figure(?:s|d)? out",
+    "to find the answer or understand something",
+    "tushunib olmoq, yechimini topmoq",
+    "We figured out how to fix the problem."
+   ],
+   [
+    "c",
+    "coin the term",
+    "coin(?:s|ed|ing)? the term",
+    "to invent a new word or phrase",
+    "yangi atama o’ylab topmoq",
+    "She coined the term to describe the trend."
+   ],
+   [
+    "c",
+    "constructive criticism",
+    "constructive criticism",
+    "feedback that is meant to help you improve",
+    "foydali tanqid",
+    "Constructive criticism helped me improve my essay."
+   ],
+   [
+    "f",
+    "take it personally",
+    "takes? it personally",
+    "to feel offended by something that was not meant against you",
+    "shaxsiy xafa bo’lib qabul qilmoq",
+    "Don’t take it personally; the teacher is just helping you."
+   ],
+   [
+    "f",
+    "take the easy road",
+    "takes? the easy road",
+    "to choose the easier option",
+    "oson yo’lni tanlamoq",
+    "He always takes the easy road and avoids hard tasks."
+   ],
+   [
+    "h",
+    "persist",
+    "persist(?:s|ed|ing)?",
+    "to continue doing something despite difficulty",
+    "qat’iyat bilan davom etmoq",
+    "If you persist, you will see progress."
+   ],
+   [
+    "h",
+    "obstacles",
+    "obstacles?",
+    "things that make it difficult to reach a goal",
+    "to’siqlar",
+    "Lack of money is a major obstacle for many students."
+   ],
+   [
+    "c",
+    "feel threatened",
+    "feels? threatened",
+    "to feel in danger or under pressure",
+    "o’zini xavf ostida his qilmoq",
+    "Some managers feel threatened by talented staff."
+   ],
+   [
+    "t",
+    "nurture",
+    "nurture",
+    "the care and environment that shape a person’s development",
+    "tarbiya, muhit ta’siri",
+    "The debate between nature and nurture is old."
+   ]
+  ]
  }
 ];
