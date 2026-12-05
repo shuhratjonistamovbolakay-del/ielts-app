@@ -2015,5 +2015,349 @@ window.ARTICLES=[
    "A gap year: independence and motivation versus lost study habits; the plan matters",
    "Subjects: a broad curriculum versus motivation through choice; many systems compromise"
   ]
+ },
+ {
+  "id": "ten-minutes",
+  "title": "Ten Minutes a Day Will Beat Ten Hours on Sunday",
+  "level": "C1",
+  "topic": "Language",
+  "mins": 4,
+  "coins": 5,
+  "task": "Write 4–5 sentences: why does the writer think that short daily study beats long weekly study? Use ideas from the text.",
+  "P": [
+   "<i>Why the learners who reach fluency are rarely the most talented, but almost always the most consistent.</i>",
+   "Every language teacher knows the pattern. In September, the classroom is full. A student arrives with a new notebook, a list of apps, and a promise to study three hours every evening. By November, the notebook is half empty, the apps are muted, and the promise has quietly dissolved. Meanwhile, another student, one who never seemed especially gifted, is still turning up, still reading her ten pages, still muttering new phrases on the bus. A year later, it is she who can hold a conversation.",
+   "The difference between them is not intelligence, and it is not even motivation. It is consistency, and it deserves far more respect than it gets.",
+   "<b>The brain forgets on a schedule</b>",
+   "A language is not a body of facts to be stored once, like a phone number. It is a skill, closer to playing the piano than to memorising a capital city. And the brain treats it accordingly. Since the nineteenth-century experiments of Hermann Ebbinghaus, we have known that newly learned material fades quickly unless it is revisited, and that each well-timed review makes the memory last longer. Modern research on the spacing effect says the same thing in plainer words: the same hour of study, spread across a week, produces stronger memory than the same hour crammed into one night.",
+   "This is why the Sunday marathon so often disappoints. Five hours of grammar on a weekend feels heroic, but by Wednesday much of it has gone. The learner then blames her memory, or her age, or her \"bad ear for languages\", when the real culprit is the calendar.",
+   "<b>Small and daily beats large and rare</b>",
+   "Consider two learners. The first studies for four hours every other Sunday. The second studies for fifteen minutes every day. Over a month, the first has put in roughly eight hours and the second a little over seven, almost the same. Yet the second learner has met each new word many times, in different moods and different contexts, and the first has met it once, in a blur. Repetition spread over time is what moves a word from \"I recognise it\" to \"it comes out of my mouth without thinking\".",
+   "There is also a quieter benefit: the habit itself. A task that takes fifteen minutes rarely needs willpower. It fits between the kettle boiling and the first email. A task that needs a free Sunday afternoon is postponed until a free Sunday afternoon exists, which is to say, never.",
+   "<b>Consistency is a kindness to your future self</b>",
+   "I see this clearly among candidates preparing for exams such as IELTS. Those who write one short paragraph every day, and read one article with a pencil in hand, improve steadily and, more importantly, predictably. Those who study in bursts before the test date improve in jumps and then slide back. Writing, in particular, is a muscle of tiny decisions: which word, which linker, which sentence length. Those decisions only become automatic when they have been made hundreds of times.",
+   "Consistency also protects against the most common killer of language learning, which is not difficulty but embarrassment about being slow. A learner who shows up daily stops measuring herself against yesterday's best performance and starts measuring against last month. Progress becomes visible, and visible progress is the best motivation there is.",
+   "<b>What consistency does not mean</b>",
+   "It does not mean perfection. Missing a day is not failure; missing a week and calling the whole project dead is. The skill worth building is the quick return: the habit of picking the book up again the next morning without a speech of self-criticism.",
+   "Nor does it mean monotony. A consistent routine can rotate: a podcast on Monday, ten flashcards on Tuesday, a short diary entry on Wednesday. What stays constant is the appearance, not the activity.",
+   "<b>A modest proposal</b>",
+   "If you want to learn a language, resist the grand plan. Choose an amount of study so small it feels almost embarrassing, ten or fifteen minutes, and attach it to something you already do every day. Protect it as you would a medicine. Then let time do what time does best.",
+   "Talent might get you to the starting line first. But in language learning, as in most long journeys, the people who arrive are the ones who kept walking."
+  ],
+  "V": [
+   [
+    "c",
+    "hold a conversation",
+    "hold a conversation",
+    "to talk with someone in a normal, continuous way",
+    "suhbat qura olmoq",
+    "After a year in Canada she could hold a conversation in English."
+   ],
+   [
+    "c",
+    "quietly dissolved",
+    "quietly dissolved",
+    "slowly disappeared without anyone noticing",
+    "indamay yo’qolib ketdi",
+    "His enthusiasm quietly dissolved after the first month."
+   ],
+   [
+    "c",
+    "well-timed review",
+    "well-timed review",
+    "going over material again at a good moment, just before you forget it",
+    "o’z vaqtida takrorlash",
+    "A well-timed review helps new words stay in your memory."
+   ],
+   [
+    "c",
+    "improve steadily",
+    "improve steadily",
+    "to get better at a regular, even pace",
+    "barqaror yaxshilanmoq",
+    "Her writing improved steadily over the course."
+   ],
+   [
+    "c",
+    "protect against",
+    "protects? against",
+    "to keep something safe from a danger",
+    "…dan himoya qilmoq",
+    "A daily routine protects against giving up."
+   ],
+   [
+    "c",
+    "need willpower",
+    "needs? willpower",
+    "to require strong self-control",
+    "irodani talab qilmoq",
+    "Getting up at five needs willpower."
+   ],
+   [
+    "c",
+    "visible progress",
+    "visible progress",
+    "improvement that you can clearly see",
+    "ko’zga ko’rinadigan taraqqiyot",
+    "Visible progress keeps students motivated."
+   ],
+   [
+    "c",
+    "grand plan",
+    "grand plan",
+    "a very ambitious plan that is hard to follow",
+    "katta, ulkan reja",
+    "He had a grand plan to read fifty books in a year."
+   ],
+   [
+    "p",
+    "turn up",
+    "turn(?:s|ed|ing)? up",
+    "to arrive or appear",
+    "kelmoq, paydo bo’lmoq",
+    "Only ten students turned up to the lesson."
+   ],
+   [
+    "p",
+    "cram into",
+    "cram(?:s|med|ming)? into",
+    "to force too much into a small space or time",
+    "(bir joyga yoki vaqtga) ortiqcha sig’dirmoq",
+    "He crammed a month of study into one weekend."
+   ],
+   [
+    "p",
+    "put in",
+    "put in",
+    "to spend time or effort on something",
+    "(vaqt, kuch) sarflamoq",
+    "She put in two hours of practice every day."
+   ],
+   [
+    "p",
+    "come out of",
+    "comes? out of",
+    "to be said or to leave a place",
+    "(og’izdan) chiqmoq",
+    "The right word did not come out of my mouth."
+   ],
+   [
+    "p",
+    "slide back",
+    "slide back",
+    "to return to a worse condition after improving",
+    "orqaga qaytmoq, yomonlashib ketmoq",
+    "If you stop practising, you may slide back."
+   ],
+   [
+    "p",
+    "show up",
+    "show(?:s|ed|ing)? up",
+    "to arrive or appear when expected",
+    "kelmoq, ko’rinmoq",
+    "Good learners show up even when they are tired."
+   ],
+   [
+    "f",
+    "a blur",
+    "a blur",
+    "something you cannot remember clearly because it happened too fast",
+    "xira, esda qolmagan narsa",
+    "The first week of the course was a blur."
+   ],
+   [
+    "f",
+    "Sunday marathon",
+    "Sunday marathon",
+    "a very long study session done in one day",
+    "yakshanba kuni uzoq cho’zilgan o’qish",
+    "Her Sunday marathon left her too tired to remember anything."
+   ],
+   [
+    "f",
+    "culprit",
+    "culprit",
+    "the person or thing responsible for a problem",
+    "aybdor, sababchi",
+    "Lack of sleep was the culprit behind his poor results."
+   ],
+   [
+    "f",
+    "a muscle of tiny decisions",
+    "a muscle of tiny decisions",
+    "a skill built by making many small choices again and again",
+    "mayda qarorlardan tashkil topgan ko’nikma",
+    "Writing is a muscle of tiny decisions."
+   ],
+   [
+    "f",
+    "killer",
+    "killer",
+    "something that destroys or ends something else (informal)",
+    "o’ldiruvchi omil (norasmiy)",
+    "Boredom is the killer of motivation."
+   ],
+   [
+    "f",
+    "starting line",
+    "starting line",
+    "the point where a race or journey begins",
+    "start chizig’i, boshlanish nuqtasi",
+    "They all stood at the same starting line."
+   ],
+   [
+    "h",
+    "gifted",
+    "gifted",
+    "having a natural talent or ability",
+    "iqtidorli",
+    "She was a gifted pianist."
+   ],
+   [
+    "h",
+    "revisited",
+    "revisit(?:ed|s)?",
+    "looked at or studied again",
+    "qayta ko’rib chiqilgan",
+    "The topic is revisited in the next unit."
+   ],
+   [
+    "h",
+    "fades",
+    "fad(?:e|es|ed|ing)",
+    "to slowly become weaker or less clear",
+    "asta-sekin so’nmoq, xiralashmoq",
+    "Memories fade if you do not review them."
+   ],
+   [
+    "h",
+    "heroic",
+    "heroic",
+    "showing great courage or effort",
+    "qahramonlarcha",
+    "Studying all night felt heroic, but it did not help."
+   ],
+   [
+    "h",
+    "postponed",
+    "postpone(?:d|s)?",
+    "delayed until a later time",
+    "keyinga qoldirilgan",
+    "The exam was postponed until Monday."
+   ],
+   [
+    "h",
+    "predictably",
+    "predictabl[ey]",
+    "in a way that can be expected or foreseen",
+    "oldindan aytib bo’ladigan tarzda",
+    "Her scores rose predictably each month."
+   ],
+   [
+    "h",
+    "embarrassment",
+    "embarrassment",
+    "a feeling of shame or discomfort in front of others",
+    "xijolat",
+    "His embarrassment stopped him from speaking."
+   ],
+   [
+    "h",
+    "monotony",
+    "monotony",
+    "boring sameness",
+    "bir xillik, zerikarlilik",
+    "The monotony of the routine made her give up."
+   ],
+   [
+    "t",
+    "spacing effect",
+    "spacing effect",
+    "the finding that learning is stronger when study is spread over time",
+    "takrorlash oralig’i effekti",
+    "The spacing effect is well supported by research."
+   ],
+   [
+    "t",
+    "grammar",
+    "grammar",
+    "the rules for how words are used and combined",
+    "grammatika",
+    "She revises grammar every Tuesday."
+   ],
+   [
+    "t",
+    "linker",
+    "linkers?",
+    "a word or phrase that connects ideas, such as however or therefore",
+    "bog’lovchi so’z",
+    "Use a linker to connect your two ideas."
+   ],
+   [
+    "t",
+    "candidates",
+    "candidates?",
+    "people taking an exam",
+    "nomzodlar, imtihon topshiruvchilar",
+    "The candidates waited outside the exam room."
+   ],
+   [
+    "t",
+    "flashcards",
+    "flashcards?",
+    "small cards with a word on one side and its meaning on the other",
+    "so’z kartochkalari",
+    "I review ten flashcards on the bus."
+   ],
+   [
+    "t",
+    "diary entry",
+    "diary entry",
+    "a short text written about your day",
+    "kundalik yozuvi",
+    "She writes a diary entry in English every night."
+   ]
+  ],
+  "Q": [
+   [
+    "The writer says that the student who kept studying was the most talented in the class.",
+    "False"
+   ],
+   [
+    "According to the writer, studying for an hour spread across a week produces stronger memory than studying for the same hour in one night.",
+    "True"
+   ],
+   [
+    "Over a month, the learner who studies every day spends far less time studying than the one who studies every other Sunday.",
+    "False"
+   ],
+   [
+    "The writer believes that a short daily task rarely needs willpower.",
+    "True"
+   ],
+   [
+    "Hermann Ebbinghaus did his experiments on foreign languages.",
+    "Not Given"
+   ],
+   [
+    "The writer says that missing a single day means a learner has failed.",
+    "False"
+   ],
+   [
+    "The writer suggests linking a short study session to something the learner already does every day.",
+    "True"
+   ],
+   [
+    "Older learners find daily study harder than younger learners.",
+    "Not Given"
+   ]
+  ],
+  "S": [
+   "Consistency, not talent, explains who reaches fluency",
+   "The same study time spread out gives stronger memory than cramming",
+   "Short daily study means many encounters with each word and needs little willpower",
+   "Daily study makes progress visible and protects against embarrassment",
+   "Missing a day is not failure: keep the routine small and attach it to an existing habit"
+  ]
  }
 ];
