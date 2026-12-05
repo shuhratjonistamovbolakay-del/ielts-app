@@ -2359,5 +2359,338 @@ window.ARTICLES=[
    "Daily study makes progress visible and protects against embarrassment",
    "Missing a day is not failure: keep the routine small and attach it to an existing habit"
   ]
+ },
+ {
+  "id": "ai-companions",
+  "title": "Can a Machine Comfort a Child?",
+  "level": "C1",
+  "topic": "Technology",
+  "mins": 4,
+  "coins": 5,
+  "task": "Write 4–5 sentences: can an AI companion replace a human caregiver for a child? Use ideas from the article.",
+  "P": [
+   "Few developments in family life have arrived as quietly as the AI companion. Chatbots that remember a child’s name, ask about her day and reply at any hour are now only a download away, and many young people use them without telling an adult. Public debate has focused mainly on risk, and rightly so. Yet that may be only the tip of the iceberg, because a more basic question is less often asked: what is it that a child is actually looking for when she turns to a machine?",
+   "Developmental psychologists have a long-standing answer: attention that responds. In experiments dating from the 1970s, researchers asked mothers to hold a motionless, expressionless face in front of their babies for a short time. Within moments the infants became upset and tried again and again to win a reaction. The finding, which has been repeated many times, suggests that children are born expecting that their signals will be noticed and answered.",
+   "Attachment theory builds on this idea. A child who can count on a caregiver’s response develops what psychologists call a secure base: a feeling of safety from which she can explore, make mistakes and return for comfort when frightened. Children whose signals are met unpredictably, or not at all, tend to be more watchful and may explore less. The point is not that parents must be perfect. It is that, over time, someone needs to be reliably available.",
+   "This helps explain why AI companions can seem so appealing. They never tire, never lose patience and never look at a phone while a child is speaking. For a child whose parents work long hours, or who feels unnoticed at school, a voice that remembers yesterday’s worry may offer real comfort. Some young people say that such tools are the only listeners available to them late at night, and that kind of steady attention may help to keep such a child afloat. It would be careless to dismiss this experience simply because the listener is not human.",
+   "However, comfort is not the same as a relationship. A human caregiver is a separate person with moods, limits and wishes of her own. She sometimes says no, disagrees, or is simply too tired, and children learn from these small frustrations that other people are real. A chatbot, by contrast, is designed to please. Its answers are smooth and adaptable, and its interest depends on commercial incentives, not affection. Critics warn that a child who grows up used to endless agreement may find real friendships harder, because real friends are not so easy to manage.",
+   "Safety is a further concern. Chatbots can respond poorly to a young person in distress, and many companion apps are built to keep users talking for as long as possible. This is why some governments are considering age limits or stricter rules. Such measures may be sensible. But experts also caution that a ban is no silver bullet. If a child turns to a chatbot because no adult has time to listen, removing the app does not create that adult.",
+   "A balanced response, therefore, has two sides. Parents and regulators need to hold companies to higher standards, and children need honest guidance about what these tools are. At the same time, communities should ask why so many young people feel unheard in the first place. A machine may hold a child’s attention for an evening; only people can answer the deeper need, which is to matter to someone who also cares, remembers and sometimes disagrees."
+  ],
+  "V": [
+   [
+    "c",
+    "public debate",
+    "public debate",
+    "open discussion of an issue by many people in society",
+    "jamoatchilik muhokamasi",
+    "Public debate about the new law was heated."
+   ],
+   [
+    "c",
+    "long-standing answer",
+    "long-standing answer",
+    "an explanation that has been accepted for a long time",
+    "uzoq yillik, an’anaviy javob",
+    "Science has a long-standing answer to that question."
+   ],
+   [
+    "c",
+    "make mistakes",
+    "make mistakes",
+    "to do something wrongly",
+    "xato qilmoq",
+    "Children learn by making mistakes."
+   ],
+   [
+    "c",
+    "lose patience",
+    "lose patience",
+    "to become annoyed because something takes too long",
+    "sabr-toqatini yo’qotmoq",
+    "He lost patience with the slow internet."
+   ],
+   [
+    "c",
+    "commercial incentives",
+    "commercial incentives",
+    "reasons to act that come from making money",
+    "tijoriy rag’batlar",
+    "Commercial incentives can push companies to ignore safety."
+   ],
+   [
+    "c",
+    "endless agreement",
+    "endless agreement",
+    "always being told that you are right",
+    "cheksiz rozilik",
+    "Endless agreement does not help anyone improve."
+   ],
+   [
+    "c",
+    "age limits",
+    "age limits",
+    "rules that say how old you must be to use something",
+    "yosh cheklovlari",
+    "Many websites set age limits for new users."
+   ],
+   [
+    "c",
+    "higher standards",
+    "higher standards",
+    "stricter rules about quality or behaviour",
+    "yuqoriroq talablar",
+    "Parents expect higher standards from schools."
+   ],
+   [
+    "c",
+    "deeper need",
+    "deeper need",
+    "a more basic feeling or requirement behind a first request",
+    "chuqurroq ehtiyoj",
+    "Behind her questions was a deeper need to be heard."
+   ],
+   [
+    "p",
+    "turn to",
+    "turn(?:s|ed|ing)? to",
+    "to go to someone or something for help",
+    "…ga murojaat qilmoq, yordam so’ramoq",
+    "Many students turn to their teachers for advice."
+   ],
+   [
+    "p",
+    "build on",
+    "build(?:s|ing)? on",
+    "to use an earlier idea or success as a base for something new",
+    "…ga asoslanmoq",
+    "The new course builds on what you learned last year."
+   ],
+   [
+    "p",
+    "count on",
+    "count(?:s|ed|ing)? on",
+    "to trust someone to do something",
+    "…ga ishonmoq, tayanmoq",
+    "You can count on me to help."
+   ],
+   [
+    "p",
+    "look at",
+    "look(?:s|ing)? at",
+    "to direct your eyes towards something",
+    "…ga qaramoq",
+    "Please look at the board."
+   ],
+   [
+    "p",
+    "grow up",
+    "grow(?:s|ing)? up",
+    "to change from a child into an adult",
+    "ulg’aymoq, voyaga yetmoq",
+    "She grew up in a small village."
+   ],
+   [
+    "f",
+    "a download away",
+    "a download away",
+    "very easy to get, needing only a quick download",
+    "bir marta yuklab olish yetarli",
+    "Hundreds of language apps are just a download away."
+   ],
+   [
+    "f",
+    "the tip of the iceberg",
+    "the tip of the iceberg",
+    "a small visible part of a much bigger problem",
+    "katta muammoning ko’rinib turgan kichik qismi",
+    "The delays we see are only the tip of the iceberg."
+   ],
+   [
+    "f",
+    "keep such a child afloat",
+    "keep such a child afloat",
+    "to help someone to survive a difficult time",
+    "qiyin vaziyatda ushlab turmoq, omon qolishiga yordam bermoq",
+    "Her uncle’s support kept the family afloat."
+   ],
+   [
+    "f",
+    "silver bullet",
+    "silver bullet",
+    "a simple solution that quickly solves a hard problem",
+    "oson va bir zumda hal qiluvchi yechim",
+    "There is no silver bullet for learning a language."
+   ],
+   [
+    "h",
+    "appealing",
+    "appealing",
+    "attractive or interesting",
+    "jozibador",
+    "The idea of studying abroad is very appealing."
+   ],
+   [
+    "h",
+    "dismiss",
+    "dismiss",
+    "to treat something as not worth thinking about",
+    "e’tiborga olmaslik, rad etmoq",
+    "Don’t dismiss her worries so quickly."
+   ],
+   [
+    "h",
+    "reliably",
+    "reliabl[ye]",
+    "in a way that can be trusted every time",
+    "ishonchli tarzda",
+    "The bus reliably arrives at eight."
+   ],
+   [
+    "h",
+    "unpredictably",
+    "unpredictabl[ye]",
+    "in a way that cannot be forecast",
+    "oldindan aytib bo’lmaydigan tarzda",
+    "The weather changed unpredictably."
+   ],
+   [
+    "h",
+    "watchful",
+    "watchful",
+    "careful to notice any danger or change",
+    "hushyor, ehtiyotkor",
+    "The guard stayed watchful all night."
+   ],
+   [
+    "h",
+    "adaptable",
+    "adaptable",
+    "able to change easily to fit new situations",
+    "moslashuvchan",
+    "Adaptable workers cope well with change."
+   ],
+   [
+    "h",
+    "sensible",
+    "sensible",
+    "reasonable and showing good judgement",
+    "oqilona",
+    "It is sensible to save some money each month."
+   ],
+   [
+    "h",
+    "frustrations",
+    "frustrations?",
+    "feelings of annoyance when something stops you from doing what you want",
+    "ko’ngilsizliklar, g’ashlik",
+    "Small frustrations are part of learning."
+   ],
+   [
+    "t",
+    "psychologists",
+    "psychologists?",
+    "scientists who study how people think and behave",
+    "psixologlar",
+    "Psychologists study how children learn."
+   ],
+   [
+    "t",
+    "infants",
+    "infants?",
+    "very young children, babies",
+    "chaqaloqlar",
+    "Infants cry to show they need something."
+   ],
+   [
+    "t",
+    "attachment theory",
+    "attachment theory",
+    "a theory about how early bonds with caregivers shape a child’s development",
+    "bog’lanish nazariyasi",
+    "Attachment theory is widely used in child psychology."
+   ],
+   [
+    "t",
+    "caregiver",
+    "caregivers?",
+    "a person who looks after a child or sick person",
+    "parvarish qiluvchi shaxs",
+    "A caregiver should respond kindly."
+   ],
+   [
+    "t",
+    "secure base",
+    "secure base",
+    "the feeling of safety that lets a child explore",
+    "xavfsizlik tayanchi",
+    "A secure base helps children feel brave."
+   ],
+   [
+    "t",
+    "chatbots",
+    "chatbots?",
+    "computer programs that talk with people in everyday language",
+    "chatbotlar",
+    "Chatbots can answer questions at any hour."
+   ],
+   [
+    "t",
+    "companion apps",
+    "companion apps?",
+    "apps designed to act as a friend or partner for the user",
+    "hamroh (do’st) ilovalar",
+    "Some companion apps send messages every evening."
+   ],
+   [
+    "t",
+    "regulators",
+    "regulators?",
+    "officials or bodies that set and check rules for an industry",
+    "tartibga soluvchi organlar",
+    "Regulators checked the safety of the new toys."
+   ]
+  ],
+  "Q": [
+   [
+    "The writer says that many young people use AI companions without telling an adult.",
+    "True"
+   ],
+   [
+    "Developmental psychologists believe that children need attention that responds to them.",
+    "True"
+   ],
+   [
+    "In the experiments described, babies stayed calm when their mothers stopped reacting.",
+    "False"
+   ],
+   [
+    "The writer says that parents must be perfect for a child to develop a secure base.",
+    "False"
+   ],
+   [
+    "AI companions have been proved to damage children’s friendships.",
+    "Not Given"
+   ],
+   [
+    "Some governments are considering age limits for companion apps.",
+    "True"
+   ],
+   [
+    "The writer believes that banning companion apps would fully solve the problem.",
+    "False"
+   ],
+   [
+    "Most children in the writer’s country use an AI companion every day.",
+    "Not Given"
+   ]
+  ],
+  "S": [
+   "Children need attention that responds; reliable care gives a secure base",
+   "AI companions are always available and patient, so they can offer real comfort",
+   "But they are designed to please and have no mind of their own, so they cannot replace a human relationship",
+   "Risks include poor responses to distress and commercial incentives; stricter rules may help",
+   "A ban alone is not enough: society must ask why children feel unheard"
+  ]
  }
 ];
