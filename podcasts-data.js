@@ -1159,5 +1159,198 @@ window.PODCASTS=[
     "The debate between nature and nurture is old."
    ]
   ]
+ },
+ {
+  "id": "filter-information",
+  "title": "How to Filter Out Useless Information",
+  "show": "After Skool · Earl Nightingale & Napoleon Hill",
+  "level": "C1",
+  "topic": "Media",
+  "mins": 7,
+  "coins": 5,
+  "yt": "x5e_EgW9As0",
+  "dur": 396,
+  "cp": [
+   {
+    "t": 87,
+    "q": "According to the speaker, what is the most valuable thing an education can give us?",
+    "o": [
+     "Judgment",
+     "A large library",
+     "Fast reading skills"
+    ],
+    "a": 0,
+    "why": "He says education should give us judgment, which lets us choose, compare and fit together fragments of knowledge."
+   },
+   {
+    "t": 144,
+    "q": "What problem does the speaker say would remain even if all the world’s books fitted in one cabinet?",
+    "o": [
+     "Nobody could read them all",
+     "The books would be too expensive",
+     "Nobody would want to read them"
+    ],
+    "a": 0,
+    "why": "He says the problem of time remains: reading them all would still be impossible."
+   },
+   {
+    "t": 341,
+    "q": "What question does the speaker advise you to ask when someone makes a statement you cannot identify as true?",
+    "o": [
+     "Who told you?",
+     "How do you know?",
+     "Why now?"
+    ],
+    "a": 1,
+    "why": "Rule seven is to follow the habit of asking, “How do you know?”"
+   },
+   {
+    "t": 377,
+    "q": "What does the speaker say may be your greatest handicap in accurate thinking?",
+    "o": [
+     "Your own emotions",
+     "A lack of books",
+     "Other people’s opinions"
+    ],
+    "a": 0,
+    "why": "He says your own emotions are your greatest handicap, because it is easy to believe what you wish to believe."
+   }
+  ],
+  "dict": [
+   {
+    "from": 133,
+    "to": 137,
+    "text": "But the problem of time remains."
+   },
+   {
+    "from": 165,
+    "to": 171,
+    "text": "I don’t mean that we should no longer read for pure enjoyment, far from it."
+   },
+   {
+    "from": 181,
+    "to": 187,
+    "text": "Remember, you are given as your richest birthright the privilege of controlling your own thoughts."
+   },
+   {
+    "from": 284,
+    "to": 289,
+    "text": "Well-measured, tactful questions can be of great benefit to you in thinking accurately."
+   }
+  ],
+  "V": [
+   [
+    "t",
+    "selectivity",
+    "selectiv(?:ity|e)",
+    "the habit of choosing carefully what to read, buy or do",
+    "saralash, tanlab olish",
+    "Selectivity helps you avoid wasting time on poor books."
+   ],
+   [
+    "h",
+    "judgment",
+    "judg(?:e)?ment",
+    "the ability to make good decisions",
+    "mulohaza, to’g’ri baho berish qobiliyati",
+    "Good judgment comes from experience."
+   ],
+   [
+    "f",
+    "avalanche",
+    "avalanche",
+    "a sudden, overwhelming amount of something",
+    "haddan ziyod ko’p oqim (ko’chki)",
+    "I received an avalanche of emails after the announcement."
+   ],
+   [
+    "t",
+    "retrieval",
+    "retrieval",
+    "the process of finding and getting back stored information",
+    "(saqlangan ma’lumotni) qayta topish",
+    "The library has a fast retrieval system for old books."
+   ],
+   [
+    "h",
+    "feasible",
+    "feasible",
+    "possible to do",
+    "amalga oshirsa bo’ladigan",
+    "It is not feasible to read every book on the subject."
+   ],
+   [
+    "h",
+    "commonplace",
+    "commonplace",
+    "very common and not unusual",
+    "oddiy, keng tarqalgan",
+    "Smartphones have become commonplace in schools."
+   ],
+   [
+    "h",
+    "ruthlessness",
+    "ruthless(?:ness)?",
+    "being very strict and firm, without feeling sorry",
+    "shafqatsizlik, qat’iylik",
+    "Choosing what to ignore needs a kind of ruthlessness."
+   ],
+   [
+    "c",
+    "keep abreast of",
+    "keep(?:s|ing)? abreast of",
+    "to stay informed about the latest developments",
+    "yangiliklardan xabardor bo’lib turmoq",
+    "She reads the news daily to keep abreast of events."
+   ],
+   [
+    "f",
+    "birthright",
+    "birthright",
+    "a right or privilege that you have from birth",
+    "tug’ma huquq",
+    "Education should be every child’s birthright."
+   ],
+   [
+    "h",
+    "slanderous",
+    "slanderous",
+    "saying false things that damage someone’s reputation",
+    "tuhmat qiluvchi",
+    "The newspaper printed slanderous claims about the mayor."
+   ],
+   [
+    "c",
+    "on notice",
+    "on notice",
+    "officially warned that something may happen",
+    "ogohlantirilgan, e’tiborga olinishi kerak",
+    "The company was put on notice about its safety record."
+   ],
+   [
+    "f",
+    "squirm",
+    "squirm",
+    "to move uncomfortably because you are embarrassed",
+    "uyalganidan qimirlab qolmoq",
+    "He squirmed when the teacher asked him for the source."
+   ],
+   [
+    "h",
+    "handicap",
+    "handicap",
+    "something that makes progress more difficult",
+    "to’siq, kamchilik",
+    "Poor sleep can be a serious handicap for students."
+   ],
+   [
+    "p",
+    "pass on",
+    "pass(?:ing|es|ed)? on",
+    "to give information or knowledge to someone else",
+    "(bilim, ma’lumotni) uzatmoq",
+    "Teachers pass on their knowledge to the next generation."
+   ]
+  ]
  }
 ];
