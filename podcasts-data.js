@@ -1352,5 +1352,391 @@ window.PODCASTS=[
     "Teachers pass on their knowledge to the next generation."
    ]
   ]
+ },
+ {
+  "id": "real-easy-seasons",
+  "title": "Talking about seasons",
+  "show": "Real Easy English · BBC Learning English",
+  "level": "A2",
+  "topic": "Environment",
+  "mins": 5,
+  "coins": 5,
+  "yt": "QBddNulwhKo",
+  "dur": 318,
+  "cp": [
+   {
+    "t": 69,
+    "q": "Which months are summer in the UK, according to Georgie?",
+    "o": [
+     "June, July and August",
+     "March, April and May",
+     "September, October and November"
+    ],
+    "a": 0,
+    "why": "She says summer is June, July and August."
+   },
+   {
+    "t": 109,
+    "q": "What does Neil like about summer?",
+    "o": [
+     "The cold weather",
+     "The dark nights",
+     "The long evenings and being outside"
+    ],
+    "a": 2,
+    "why": "He loves the long late evenings, being outside and going swimming in the sea."
+   },
+   {
+    "t": 165,
+    "q": "Which seasons does Georgie like best?",
+    "o": [
+     "Spring and autumn",
+     "Summer and winter",
+     "Only winter"
+    ],
+    "a": 0,
+    "why": "She is a big fan of the transition seasons, spring and autumn, especially spring."
+   },
+   {
+    "t": 206,
+    "q": "What is Georgie’s least favourite season?",
+    "o": [
+     "Summer",
+     "Winter",
+     "Spring"
+    ],
+    "a": 1,
+    "why": "She says winter is her least favourite because of the dark days."
+   }
+  ],
+  "dict": [
+   {
+    "from": 62,
+    "to": 67,
+    "text": "Then we move into summer, which is June, July and August."
+   },
+   {
+    "from": 92,
+    "to": 100,
+    "text": "In the summer, you can be outside. You can go swimming in the sea."
+   },
+   {
+    "from": 239,
+    "to": 245,
+    "text": "because, like I said, I really like the late light evenings in the summer."
+   },
+   {
+    "from": 276,
+    "to": 281,
+    "text": "So I’m really looking forward to the warm, light, sunny evenings in the summer."
+   }
+  ],
+  "V": [
+   [
+    "t",
+    "season",
+    "seasons?",
+    "one of the four parts of the year",
+    "fasl",
+    "Spring is my favourite season."
+   ],
+   [
+    "t",
+    "autumn",
+    "autumn",
+    "the season between summer and winter",
+    "kuz",
+    "The leaves fall in autumn."
+   ],
+   [
+    "t",
+    "blossoms",
+    "blossoms?",
+    "small flowers on a tree",
+    "(daraxtdagi) gullar",
+    "The blossoms on the cherry tree are pink."
+   ],
+   [
+    "h",
+    "roughly",
+    "roughly",
+    "about; not exactly",
+    "taxminan",
+    "The journey takes roughly two hours."
+   ],
+   [
+    "h",
+    "crisp",
+    "crisp",
+    "cool, dry and fresh (about weather)",
+    "salqin va quruq, toza (havo haqida)",
+    "It was a crisp, sunny morning."
+   ],
+   [
+    "h",
+    "balance",
+    "balance",
+    "a good mix of different things",
+    "muvozanat",
+    "I like a balance of work and rest."
+   ],
+   [
+    "h",
+    "transition",
+    "transitions?",
+    "a change from one state or time to another",
+    "o’tish davri",
+    "Autumn is a transition between summer and winter."
+   ],
+   [
+    "h",
+    "recap",
+    "recap",
+    "to repeat the main points",
+    "qisqacha takrorlamoq",
+    "Let’s recap what we learnt today."
+   ],
+   [
+    "c",
+    "least favourite",
+    "least favourite",
+    "the one you like the least",
+    "eng yoqtirmaydigan",
+    "My least favourite day is Monday."
+   ],
+   [
+    "p",
+    "looking forward to",
+    "looking forward to",
+    "feeling happy about something that will happen",
+    "intizor bo’lib kutmoq",
+    "I’m looking forward to the holiday."
+   ],
+   [
+    "p",
+    "stay up late",
+    "stay(?:s|ed|ing)? up late",
+    "to go to bed late",
+    "kech yotmoq",
+    "In summer we stay up late."
+   ],
+   [
+    "p",
+    "get through",
+    "get(?:s|ting)? (?:us )?through",
+    "to manage a difficult time",
+    "qiyin vaqtdan o’tib olmoq",
+    "Music helps me get through hard days."
+   ],
+   [
+    "f",
+    "a big fan of",
+    "a big fan of",
+    "someone who really likes something",
+    "…ning katta muxlisi",
+    "I’m a big fan of football."
+   ],
+   [
+    "f",
+    "can’t stand",
+    "can.t stand",
+    "to hate something very much",
+    "ko’rolmaslik, chidab bo’lmaslik",
+    "I can’t stand the cold."
+   ]
+  ]
+ },
+ {
+  "id": "following-dreams",
+  "title": "Are you following your dreams?",
+  "show": "6 Minute English · BBC Learning English",
+  "level": "B2",
+  "topic": "Society",
+  "mins": 6,
+  "coins": 5,
+  "yt": "26PrgjTboVQ",
+  "dur": 366,
+  "cp": [
+   {
+    "t": 66,
+    "q": "How did Daisy and Herman make their dreams come true, according to the presenters?",
+    "o": [
+     "By changing the world",
+     "By changing themselves",
+     "By becoming famous"
+    ],
+    "a": 1,
+    "why": "The presenters say they did it not by changing the world, but by changing themselves."
+   },
+   {
+    "t": 140,
+    "q": "What happens to the money people earn at Riverside?",
+    "o": [
+     "It is collected and kept by the owners",
+     "It is shared equally between everyone",
+     "It goes to the government"
+    ],
+    "a": 1,
+    "why": "All the money they earn is collected and shared between everyone equally."
+   },
+   {
+    "t": 218,
+    "q": "How did Herman and Candelaria Zapp start their journey?",
+    "o": [
+     "On a plane to New Zealand",
+     "On bicycles from Germany",
+     "In a vintage car from Argentina"
+    ],
+    "a": 2,
+    "why": "They bought a vintage car and set off from Argentina."
+   },
+   {
+    "t": 281,
+    "q": "How does Herman say he has changed after years of travelling?",
+    "o": [
+     "He has become more humble",
+     "He wants to conquer more countries",
+     "He has become richer"
+    ],
+    "a": 0,
+    "why": "After meeting so many people, he says he has become more humble."
+   }
+  ],
+  "dict": [
+   {
+    "from": 24,
+    "to": 29,
+    "text": "When we’re young most of us have big dreams and plans for the future."
+   },
+   {
+    "from": 182,
+    "to": 188,
+    "text": "But Daisy says that local people struggle with the idea that everything is shared."
+   },
+   {
+    "from": 311,
+    "to": 315,
+    "text": "What do you think the number one regret was, Beth?"
+   },
+   {
+    "from": 320,
+    "to": 326,
+    "text": "Not having the courage to follow your dreams was listed as the top life regret."
+   }
+  ],
+  "V": [
+   [
+    "t",
+    "utopia",
+    "utopia",
+    "a perfect, ideal society where everyone is happy",
+    "utopiya, mukammal jamiyat",
+    "In his novel, the island is a utopia without crime."
+   ],
+   [
+    "h",
+    "outlandish",
+    "outlandish",
+    "strange and unusual",
+    "g’alati, g’ayrioddiy",
+    "Her outlandish hat made everyone smile."
+   ],
+   [
+    "h",
+    "conquer",
+    "conquer(?:s|ed|ing)?",
+    "to take control of something by force",
+    "zabt etmoq, bo’ysundirmoq",
+    "The army conquered the city."
+   ],
+   [
+    "h",
+    "humble",
+    "humble",
+    "not proud or arrogant",
+    "kamtar",
+    "Despite his fame, he is a humble man."
+   ],
+   [
+    "h",
+    "arrogant",
+    "arrogant",
+    "too proud and behaving as if you are better than others",
+    "takabbur, mag’rur",
+    "The arrogant manager never listened to the team."
+   ],
+   [
+    "h",
+    "insignificant",
+    "insignificant",
+    "too small or unimportant to matter",
+    "ahamiyatsiz, arzimas",
+    "The difference in price was insignificant."
+   ],
+   [
+    "f",
+    "a grain of sand",
+    "a grain of sand",
+    "something very small that is still part of a bigger whole",
+    "qum donasi (kichik, lekin butunning bir qismi)",
+    "Each student is a grain of sand in a large university."
+   ],
+   [
+    "p",
+    "struggle with",
+    "struggle(?:s|d)? with",
+    "to find something very difficult",
+    "…bilan qiynalmoq",
+    "Many students struggle with grammar."
+   ],
+   [
+    "p",
+    "set off",
+    "set off",
+    "to start a journey",
+    "yo’lga chiqmoq",
+    "We set off at six in the morning."
+   ],
+   [
+    "p",
+    "get along with",
+    "gets? along with",
+    "to have a good relationship with someone",
+    "…bilan chiqishib ketmoq",
+    "She gets along with all her classmates."
+   ],
+   [
+    "c",
+    "terminally ill",
+    "terminally ill",
+    "having an illness that cannot be cured",
+    "davosiz kasal",
+    "The nurse cared for terminally ill patients."
+   ],
+   [
+    "c",
+    "childhood sweethearts",
+    "childhood sweethearts",
+    "two people who fell in love when they were children",
+    "bolalikdagi sevishganlar",
+    "They were childhood sweethearts and married young."
+   ],
+   [
+    "c",
+    "come true",
+    "come true",
+    "to really happen",
+    "ro’yobga chiqmoq",
+    "Her wish to travel finally came true."
+   ],
+   [
+    "t",
+    "regret",
+    "regret(?:s|ting)?",
+    "a feeling of sadness about something you did or did not do",
+    "afsus, pushaymonlik",
+    "His biggest regret was never learning to play the piano."
+   ]
+  ]
  }
 ];
