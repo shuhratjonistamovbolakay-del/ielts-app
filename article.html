@@ -5,8 +5,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=20"></script>
-<script src="articles-data.js?v=20"></script>
+<script src="app.js?v=21"></script>
+<script src="articles-data.js?v=21"></script>
 <style>
 :root{--bg:#ece8e1;--card:#fff;--ink:#1d2228;--mut:#6a727b;--line:#ddd7cd;--acc:#c2410c;--onacc:#fff;--ok:#0e7c4a;--bad:#b3261e;--c:#2f6fdc;--p:#14925c;--f:#8250d6;--h:#c26a00;--t:#a38400}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1318;--card:#1a2027;--ink:#eceff2;--mut:#8f9aa5;--line:#2a323b;--acc:#f2682a;--onacc:#1a0c04;--ok:#4ad08a;--bad:#ff8a80;--c:#6aa2ff;--p:#3ecf8e;--f:#b28cff;--h:#f2a03a;--t:#e9c946}}
@@ -62,10 +62,11 @@ const AR=(window.ARTICLES||[]).find(a=>a.id===new URLSearchParams(location.searc
 const P=AR.P,Q=AR.Q,V=AR.V.map(v=>[v[0],v[1],new RegExp(v[2],'i'),v[3],v[4],v[5]]);
 const TN={c:'collocation',p:'phrasal verb',f:'figurative',h:'high-level',t:'topic'};
 const seen={},ST={},A={};let uid=null,done=false;
+try{localStorage.setItem('seen:'+AR.id,'1');}catch(e){}
 document.title=AR.title;$('#ti').textContent=AR.title;$('#lv').textContent=AR.level;$('#tp').textContent=AR.topic;
 $('#tk').textContent=(AR.task||'Write 3–4 sentences that summarise the article.')+' (20+ words earns the summary coin)';
 const setMeta=()=>{$('#mt').textContent=AR.topic+' · '+AR.mins+' min read · '+Q.length+' questions · up to +'+AR.coins+' coins';};setMeta();
-$('#bk').onclick=()=>location.href='index.html?v=20#articles';
+$('#bk').onclick=()=>location.href='index.html?v=21#articles';
 // tabs (phone)
 const tab=n=>{document.body.classList.toggle('sr',n===2);$('#t1').classList.toggle('on',n===1);$('#t2').classList.toggle('on',n===2);};
 $('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
@@ -93,7 +94,7 @@ $('#qs').onclick=e=>{const b=e.target;if(!b.dataset.q)return;A[b.dataset.q]=b.da
 let earned=0;
 async function claim(){if(!uid)return;const words=($('#sm').value.trim().match(/\S+/g)||[]).length;
  const {data,error}=await SB.rpc('claim_article',{p_slug:AR.id,p_answered:Object.keys(A).length,p_total:Q.length,p_summary_words:words});
- if(error){showErr(error.message);return;}if(data>0){earned+=data;toast('+'+data+' coins earned');$('#cn').textContent='Coins earned here: '+earned;}}
+ if(error){showErr(error.message);return;}if(Object.keys(A).length){try{localStorage.setItem('done:'+AR.id,'1');}catch(e){}}if(data>0){earned+=data;toast('+'+data+' coins earned');$('#cn').textContent='Coins earned here: '+earned;}}
 $('#qb').onclick=async()=>{const n=Object.keys(A).length;if(!n){$('#qr').textContent='Answer at least one question first.';return;}
  let s=0;Q.forEach((q,i)=>{const el=$('#q'+i);el.classList.add('r');const o=el.querySelector('.rs');if(o)o.remove();
   if(A[i]===undefined){el.insertAdjacentHTML('beforeend','<div class="rs no">Not answered. Answer: '+q[1]+'</div>');return;}
