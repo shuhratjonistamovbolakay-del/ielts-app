@@ -1738,5 +1738,198 @@ window.PODCASTS=[
     "His biggest regret was never learning to play the piano."
    ]
   ]
+ },
+ {
+  "id": "ancient-mysteries",
+  "title": "Luke Caverns on the Ancient Mysteries of the Maya, Egypt, and the Library of Alexandria",
+  "show": "The Joe Rogan Experience",
+  "level": "C1",
+  "topic": "Culture & History",
+  "mins": 15,
+  "coins": 5,
+  "yt": "TosJ3krjN-g",
+  "dur": 934,
+  "cp": [
+   {
+    "t": 265,
+    "q": "According to the speaker, how did the early Maya sacrifices differ from those of the Aztecs?",
+    "o": [
+     "The early Maya sacrificed thousands of captured enemies",
+     "The early Maya chose someone close to them, such as a ruler’s child",
+     "The early Maya never made any sacrifices"
+    ],
+    "a": 1,
+    "why": "He says the Aztecs captured thousands of enemies, whereas the early Maya chose a member of a ruling family who lived in a palace for a year."
+   },
+   {
+    "t": 390,
+    "q": "Why does the speaker say some Maya buildings are not perfectly symmetrical?",
+    "o": [
+     "The builders were careless",
+     "They were designed to play with light and mark the seasons",
+     "They were damaged by earthquakes"
+    ],
+    "a": 1,
+    "why": "He says the walls and pillars were adjusted so that light would create a knife of light and show when seasons began."
+   },
+   {
+    "t": 605,
+    "q": "What does the speaker say ancient peoples thought the stars were?",
+    "o": [
+     "Weapons of the gods",
+     "Maps of the sea",
+     "Their ancestors"
+    ],
+    "a": 2,
+    "why": "He says they all thought the stars were their ancestors, even the Egyptians."
+   },
+   {
+    "t": 915,
+    "q": "According to the speaker, what happened to Alexandria in 365 AD?",
+    "o": [
+     "A tsunami hit and destroyed much of the town",
+     "A great fire burned the harbour",
+     "The city was captured by the Romans"
+    ],
+    "a": 0,
+    "why": "He says a tsunami in 365 AD decimated the town, after which a new city was built."
+   }
+  ],
+  "dict": [
+   {
+    "from": 243,
+    "to": 248,
+    "text": "They’d be taught to sing. They’d be taught music."
+   },
+   {
+    "from": 582,
+    "to": 588,
+    "text": "What do you think that ancient people would have interpreted the stars were?"
+   },
+   {
+    "from": 863,
+    "to": 866,
+    "text": "Julius Caesar comes in and burns it."
+   },
+   {
+    "from": 919,
+    "to": 922,
+    "text": "It’s the last time we know where his body was."
+   }
+  ],
+  "V": [
+   [
+    "h",
+    "appease",
+    "appease",
+    "to calm someone or make them less angry by giving them what they want",
+    "tinchlantirmoq, rozi qilmoq",
+    "They offered gifts to appease the angry king."
+   ],
+   [
+    "h",
+    "sophisticated",
+    "sophisticated",
+    "highly developed and complex",
+    "murakkab, yuksak darajada rivojlangan",
+    "The Maya created a very sophisticated writing system."
+   ],
+   [
+    "h",
+    "decipher",
+    "decipher(?:s|ed|ing)?",
+    "to work out the meaning of something that is hard to read",
+    "shifrini yechmoq",
+    "Experts still struggle to decipher some ancient texts."
+   ],
+   [
+    "t",
+    "hieroglyphs",
+    "hieroglyphs?",
+    "pictures and symbols used as writing in some ancient cultures",
+    "iyeroglif",
+    "The walls were covered with hieroglyphs."
+   ],
+   [
+    "h",
+    "celestial",
+    "celestial",
+    "relating to the sky or outer space",
+    "samoviy",
+    "The Sun and the Moon are celestial bodies."
+   ],
+   [
+    "h",
+    "symmetrical",
+    "symmetrical",
+    "having two halves that are exactly the same",
+    "simmetrik",
+    "The building has a perfectly symmetrical front."
+   ],
+   [
+    "h",
+    "shoddy",
+    "shoddy",
+    "badly made or of poor quality",
+    "sifatsiz, chala qilingan",
+    "The shoddy bridge collapsed after a year."
+   ],
+   [
+    "t",
+    "calendar",
+    "calendar",
+    "a system for dividing the year into days, weeks and months",
+    "kalendar, taqvim",
+    "Farmers used the calendar to decide when to plant."
+   ],
+   [
+    "h",
+    "decimate",
+    "decimat(?:e|es|ed|ing)",
+    "to destroy a large part of something",
+    "(katta qismini) yo’q qilib yubormoq",
+    "The disease decimated the population."
+   ],
+   [
+    "c",
+    "mystery schools",
+    "mystery schools",
+    "secret groups in ancient times that taught hidden knowledge",
+    "sirli (yopiq) ta’lim maktablari",
+    "Some philosophers joined mystery schools to learn secret teachings."
+   ],
+   [
+    "h",
+    "sacred",
+    "sacred",
+    "holy or deeply respected",
+    "muqaddas",
+    "The mountain is sacred to local people."
+   ],
+   [
+    "p",
+    "come up with",
+    "(?:came|come|comes|coming) up with",
+    "to think of an idea or plan",
+    "o’ylab topmoq",
+    "Who came up with that idea?"
+   ],
+   [
+    "h",
+    "downplay",
+    "downplay",
+    "to make something seem less serious or important",
+    "ahamiyatini kamaytirib ko’rsatmoq",
+    "The company tried to downplay the problem."
+   ],
+   [
+    "h",
+    "orient",
+    "orient(?:s|ed|ing)?",
+    "to arrange or direct something around a main idea or direction",
+    "yo’naltirmoq, moslashtirmoq",
+    "The school orients its lessons around student projects."
+   ]
+  ]
  }
 ];
