@@ -1931,5 +1931,198 @@ window.PODCASTS=[
     "The school orients its lessons around student projects."
    ]
   ]
+ },
+ {
+  "id": "change-bad-habits",
+  "title": "How to Change Bad Habits and Become a Better You",
+  "show": "Sprouts",
+  "level": "B2",
+  "topic": "Health",
+  "mins": 5,
+  "coins": 5,
+  "yt": "vdo0h3DQQmw",
+  "dur": 283,
+  "cp": [
+   {
+    "t": 20,
+    "q": "According to the video, what is a habit?",
+    "o": [
+     "A talent we are born with",
+     "A fixed way of thinking that leads to automatic behavior",
+     "A decision we make carefully each day"
+    ],
+    "a": 1,
+    "why": "The narrator defines a habit as a fixed way of thinking that leads to automatic behavior."
+   },
+   {
+    "t": 92,
+    "q": "What does Joe do after he sets all his chickens free?",
+    "o": [
+     "He still walks from the vegetable garden to the chicken shed",
+     "He stops visiting the vegetable garden",
+     "He moves to the city"
+    ],
+    "a": 0,
+    "why": "His habit is so deep that he keeps walking the same path, even though the chickens are gone."
+   },
+   {
+    "t": 122,
+    "q": "What three parts make up a habit loop?",
+    "o": [
+     "A goal, a plan and a test",
+     "A friend, a place and a time",
+     "A trigger, a routine and a reward"
+    ],
+    "a": 2,
+    "why": "A habit is a response to a trigger, which follows a routine and usually ends with a reward."
+   },
+   {
+    "t": 191,
+    "q": "In the popcorn example, how can you change the habit but keep the trigger and the reward?",
+    "o": [
+     "Buy more popcorn",
+     "Replace the routine, for example by buying salty popcorn instead of sweet",
+     "Stop going to the cinema"
+    ],
+    "a": 1,
+    "why": "To change the habit you can keep the trigger and the reward but replace the routine."
+   }
+  ],
+  "dict": [
+   {
+    "from": 8,
+    "to": 12,
+    "text": "It just happens and can have good side effects."
+   },
+   {
+    "from": 200,
+    "to": 205,
+    "text": "If we can’t leave our phone alone, we can turn off all the notifications."
+   },
+   {
+    "from": 227,
+    "to": 232,
+    "text": "Next time you procrastinate, try to make some short breaks in which you focus."
+   },
+   {
+    "from": 254,
+    "to": 260,
+    "text": "Many small steps added together, make a big difference over time."
+   }
+  ],
+  "V": [
+   [
+    "t",
+    "habit",
+    "habits?",
+    "something you do often, almost without thinking",
+    "odat",
+    "Drinking water in the morning is a good habit."
+   ],
+   [
+    "t",
+    "trigger",
+    "trigger(?:s|ed|ing)?",
+    "something that causes a reaction or a behavior",
+    "qo’zg’atuvchi omil",
+    "The smell of coffee is my trigger to get up."
+   ],
+   [
+    "t",
+    "routine",
+    "routine",
+    "a regular way of doing things",
+    "kundalik tartib",
+    "My morning routine takes ten minutes."
+   ],
+   [
+    "t",
+    "reward",
+    "reward",
+    "something you get for doing something well",
+    "mukofot",
+    "The reward for studying was a free evening."
+   ],
+   [
+    "t",
+    "willpower",
+    "willpower",
+    "strong control over your own actions",
+    "iroda kuchi",
+    "It takes willpower to stop eating sweets."
+   ],
+   [
+    "p",
+    "hold back",
+    "hold(?:s|ing)? us back|hold(?:s|ing)? back",
+    "to stop someone from making progress",
+    "ilgarilashga to’sqinlik qilmoq",
+    "Fear of failure can hold you back."
+   ],
+   [
+    "p",
+    "let go",
+    "let go",
+    "to stop holding or stop doing something",
+    "qo’yib yubormoq",
+    "It is hard to let go of an old habit."
+   ],
+   [
+    "h",
+    "unlearn",
+    "unlearn(?:s|ed|ing)?",
+    "to forget a habit or idea that you learned earlier",
+    "o’rganib qolgan odatdan voz kechmoq",
+    "It takes time to unlearn a bad habit."
+   ],
+   [
+    "h",
+    "procrastination",
+    "procrastinat(?:e|es|ed|ion|ing)",
+    "delaying things that you should do now",
+    "ishni kechiktirish odati",
+    "Procrastination made him finish his essay at midnight."
+   ],
+   [
+    "h",
+    "tricky",
+    "tricky",
+    "difficult to deal with",
+    "qiyin, nozik",
+    "Some words are tricky to pronounce."
+   ],
+   [
+    "h",
+    "irrelevant",
+    "irrelevant",
+    "not connected to what is important",
+    "ahamiyatsiz, mavzuga aloqasiz",
+    "Her answer was irrelevant to the question."
+   ],
+   [
+    "f",
+    "hooked",
+    "hooked",
+    "unable to stop doing something",
+    "o’rganib qolgan, qaram bo’lib qolgan",
+    "Many people get hooked on their phones."
+   ],
+   [
+    "f",
+    "best bet",
+    "best bet",
+    "the best choice in a situation",
+    "eng yaxshi tanlov",
+    "Taking the early train is your best bet."
+   ],
+   [
+    "c",
+    "make a big difference",
+    "make a big difference",
+    "to have a large effect",
+    "katta farq qilmoq",
+    "Small changes can make a big difference."
+   ]
+  ]
  }
 ];
