@@ -2692,5 +2692,338 @@ window.ARTICLES=[
    "Risks include poor responses to distress and commercial incentives; stricter rules may help",
    "A ban alone is not enough: society must ask why children feel unheard"
   ]
+ },
+ {
+  "id": "recycling-enough",
+  "title": "Why Recycling Is Not Enough",
+  "level": "B2",
+  "topic": "Environment",
+  "mins": 4,
+  "coins": 5,
+  "task": "Write 4–5 sentences: why is recycling not enough to protect the environment? Use ideas from the article.",
+  "P": [
+   "For many people, protecting the environment begins and ends at the recycling bin. We rinse the bottles, sort the paper and feel that we have done our part. Recycling does matter, but environmental experts increasingly warn that it is only one step in a longer chain, and not the most effective one. A better slogan might be the old one in full: reduce, reuse, recycle, in that order.",
+   "The reason lies in what recycling can and cannot do. Turning an old bottle into a new product still takes energy, water and transport, and not every material can be recycled easily. Plastics are a good example. Many types are hard to separate, and one dirty container can spoil a whole batch. As a result, much of the plastic that people put in recycling bins ends up in landfill instead of becoming something new.",
+   "Reduction is therefore the strongest option, because waste that is never produced needs no treatment at all. Simple changes, such as carrying a reusable bottle, repairing a broken appliance or buying only the food we will actually eat, cut waste at its source. Reuse comes next. A glass jar that is refilled many times usually has a far smaller footprint than one that is crushed and melted after a single use.",
+   "Governments and companies have an important role to play. Some countries have introduced deposit schemes, in which shoppers pay a small extra charge on a bottle and get it back when they return it. Where such schemes are well designed, a high proportion of bottles come back, and the material is clean enough to be used again. Other measures include banning certain single-use items and requiring producers to pay for the waste their packaging creates.",
+   "Critics, however, point out that a focus on personal habits can be misleading. When responsibility is placed mainly on consumers, companies face less pressure to redesign their products. A shopper in a supermarket may have no choice but to buy food wrapped in plastic. Real progress, these critics argue, requires rules that make sustainable packaging the normal option rather than the expensive exception.",
+   "None of this means that individuals should give up recycling. Sorting waste correctly keeps valuable materials in use, and the habit encourages people to think about what they throw away. Metals and paper, in particular, can often be recycled efficiently. One household’s rubbish may seem a drop in the ocean, yet habits spread. The danger lies in treating the bin as a reason to stop thinking, as if a clear conscience could replace a smaller pile of rubbish.",
+   "In the end, the most useful question is not “Where does this go when I am finished with it?” but “Do I need it in the first place?” Answering that honestly will do more for the planet than any number of perfectly rinsed bottles."
+  ],
+  "V": [
+   [
+    "c",
+    "environmental experts",
+    "environmental experts",
+    "people with special knowledge of nature and pollution",
+    "atrof-muhit mutaxassislari",
+    "Environmental experts say that cities need more trees."
+   ],
+   [
+    "c",
+    "waste at its source",
+    "waste at its source",
+    "rubbish stopped before it is created",
+    "chiqindini paydo bo’lishidanoq kamaytirish",
+    "The best way to cut waste at its source is to buy less."
+   ],
+   [
+    "c",
+    "reusable bottle",
+    "reusable bottles?",
+    "a bottle that can be filled and used many times",
+    "qayta ishlatiladigan idish",
+    "She carries a reusable bottle to class."
+   ],
+   [
+    "c",
+    "smaller footprint",
+    "smaller footprint",
+    "less damage to the environment",
+    "kamroq (ekologik) iz",
+    "Cycling gives you a smaller footprint than driving."
+   ],
+   [
+    "c",
+    "single-use items",
+    "single-use items",
+    "products that are thrown away after one use",
+    "bir martalik buyumlar",
+    "Many cafés no longer give out single-use items."
+   ],
+   [
+    "c",
+    "role to play",
+    "role to play",
+    "a part in making something happen",
+    "(muhim) rol o’ynamoq, hissa qo’shmoq",
+    "Teachers have an important role to play in climate education."
+   ],
+   [
+    "c",
+    "sustainable packaging",
+    "sustainable packaging",
+    "wrapping for products that does little harm to the environment",
+    "barqaror (ekologik) qadoqlash",
+    "The shop now uses sustainable packaging."
+   ],
+   [
+    "c",
+    "personal habits",
+    "personal habits",
+    "the things a person does regularly",
+    "shaxsiy odatlar",
+    "Small changes in personal habits can add up."
+   ],
+   [
+    "p",
+    "end up",
+    "end(?:s|ed|ing)? up",
+    "to finally be in a place or situation you did not plan",
+    "oxiri …ga borib qolmoq",
+    "Old clothes often end up in the bin."
+   ],
+   [
+    "p",
+    "get it back",
+    "get it back",
+    "to receive something again after giving it",
+    "uni qaytarib olmoq",
+    "Pay a small deposit and get it back at the shop."
+   ],
+   [
+    "p",
+    "come back",
+    "come back",
+    "to return",
+    "qaytib kelmoq",
+    "Most bottles come back to the shop."
+   ],
+   [
+    "p",
+    "point out",
+    "point(?:s|ed|ing)? out",
+    "to tell someone a fact they may not have noticed",
+    "ta’kidlamoq, ko’rsatib o’tmoq",
+    "Scientists point out that waste is growing."
+   ],
+   [
+    "p",
+    "give up",
+    "give(?:s|n)? up",
+    "to stop doing something",
+    "voz kechmoq, to’xtatmoq",
+    "He gave up using plastic bags."
+   ],
+   [
+    "p",
+    "throw away",
+    "throw(?:s|ing)? away",
+    "to put something in the rubbish",
+    "tashlab yubormoq",
+    "Don’t throw away food you can still eat."
+   ],
+   [
+    "f",
+    "begins and ends at",
+    "begins? and ends? at",
+    "to go no further than a certain point",
+    "…dan nariga o’tmaydi",
+    "For some people, helping nature begins and ends at the recycling bin."
+   ],
+   [
+    "f",
+    "done our part",
+    "(?:done|do) our part",
+    "to have contributed your fair share",
+    "o’z hissamizni qo’shgan",
+    "We sorted our rubbish, so we feel we have done our part."
+   ],
+   [
+    "f",
+    "a drop in the ocean",
+    "a drop in the ocean",
+    "a very small amount compared with what is needed",
+    "dengizdagi bir tomchi, juda kichik hissa",
+    "One person’s effort feels like a drop in the ocean."
+   ],
+   [
+    "f",
+    "clear conscience",
+    "clear conscience",
+    "a feeling that you have done nothing wrong",
+    "vijdoni toza",
+    "He slept well with a clear conscience."
+   ],
+   [
+    "f",
+    "in the first place",
+    "in the first place",
+    "at the beginning; as the original reason",
+    "dastlab, avvalo",
+    "Why did you buy it in the first place?"
+   ],
+   [
+    "h",
+    "warn",
+    "warn",
+    "to tell someone about a possible danger",
+    "ogohlantirmoq",
+    "Experts warn that sea levels are rising."
+   ],
+   [
+    "h",
+    "spoil",
+    "spoil",
+    "to damage or ruin something",
+    "buzmoq, ifloslantirmoq",
+    "One bad apple can spoil the whole box."
+   ],
+   [
+    "h",
+    "proportion",
+    "proportion",
+    "a part of a whole, a share",
+    "ulush, nisbat",
+    "A high proportion of students walk to school."
+   ],
+   [
+    "h",
+    "banning",
+    "ban(?:s|ning|ned)?",
+    "officially not allowing something",
+    "taqiqlash",
+    "The city is banning plastic straws."
+   ],
+   [
+    "h",
+    "misleading",
+    "misleading",
+    "giving a wrong idea",
+    "chalg’ituvchi",
+    "The label was misleading."
+   ],
+   [
+    "h",
+    "responsibility",
+    "responsibility",
+    "a duty to deal with something",
+    "mas’uliyat",
+    "Parents share responsibility for teaching good habits."
+   ],
+   [
+    "h",
+    "exception",
+    "exception",
+    "something that does not follow the usual rule",
+    "istisno",
+    "Most shops are closed on Sundays, with one exception."
+   ],
+   [
+    "h",
+    "efficiently",
+    "efficiently",
+    "in a way that wastes little time or energy",
+    "samarali tarzda",
+    "The new machine works very efficiently."
+   ],
+   [
+    "t",
+    "slogan",
+    "slogan",
+    "a short, memorable phrase used to promote an idea",
+    "shior, chaqiriq",
+    "Their slogan was “Reduce, reuse, recycle”."
+   ],
+   [
+    "t",
+    "plastics",
+    "plastics",
+    "materials such as plastic used to make many products",
+    "plastmassalar",
+    "Some plastics take hundreds of years to break down."
+   ],
+   [
+    "t",
+    "appliance",
+    "appliance",
+    "an electrical machine used at home, such as a fridge",
+    "maishiy texnika",
+    "The washing machine is a useful appliance."
+   ],
+   [
+    "t",
+    "landfill",
+    "landfill",
+    "a place where rubbish is buried in the ground",
+    "chiqindixona (ko’milgan joy)",
+    "Most of the town’s rubbish goes to landfill."
+   ],
+   [
+    "t",
+    "deposit schemes",
+    "deposit schemes",
+    "systems in which you pay extra on a bottle and get it back when you return it",
+    "depozit tizimlari",
+    "Deposit schemes help countries recover more bottles."
+   ],
+   [
+    "t",
+    "producers",
+    "producers",
+    "companies or people that make goods",
+    "ishlab chiqaruvchilar",
+    "Producers should pay for the waste their products create."
+   ],
+   [
+    "t",
+    "packaging",
+    "packaging",
+    "the materials used to wrap and protect goods",
+    "qadoqlash materiallari",
+    "The packaging is bigger than the product."
+   ]
+  ],
+  "Q": [
+   [
+    "The writer says that recycling is the most effective way to protect the environment.",
+    "False"
+   ],
+   [
+    "According to the writer, most types of plastic are easy to separate and recycle.",
+    "False"
+   ],
+   [
+    "A glass jar that is refilled many times usually has a smaller environmental footprint than one used only once.",
+    "True"
+   ],
+   [
+    "In a deposit scheme, shoppers pay a small extra charge that they can get back.",
+    "True"
+   ],
+   [
+    "All supermarkets in the writer’s country now sell food without plastic packaging.",
+    "Not Given"
+   ],
+   [
+    "The writer thinks that people should give up recycling.",
+    "False"
+   ],
+   [
+    "Critics argue that rules are needed to make sustainable packaging the normal choice.",
+    "True"
+   ],
+   [
+    "Recycling metal uses less energy than making new metal.",
+    "Not Given"
+   ]
+  ],
+  "S": [
+   "Recycling helps, but it is only one step: reduce and reuse come first",
+   "Recycling takes energy and many plastics are hard to recycle, so much of it ends up in landfill",
+   "Cutting waste at its source and reusing things has the biggest effect",
+   "Governments and companies must act: deposit schemes, bans and producer responsibility",
+   "People should keep recycling but also ask whether they need things in the first place"
+  ]
  }
 ];
